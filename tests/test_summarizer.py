@@ -1,3 +1,4 @@
+import json
 import unittest
 from unittest.mock import patch
 
@@ -10,16 +11,23 @@ class SummarizerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 normalize(text)
 
-    def test_few_shot_examples_precede_target(self):
-        messages = build_messages("Клиент: Тестовая переписка", 2)
-        self.assertEqual(len(messages), 6)
-        self.assertEqual(messages[-1]["role"], "user")
-        self.assertIn("Тестовая переписка", messages[-1]["content"])
-        self.assertEqual([m["role"] for m in messages],
-                         ["system", "user", "assistant", "user", "assistant", "user"])
+    def test_few_shot_examples_are_separate_from_target(self):
+        target = "Клиент: Тестовая переписка"
+        messages = build_messages(target, 2)
+        self.assertEqual([m["role"] for m in messages], ["system", "user"])
+        without_examples = json.loads(build_messages(target, 0)[-1]["content"])
+        self.assertEqual(without_examples, {"target_transcript": target})
+
+        with_two = json.loads(messages[-1]["content"])
+        with_five = json.loads(build_messages(target, 5)[-1]["content"])
+        for prompt, count in ((with_two, 2), (with_five, 5)):
+            self.assertEqual(prompt["target_transcript"], target)
+            self.assertEqual(len(prompt["examples"]), count)
+            self.assertTrue(all(item["transcript"] != target for item in prompt["examples"]))
+        self.assertEqual(with_two["examples"], with_five["examples"][:2])
 
     def test_unknown_example_count_rejected(self):
-        for count in (-1, 3):
+        for count in (-1, 6):
             with self.assertRaises(ValueError):
                 build_messages("Переписка", count)
 

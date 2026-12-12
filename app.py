@@ -27,7 +27,7 @@ def main():
     ttk.Label(controls, text="Модель:").pack(side="left")
     ttk.Entry(controls, textvariable=model, width=24).pack(side="left", padx=5)
     ttk.Label(controls, text="Примеров (0 = zero-shot):").pack(side="left", padx=5)
-    ttk.Combobox(controls, textvariable=count, values=("0", "1", "2"), state="readonly", width=4).pack(side="left")
+    ttk.Combobox(controls, textvariable=count, values=("0", "1", "2", "5"), state="readonly", width=4).pack(side="left")
     ttk.Label(root, text="Переписка (до 12 000 символов в первой версии)").grid(row=1, column=0, sticky="w", padx=10)
     transcript = tk.Text(root, wrap="word", height=14, undo=True)
     transcript.grid(row=2, column=0, sticky="nsew", padx=10)
