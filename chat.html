@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лист Банк — поддержка</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100dvh;
+  font: 16px/1.45 system-ui, sans-serif; color: #112e24;
+  background: radial-gradient(ellipse at top left, #d6f3de, transparent 60%), #f2f7f3;
+}
+main {
+  width: min(880px, 94vw); height: min(840px, calc(100dvh - 128px)); margin: 26px auto;
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 26px; background: white; box-shadow: 0 18px 70px #173e2719;
+}
+header, form, nav, button, .icon, .status { display: flex; align-items: center }
+header { padding: 22px 30px; gap: 14px; border-bottom: 1px solid #e3ede6 }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.icon, button { justify-content: center }
+.icon { width: 50px; height: 50px; border-radius: 17px; background: #007549; color: white }
+.icon svg { width: 31px; height: 31px }
+h1 { margin: 0; font-size: 21px; letter-spacing: -.5px }
+.status { gap: 7px; color: #52695f; font-size: 14px }
+.status::before { content: ''; width: 8px; height: 8px; background: #1dba85; border-radius: 50% }
+.demo { margin-left: auto; font-size: 13px; color: #476656; background: #edf7ef; padding: 6px 12px; border-radius: 9px }
+nav { gap: 8px; padding: 16px 30px; flex-wrap: wrap }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer; gap: 7px; background: white; border: 1px solid #d7e3da; border-radius: 24px; padding: 9px 16px; font-size: 14px; font-weight: 500 }
+nav button:hover { background: #f4faf6 }
+button[aria-pressed=true] { border-color: #82cfa2; color: #006440; background: #def7e6 }
+#history { flex: 1; overflow: auto; padding: 20px 30px; background: #f3f8f4 }
+.day { text-align: center; color: #53695e; font-size: 13px; margin-bottom: 16px }
+article { width: fit-content; max-width: 76%; margin-bottom: 15px }
+article:last-child { margin-bottom: 0 }
+article::before { content: 'Анна · Поддержка'; display: block; font-size: 13px; font-weight: 600; color: #236d48; margin: 0 0 5px 4px }
+p { margin: 0; padding: 12px 16px; border-radius: 17px 17px 17px 4px; background: white; box-shadow: 0 2px 6px #173e2709; overflow-wrap: anywhere }
+time { display: inline-block; font-size: 12px; margin-left: 12px; color: #556d60; vertical-align: bottom }
+.mine { margin-left: auto }
+.mine::before { display: none }
+.mine p { background: #007549; color: white; border-radius: 17px 17px 4px 17px }
+.mine time { color: #d8ffeb }
+form { margin: 18px 26px; padding: 7px 7px 7px 18px; border: 1px solid #d6e4da; border-radius: 18px }
+form:focus-within { border-color: #009f62 }
+input { flex: 1; min-width: 0; border: none; outline: none }
+form button { width: 44px; height: 44px; padding: 0; border: none; background: #007549; color: white; border-radius: 13px }
+form button:hover { background: #005c37 }
+@media (max-width: 640px) {
+  main { margin: 0; width: 100%; height: calc(100dvh - 62px); border-radius: 0 }
+  header, nav, #history { padding: 14px }
+  header { gap: 10px }
+  h1 { font-size: 17px }
+  .icon { width: 40px; height: 40px; border-radius: 13px }
+  .demo { font-size: 11px; padding: 5px 7px; max-width: 78px; text-align: center }
+  nav { display: grid; grid-template-columns: 1fr 1fr }
+  nav button { padding: 7px 4px }
+  article { max-width: 90% }
+  form { margin: 12px }
+}
+
+[hidden] { display: none }
+.bank { background: white; border-bottom: 1px solid #dfece4 }
+.bar, .brand, .support { display: flex; align-items: center; gap: 10px }
+.bar { margin: auto; width: min(1080px, 92%); height: 74px; justify-content: space-between }
+.brand { font-weight: 760; font-size: 23px; letter-spacing: -.9px }
+.brand svg { width: 38px; height: 38px; stroke: none }
+.support { color: #355747; font-size: 14px; font-weight: 550 }
+#entry {
+  width: min(980px, 92%); margin: clamp(24px, 7vh, 90px) auto;
+  display: grid; grid-template-columns: 44% 1fr; border-radius: 28px;
+  overflow: hidden; box-shadow: 0 18px 62px #103d2414; background: white;
+}
+#entry[hidden] { display: none }
+aside {
+  background: linear-gradient(145deg,#003e30,#00613e 70%,#007a49);
+  color: white; padding: 44px 38px 0; display: flex; flex-direction: column;
+}
+aside small { display: flex; gap: 8px; align-items: center; color: #c4f7d4; font-weight: 550 }
+aside small::before { content: ''; width: 8px; height: 8px; background: #adff91; border-radius: 50% }
+aside h2 { font-size: clamp(32px, 4vw, 44px); letter-spacing: -1.6px; line-height: 1.1; margin: 25px 0 16px }
+aside span { color: #d3efe3; line-height: 1.6; margin-bottom: 14px }
+.art { width: calc(100% + 76px); height: auto; margin: auto -38px 0; stroke: none }
+#start { display: grid; gap: 18px; padding: 40px 46px; border: 0; margin: 0 }
+#start h1 { font-size: 28px; letter-spacing: -1px; line-height: 1.2; margin-bottom: 6px }
+label { font-size: 14px; font-weight: 600 }
+label span, #start small { color: #607367; font-weight: 400 }
+#start input, textarea {
+  display: block; width: 100%; margin-top: 7px; padding: 13px 15px; font: 400 16px/1.4 system-ui;
+  color: inherit; border: 1px solid #cddcd2; border-radius: 12px; background: #fcfefd;
+}
+textarea { resize: vertical; min-height: 100px }
+#start :is(input,textarea):focus { outline: 3px solid #ddf5e6; border-color: #008554 }
+#start button { width: 100%; border-radius: 12px; height: 52px; font-size: 16px; font-weight: 600; gap: 12px }
+#start small { font-size: 13px; text-align: center }
+.back { padding: 8px; border: none }
+@media(max-width: 760px) {
+  #entry { display: block; max-width: 520px; margin: 16px auto; border-radius: 20px }
+  aside { padding: 22px 24px }
+  aside h2 { margin: 10px 0 0; font-size: 28px }
+  aside span, .art { display: none }
+  #start { padding: 24px; gap: 14px }
+  #start h1 { font-size: 22px }
+  .bar { height: 61px }
+  .brand { font-size: 19px; gap: 6px }
+  .brand svg { width: 30px }
+  .support { font-size: 12px; gap: 4px }
+  .back { padding: 2px }
+  .demo { display: none }
+}
+</style>
+</head>
+<body>
+<div class="bank">
+  <div class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#007549"/>
+        <path fill="#afff8e" d="M9 29Q6 10 31 8L9 29Z"/>
+        <path fill="white" d="M12 32 32 11Q30 34 12 32Z"/>
+      </svg>Лист Банк
+    </div>
+    <div class="support"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg>Поддержка 24/7</div>
+  </div>
+</div>
+<section id="entry">
+  <aside>
+    <small>Оператор в сети</small>
+    <h2>Чем можем помочь?</h2>
+    <span>Ответим на вопросы о картах, переводах и работе приложения.</span>
+    <svg class="art" viewBox="0 0 430 280" aria-hidden="true">
+      <defs>
+        <linearGradient id="card" x2="1" y2="1">
+          <stop stop-color="#dbffa1"/><stop offset="1" stop-color="#57d995"/>
+        </linearGradient>
+      </defs>
+      <g stroke="#77efa0" opacity=".23">
+        <circle cx="226" cy="320" r="290"/><circle cx="226" cy="320" r="260"/>
+        <circle cx="226" cy="320" r="230"/><circle cx="226" cy="320" r="200"/>
+      </g>
+      <g transform="translate(93 55) rotate(10 138 87)">
+        <rect width="276" height="174" rx="19" fill="#00382c" stroke="#298661"/>
+        <path fill="#012920" d="M0 26h276v36H0z"/>
+      </g>
+      <g transform="translate(58 54) rotate(-12 138 87)">
+        <rect width="276" height="174" rx="19" fill="url(#card)"/>
+        <path fill="#fff" opacity=".19" d="M129 174Q119 28 276 22L276 74Q176 80 175 174Z"/>
+        <text x="22" y="38" fill="#00472e" font-family="system-ui" font-size="19" font-weight="750">Лист Банк</text>
+        <rect x="22" y="68" width="38" height="29" rx="6" fill="#fff4c4"/>
+        <path stroke="#b5ac78" stroke-width="1" d="M22 78h12v10H22m38-10H48v10h12M34 68v29m14-29v29"/>
+        <path stroke="#16563a" d="M71 78q3 4 0 9m4-13q6 8 0 17m5-21q9 12 0 25"/>
+        <text x="22" y="146" font-size="18" letter-spacing="2" fill="#164b32">••••  2048</text>
+        <circle cx="221" cy="138" r="16" fill="#006342"/><circle cx="241" cy="138" r="16" fill="#fff" opacity=".8"/>
+      </g>
+    </svg>
+  </aside>
+  <form id="start">
+    <h1>Чат с поддержкой</h1>
+    <label>Ваше имя<input id="client" required maxlength="50" placeholder="Как к вам обращаться?" autocomplete="given-name"></label>
+    <label>Телефон <span>· необязательно</span><input type="tel" placeholder="+375 (__) ___-__-__" autocomplete="off"></label>
+    <label>Ваш вопрос<textarea id="question" required maxlength="1500" placeholder="Опишите, что произошло" rows="3"></textarea></label>
+    <button>Начать чат <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <small>Учебная страница. Используйте вымышленные данные. Не указывайте ПИН-код, CVV и коды из СМС.</small>
+  </form>
+</section>
+<main hidden>
+  <header>
+    <button class="back" aria-label="Вернуться к форме"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-2a9 9 0 0 1 18 0v5q0 5-9 5M3 11h3v6H5q-2 0-2-2zM21 11h-3v6h3M9 13q3 4 6 0"/></svg></div>
+    <div><h1>Чат с поддержкой</h1><div class="status">Анна в сети</div></div>
+    <span class="demo">Учебный чат</span>
+  </header>
+  <nav aria-label="Категория обращения">
+    <button aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg>Карты</button>
+    <button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></svg>Переводы</button>
+    <button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Приложение</button>
+    <button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 12h1m5 0h1m5 0h1" stroke-width="3"/></svg>Другое</button>
+  </nav>
+  <section id="history" role="log" aria-label="История сообщений">
+    <div class="day">Сегодня</div>
+  </section>
+  <form id="send">
+    <input aria-label="Сообщение" placeholder="Напишите сообщение…" autocomplete="off">
+    <button aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg></button>
+  </form>
+</main>
+<script>
+const categories = document.querySelectorAll('nav button');
+categories.forEach(button => {
+  button.onclick = () => {
+    categories.forEach(item => item.setAttribute('aria-pressed', item === button));
+  };
+});
+
+const chat = document.querySelector('#history');
+const entry = document.querySelector('#entry');
+const main = document.querySelector('main');
+const input = document.querySelector('#send input');
+const client = document.querySelector('#client');
+const question = document.querySelector('#question');
+
+function addMessage(text, mine = false) {
+  const message = document.createElement('article');
+  if (mine) message.className = 'mine';
+  const bubble = document.createElement('p');
+  const time = document.createElement('time');
+  time.textContent = new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
+  bubble.append(text, time);
+  message.append(bubble);
+  chat.append(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+for (const field of [client, question]) {
+  field.oninput = () => field.setCustomValidity(field.value.trim() ? '' : 'Заполните поле');
+}
+
+document.querySelector('#start').onsubmit = event => {
+  event.preventDefault();
+  entry.hidden = true;
+  main.hidden = false;
+  chat.querySelectorAll('article').forEach(item => item.remove());
+  addMessage(question.value.trim(), true);
+  addMessage('Здравствуйте, ' + client.value.trim() + '! Меня зовут Анна. Я помогу вам разобраться.');
+  addMessage('Выберите категорию обращения над перепиской. Если есть дополнительные детали, напишите их здесь.');
+  window.scrollTo(0, 0);
+  input.focus();
+};
+
+document.querySelector('.back').onclick = () => {
+  main.hidden = true;
+  entry.hidden = false;
+  input.value = '';
+  client.focus();
+};
+
+document.querySelector('#send').onsubmit = event => {
+  event.preventDefault();
+  if (!input.value.trim()) return;
+  addMessage(input.value.trim(), true);
+  input.value = '';
+  input.focus();
+};
+</script>
+</body>
+</html>
