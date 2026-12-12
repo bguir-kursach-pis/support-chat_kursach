@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет поддержки</title>
+  <style>
+    body { margin: 0; background: #f3f7f5; color: #18352a; font: 1rem system-ui, sans-serif; }
+    main { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; }
+    section { background: white; border: 1px solid #d5e1da; border-radius: 1rem; padding: 1.25rem; }
+    a { color: #005c3e; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="{{ url_for('chat') }}">Открыть чат клиента</a></p>
+    <h1>Кабинет поддержки</h1>
+    <section aria-labelledby="tickets">
+      <h2 id="tickets">Обращения</h2>
+      <p>Список появится после подключения хранения сообщений.</p>
+    </section>
+  </main>
+</body>
+</html>
