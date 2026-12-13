@@ -54,3 +54,16 @@ class ChatTest(unittest.TestCase):
         self.client.post("/api/logout")
         self.assertEqual(self.client.post("/api/summary", json=data).status_code, 401)
         model.assert_called_once()
+
+    def test_reply(self):
+        self.client.post("/api/chat", json=self.data)
+        self.assertEqual(self.client.get("/api/tickets").status_code, 401)
+        with TestClient(app) as operator:
+            operator.post("/api/login", json={"password": "тест"})
+            key = operator.get("/api/tickets").json()[0]["id"]
+            url = f"/api/tickets/{key}/reply"
+            self.assertEqual(self.client.post(url, json={"text": "x"}).status_code, 401)
+            self.assertEqual(operator.post(url, json={"text": "Ответ"}).status_code, 201)
+        answer = self.client.get("/api/chat").json()["messages"][-1]
+        self.assertEqual(answer["sender"], "operator")
+        self.assertEqual(answer["body"], "Ответ")

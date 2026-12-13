@@ -152,6 +152,10 @@ def database():
             CREATE INDEX IF NOT EXISTS by_chat ON messages(chat_id, id);
         """)
         with db:
+            db.execute("BEGIN IMMEDIATE")
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(messages)")}
+            if "sender" not in columns:
+                db.execute("ALTER TABLE messages ADD COLUMN sender TEXT DEFAULT 'client'")
             yield db
 
 
@@ -163,7 +167,7 @@ def history(db, key):
     chat = db.execute("SELECT category FROM chats WHERE id=?", (key,)).fetchone()
     if not chat:
         return None
-    rows = db.execute("SELECT body, created FROM messages WHERE chat_id=? ORDER BY id", (key,))
+    rows = db.execute("SELECT body, created, sender FROM messages WHERE chat_id=? ORDER BY id", (key,))
     return {"category": chat["category"], "messages": [dict(row) for row in rows]}
 
 
@@ -193,3 +197,32 @@ def send_message(data: Message, request: Request):
             raise HTTPException(404, "Обращение не найдено")
         db.execute("INSERT INTO messages(chat_id,body) VALUES (?,?)", (key, data.text))
         return history(db, key)
+
+
+@app.get("/api/tickets", dependencies=[Depends(require_operator)])
+def tickets():
+    with database() as db:
+        rows = db.execute("""
+            SELECT chats.id, chats.name, chats.category, messages.body,
+                   messages.created, messages.sender
+            FROM chats JOIN messages ON chats.id = messages.chat_id
+            ORDER BY messages.id
+        """)
+        result = {}
+        for row in rows:
+            key = row["id"]
+            ticket = result.setdefault(key, {
+                "id": key, "name": row["name"], "category": row["category"], "messages": []
+            })
+            ticket["messages"].append([row["body"], row["created"], row["sender"] == "operator"])
+        return sorted(result.values(), key=lambda item: item["messages"][-1][1], reverse=True)
+
+
+@app.post("/api/tickets/{key}/reply", dependencies=[Depends(require_operator)], status_code=201)
+def reply(key: str, data: Message):
+    with database() as db:
+        if not db.execute("SELECT 1 FROM chats WHERE id=?", (key,)).fetchone():
+            raise HTTPException(404, "Обращение не найдено")
+        db.execute("INSERT INTO messages(chat_id,body,sender) VALUES (?,?,'operator')",
+                   (key, data.text))
+        return {"sent": True}
