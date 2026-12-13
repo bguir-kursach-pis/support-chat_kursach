@@ -1,24 +1,169 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Кабинет поддержки</title>
-  <style>
-    body { margin: 0; background: #f3f7f5; color: #18352a; font: 1rem system-ui, sans-serif; }
-    main { max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; }
-    section { background: white; border: 1px solid #d5e1da; border-radius: 1rem; padding: 1.25rem; }
-    a { color: #005c3e; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Лист Банк | Кабинет оператора</title>
+<style>
+* { box-sizing:border-box }
+body {
+  margin:0; color:#112e24; font:15px/1.45 system-ui,sans-serif;
+  background:radial-gradient(ellipse at top left,#d6f3de,transparent 60%),#f2f7f3;
+}
+main { width:min(1120px,95%); margin:auto }
+header, .row, form { display:flex; align-items:center; gap:12px }
+header { height:82px }
+strong { font-size:19px; letter-spacing:-.5px }
+a { margin-left:auto; color:#00633e }
+.logo { display:grid; place-items:center; background:#007549; width:38px; height:38px; border-radius:13px }
+.logo:before { content:""; width:16px; height:22px; background:#beffbe; border-radius:90% 0; transform:rotate(12deg) }
+.panel {
+  display:grid; grid-template-columns:32% 1fr; background:white; overflow:hidden;
+  height:min(810px,calc(100dvh - 125px)); min-height:450px;
+  border-radius:24px; box-shadow:0 18px 70px #173e2719;
+}
+aside, section { min-width:0; display:flex; flex-direction:column; min-height:0 }
+aside { border-right:1px solid #dfebe4 }
+h1,h2 { margin:0; font-size:20px; letter-spacing:-.5px }
+.filters { padding:22px; display:grid; gap:13px }
+button,input,select { color:inherit; font:inherit; min-width:0 }
+button,select { cursor:pointer }
+input,select { padding:11px 13px; border:1px solid #d7e3da; border-radius:13px; background:white; width:100% }
+button { border:0; background:white; padding:12px 17px; border-radius:14px }
+button:hover { background:#edf7ef }
+small,time { color:#52695f; font-size:13px }
+#list,#log { overflow:auto; padding:0 10px 12px }
+#list button { display:grid; text-align:left; width:100%; gap:5px; padding:16px 13px }
+#list button[aria-pressed=true] { background:#def5e7; color:#005535 }
+.row { justify-content:space-between; padding:20px 24px }
+#log { flex:1; background:#f6faf7; padding:26px; display:flex; flex-direction:column; gap:14px }
+article { background:white; border:1px solid #e3ede6; padding:12px 16px; border-radius:17px 17px 17px 4px; align-self:start; max-width:82%; overflow-wrap:anywhere }
+article.mine { align-self:end; background:#d6f5e3; border-radius:17px 17px 4px }
+article time { display:block; margin-top:5px; text-align:right; font-size:12px }
+form { padding:17px }
+form button { background:#007549; color:white }
+form button:hover { background:#005535 }
+footer { padding:10px; text-align:center; color:#52695f; font-size:13px }
+[hidden] { display:none!important }
+#back { display:none }
+@media(max-width:720px) {
+  .panel { grid-template-columns:1fr; min-height:350px; height:calc(100dvh - 140px) }
+  aside,section { grid-area:1/1 }
+  .open aside, .panel:not(.open) section, header small { display:none }
+  #back { display:block }
+  .row,form,#log { padding:12px }
+  header { height:65px }
+  h2 { font-size:17px }
+  article { max-width:94% }
+}
+</style>
 </head>
 <body>
-  <main>
-    <p><a href="/chat">Открыть чат клиента</a></p>
-    <h1>Кабинет поддержки</h1>
-    <section aria-labelledby="tickets">
-      <h2 id="tickets">Обращения</h2>
-      <p>Просмотр обращений пока недоступен.</p>
-    </section>
-  </main>
+<main>
+<header><span class="logo"></span><strong>Лист Банк</strong><small>Кабинет оператора</small><a href="/chat">Чат клиента</a></header>
+<div class="panel">
+  <aside>
+    <div class="filters">
+      <h1>Обращения</h1>
+      <input id="search" type="search" aria-label="Поиск по имени или сообщению" placeholder="Имя или текст сообщения">
+      <select id="category" aria-label="Категория">
+        <option value="">Все категории</option>
+        <option>Карты</option><option>Переводы</option><option>Приложение</option><option>Другое</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <section aria-label="Переписка">
+    <div class="row">
+      <div><h2 id="name"></h2><small id="topic"></small></div>
+      <button id="back">К списку</button>
+    </div>
+    <div id="log" role="log"></div>
+    <form>
+      <input id="reply" aria-label="Пробный ответ" placeholder="Пробный ответ" required maxlength="1500">
+      <button>Отправить</button>
+    </form>
+  </section>
+</div>
+<footer>Учебный режим. Обращения вымышлены. Ответы видны только здесь до обновления страницы.</footer>
+</main>
+<script>
+const tickets = [
+  {name:"Мария Волкова", category:"Переводы", messages:[
+    ["Отправила перевод час назад. Деньги списались, но получатель их пока не видит.", "14:05"],
+    ["Какой статус указан в истории операций?", "14:07", true],
+    ["Всё ещё написано «В обработке».", "14:09"]
+  ]},
+  {name:"Илья Соколов", category:"Карты", messages:[["Банкомат вернул карту без наличных. Как проверить списание?", "13:52"]]},
+  {name:"Анна Коваль", category:"Приложение", messages:[["После обновления не открывается выписка.", "13:41"]]},
+  {name:"Павел Лис", category:"Другое", messages:[["Где получить справку о закрытии счёта?", "12:36"]]}
+];
+const panel = document.querySelector(".panel");
+const search = document.querySelector("#search");
+const category = document.querySelector("#category");
+const list = document.querySelector("#list");
+const log = document.querySelector("#log");
+const reply = document.querySelector("#reply");
+const form = document.querySelector("form");
+let active;
+
+function add(parent, tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const visible = tickets.filter(ticket =>
+    (!category.value || ticket.category === category.value) &&
+    [ticket.name, ...ticket.messages.map(item => item[0])].some(value => value.toLowerCase().includes(query))
+  );
+  if (!visible.includes(active)) active = visible[0];
+  list.replaceChildren();
+  log.replaceChildren();
+  form.hidden = !active;
+  document.querySelector("#name").textContent = active?.name || "Нет обращений";
+  document.querySelector("#topic").textContent = active?.category || "";
+  if (!active) {
+    add(list, "p", "Измените запрос или категорию.");
+    return;
+  }
+  for (const ticket of visible) {
+    const button = add(list, "button", "");
+    button.setAttribute("aria-pressed", ticket === active);
+    add(button, "b", ticket.name);
+    add(button, "small", ticket.category + " · " + ticket.messages.at(-1)[1]);
+    button.onclick = () => {
+      active = ticket;
+      panel.classList.add("open");
+      render();
+      reply.focus();
+    };
+  }
+  for (const [text, time, mine] of active.messages) {
+    const bubble = add(log, "article", text);
+    if (mine) bubble.className = "mine";
+    add(bubble, "time", (mine ? "Вы" : active.name) + " · " + time);
+  }
+  reply.value = active.draft || "";
+  log.scrollTop = log.scrollHeight;
+}
+reply.oninput = () => { active.draft = reply.value; };
+search.oninput = category.onchange = render;
+document.querySelector("#back").onclick = () => panel.classList.remove("open");
+form.onsubmit = event => {
+  event.preventDefault();
+  if (!active || !reply.value.trim()) return;
+  const time = new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"});
+  active.messages.push([reply.value.trim(), time, true]);
+  active.draft = "";
+  render();
+  reply.focus();
+};
+render();
+</script>
 </body>
 </html>
