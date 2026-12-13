@@ -1,0 +1,34 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from server import app
+
+
+class ChatTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        config = patch.dict(app.config, TESTING=True, DATABASE=Path(folder.name) / "chat.sqlite")
+        config.start()
+        self.addCleanup(config.stop)
+        self.client = app.test_client()
+        self.data = {"name": "Тест", "category": "Переводы", "text": "Первый вопрос"}
+
+    def test_history_is_private(self):
+        self.assertEqual(self.client.post("/api/chat", json=self.data).status_code, 201)
+        response = self.client.post("/api/messages", json={"text": "Уточнение"})
+        self.assertEqual(response.status_code, 201)
+        history = self.client.get("/api/chat").json
+        self.assertEqual(history["category"], "Переводы")
+        self.assertEqual([m["body"] for m in history["messages"]], ["Первый вопрос", "Уточнение"])
+        other = app.test_client()
+        self.assertIsNone(other.get("/api/chat").json)
+        self.assertEqual(other.post("/api/messages", json={"text": "Тест"}).status_code, 404)
+
+    def test_validation(self):
+        for invalid in ({"category": "?"}, {"name": " "}, {"text": ""}, {"text": "x" * 1501}):
+            response = self.client.post("/api/chat", json={**self.data, **invalid})
+            self.assertEqual(response.status_code, 400)
+        self.assertIsNone(self.client.get("/api/chat").json)
