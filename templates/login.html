@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Вход оператора | Лист Банк</title>
+<style>
+body {margin:0; min-height:100dvh; display:grid; place-items:center; background:radial-gradient(ellipse at top left,#d6f3de,transparent 60%),#f2f7f3; color:#112e24; font:16px/1.5 system-ui}
+main {width:min(390px,90vw); box-sizing:border-box; padding:32px; background:white; border-radius:24px; box-shadow:0 18px 70px #173e2719}
+a,b {color:#00633e}
+h1 {font-size:24px}
+input,button {display:block; width:100%; box-sizing:border-box; font:inherit; border-radius:13px; padding:12px; margin:8px 0 18px; border:1px solid #bdd7c8}
+button {background:#007549; color:white; cursor:pointer}
+p {color:#942620}
+</style>
+<main>
+<b>Лист Банк</b>
+<h1>Вход оператора</h1>
+<form method="post" action="/api/login">
+<label>Пароль<input type="password" autocomplete="current-password" maxlength="256" required></label>
+<p role="alert"></p>
+<button>Войти</button>
+</form>
+<a href="/chat">Открыть чат клиента</a>
+</main>
+<script>
+document.querySelector("form").onsubmit = async event => {
+  event.preventDefault();
+  const error = document.querySelector("p");
+  try {
+    const response = await fetch("/api/login", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({password:document.querySelector("input").value})
+    });
+    if (response.ok) location.replace("/support");
+    else error.textContent = (await response.json()).detail;
+  } catch {
+    error.textContent = "Сервер недоступен. Повторите попытку.";
+  }
+};
+</script>
+</html>

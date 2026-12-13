@@ -50,7 +50,7 @@ footer { padding:10px; text-align:center; color:#52695f; font-size:13px }
 @media(max-width:720px) {
   .panel { grid-template-columns:1fr; min-height:350px; height:calc(100dvh - 140px) }
   aside,section { grid-area:1/1 }
-  .open aside, .panel:not(.open) section, header small { display:none }
+  .open aside, .panel:not(.open) section, header small,header .logo { display:none }
   #back { display:block }
   .row,form,#log { padding:12px }
   header { height:65px }
@@ -61,7 +61,7 @@ footer { padding:10px; text-align:center; color:#52695f; font-size:13px }
 </head>
 <body>
 <main>
-<header><span class="logo"></span><strong>Лист Банк</strong><small>Кабинет оператора</small><a href="/chat">Чат клиента</a></header>
+<header><span class="logo"></span><strong>Лист Банк</strong><small>Кабинет оператора</small><a href="/chat">Чат клиента</a><form action="/api/logout" method="post" style="padding:0"><button>Выйти</button></form></header>
 <div class="panel">
   <aside>
     <div class="filters">
@@ -105,7 +105,7 @@ const category = document.querySelector("#category");
 const list = document.querySelector("#list");
 const log = document.querySelector("#log");
 const reply = document.querySelector("#reply");
-const form = document.querySelector("form");
+const form = document.querySelector("section form");
 let active;
 
 function add(parent, tag, text) {

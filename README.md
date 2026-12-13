@@ -17,10 +17,11 @@ python app.py
 
 ## Сайт в браузере
 
-В PowerShell из папки проекта:
+В PowerShell 7 из папки проекта:
 
 ```powershell
 python -m pip install -r requirements.txt
+$env:OPERATOR_PASSWORD = Read-Host 'Пароль оператора' -MaskInput
 python -m uvicorn server:app --host 127.0.0.1 --port 8000
 ```
 
@@ -32,6 +33,6 @@ python -m uvicorn server:app --host 127.0.0.1 --port 8000
 Проверка сервера: http://127.0.0.1:8000/health
 Документация FastAPI: http://127.0.0.1:8000/docs
 
-Для сводки запустите Ollama с моделью qwen3:4b. В /docs откройте POST /api/summary,
+Задайте пароль при запуске. Войдите через /support. Сеанс действует 8 часов или до перезапуска сервера. Для сводки в том же браузере запустите Ollama с моделью qwen3:4b. В /docs откройте POST /api/summary,
 нажмите Try it out, укажите переписку в text и число примеров в example_count (0, 1, 2 или 5).
 Нажмите Execute.

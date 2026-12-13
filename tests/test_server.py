@@ -12,7 +12,7 @@ class ChatTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        config = patch.dict("os.environ", CHAT_DB=str(Path(folder.name) / "chat.sqlite"))
+        config = patch.dict("os.environ", OPERATOR_PASSWORD="тест", CHAT_DB=str(Path(folder.name) / "chat.sqlite"))
         config.start()
         self.addCleanup(config.stop)
         self.client = TestClient(app)
@@ -37,9 +37,20 @@ class ChatTest(unittest.TestCase):
 
     @patch("server.summarize")
     def test_summary(self, model):
+        self.assertEqual(self.client.get("/support").url.path, "/login")
+        login = self.client.post("/api/login", json={"password": "ошибка"})
+        self.assertEqual(login.status_code, 401)
+        data = {"text": "Сбой"}
+        self.assertEqual(self.client.post("/api/summary", json=data).status_code, 401)
+        self.client.post("/api/login", json={"password": "тест"})
+        self.assertEqual(self.client.get("/support").url.path, "/support")
         model.return_value = {"summary": {"problem": "Сбой"}}
         self.assertEqual(self.client.post("/api/summary", json={"text": " "}).status_code, 400)
         model.assert_not_called()
         result = self.client.post("/api/summary", json={"text": "Сбой", "example_count": 5})
         self.assertEqual(result.json(), model.return_value)
         model.assert_called_once_with("Сбой", example_count=5)
+
+        self.client.post("/api/logout")
+        self.assertEqual(self.client.post("/api/summary", json=data).status_code, 401)
+        model.assert_called_once()

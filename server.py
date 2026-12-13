@@ -2,11 +2,12 @@ import hashlib
 import os
 import secrets
 import sqlite3
+from time import monotonic
 from contextlib import closing, contextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
@@ -61,9 +62,61 @@ def chat():
     return FileResponse(ROOT / "chat.html")
 
 
+SESSION_SECONDS = 8 * 3600
+sessions: dict[str, float] = {}
+
+
+class Login(BaseModel):
+    password: str = Field(min_length=1, max_length=256)
+
+
+def is_operator(request: Request):
+    token = request.cookies.get("operator", "")
+    return sessions.get(token, 0) > monotonic()
+
+
+def require_operator(request: Request):
+    if not is_operator(request):
+        raise HTTPException(401, "Войдите в кабинет оператора")
+
+
+@app.get("/login", include_in_schema=False)
+def login_page():
+    return FileResponse(ROOT / "templates" / "login.html")
+
+
+@app.post("/api/login")
+async def login(data: Login, request: Request, response: Response):
+    password = os.getenv("OPERATOR_PASSWORD")
+    if not password:
+        raise HTTPException(503, "Задайте OPERATOR_PASSWORD перед запуском сервера")
+    if not secrets.compare_digest(data.password.encode(), password.encode()):
+        raise HTTPException(401, "Неверный пароль")
+    now = monotonic()
+    for key, expiry in list(sessions.items()):
+        if expiry <= now:
+            del sessions[key]
+    sessions.pop(request.cookies.get("operator", ""), None)
+    token = secrets.token_urlsafe(32)
+    sessions[token] = now + SESSION_SECONDS
+    response.set_cookie("operator", token, httponly=True, samesite="strict",
+                        secure=request.url.scheme == "https", max_age=SESSION_SECONDS)
+    return {"role": "operator"}
+
+
+@app.post("/api/logout", include_in_schema=False)
+async def logout(request: Request):
+    sessions.pop(request.cookies.get("operator", ""), None)
+    response = RedirectResponse("/login", status_code=303)
+    response.delete_cookie("operator")
+    return response
+
+
 @app.get("/support", include_in_schema=False)
-def support():
-    return FileResponse(ROOT / "templates" / "support.html")
+def support(request: Request):
+    if not is_operator(request):
+        return RedirectResponse("/login", status_code=303)
+    return FileResponse(ROOT / "templates" / "support.html", headers={"Cache-Control": "no-store"})
 
 
 @app.get("/health")
@@ -71,7 +124,7 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/api/summary")
+@app.post("/api/summary", dependencies=[Depends(require_operator)])
 def summary(data: SummaryRequest):
     try:
         return summarize(data.text, example_count=data.example_count)
