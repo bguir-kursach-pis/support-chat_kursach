@@ -2,44 +2,92 @@ import hashlib
 import os
 import secrets
 import sqlite3
+from contextlib import closing, contextmanager
 from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from pydantic import BaseModel, ConfigDict, Field
+
+from summarizer import summarize
+
+ROOT = Path(__file__).resolve().parent
+app = FastAPI(title="Поддержка и сводки обращений")
 
 
-from flask import (Flask, abort, g, jsonify, redirect, render_template, request,
-                   send_from_directory, url_for)
+class Message(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    text: str = Field(min_length=1, max_length=1500)
 
-app = Flask(__name__, static_folder=None)
+
+class NewChat(Message):
+    name: str = Field(min_length=1, max_length=50)
+    phone: str = Field(default="", max_length=30)
+    category: Literal["Карты", "Переводы", "Приложение", "Другое"]
 
 
-@app.get("/")
+class SummaryRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=12000, pattern=r"\S")
+    example_count: Literal[0, 1, 2, 5] = 0
+
+
+@app.middleware("http")
+async def api_headers(request: Request, call_next):
+    path = request.url.path
+    if not path.startswith("/api/"):
+        return await call_next(request)
+    limit = 150000 if path == "/api/summary" else 16384
+    if int(request.headers.get("content-length", 0)) > limit:
+        return JSONResponse({"detail": "Слишком большой запрос"}, status_code=413)
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_input(request: Request, exc: RequestValidationError):
+    return JSONResponse({"detail": "Проверьте поля запроса"}, status_code=400)
+
+
+@app.get("/", include_in_schema=False)
 def index():
-    return redirect(url_for("chat"))
+    return RedirectResponse("/chat", status_code=302)
 
 
-@app.get("/chat")
+@app.get("/chat", include_in_schema=False)
 def chat():
-    return send_from_directory(app.root_path, "chat.html")
+    return FileResponse(ROOT / "chat.html")
 
 
-@app.get("/support")
+@app.get("/support", include_in_schema=False)
 def support():
-    return render_template("support.html")
+    return FileResponse(ROOT / "templates" / "support.html")
 
 
-app.config.update(
-    DATABASE=os.environ.get("CHAT_DB", str(Path(app.instance_path) / "chat.sqlite")),
-    MAX_CONTENT_LENGTH=16384,
-)
-CATEGORIES = ("Карты", "Переводы", "Приложение", "Другое")
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
+@app.post("/api/summary")
+def summary(data: SummaryRequest):
+    try:
+        return summarize(data.text, example_count=data.example_count)
+    except RuntimeError as exc:
+        raise HTTPException(503, "Проверьте Ollama и установленную модель") from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@contextmanager
 def database():
-    if "db" not in g:
-        path = Path(app.config["DATABASE"])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        g.db = sqlite3.connect(path)
-        g.db.row_factory = sqlite3.Row
-        g.db.executescript("""
+    path = Path(os.environ.get("CHAT_DB", ROOT / "instance" / "chat.sqlite"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(path)) as db:
+        db.row_factory = sqlite3.Row
+        db.executescript("""
             PRAGMA foreign_keys=ON;
             CREATE TABLE IF NOT EXISTS chats (
                 id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT, category TEXT NOT NULL
@@ -50,73 +98,45 @@ def database():
             );
             CREATE INDEX IF NOT EXISTS by_chat ON messages(chat_id, id);
         """)
-    return g.db
+        with db:
+            yield db
 
 
-@app.teardown_appcontext
-def close_database(error):
-    if "db" in g:
-        g.db.close()
-
-
-@app.after_request
-def no_cache(response):
-    if request.path.startswith("/api/"):
-        response.headers["Cache-Control"] = "no-store"
-    return response
-
-
-def chat_id():
+def chat_id(request: Request):
     return hashlib.sha256(request.cookies.get("chat", "").encode()).hexdigest()
 
 
-def field(key, limit, required=True):
-    data = request.get_json()
-    value = data.get(key, "") if isinstance(data, dict) else None
-    if not isinstance(value, str) or len(value) > limit or (required and not value.strip()):
-        abort(400)
-    return value.strip()
-
-
-def history(key):
-    db = database()
+def history(db, key):
     chat = db.execute("SELECT category FROM chats WHERE id=?", (key,)).fetchone()
     if not chat:
-        return jsonify(None)
+        return None
     rows = db.execute("SELECT body, created FROM messages WHERE chat_id=? ORDER BY id", (key,))
-    return jsonify(category=chat["category"], messages=[dict(row) for row in rows])
+    return {"category": chat["category"], "messages": [dict(row) for row in rows]}
 
 
 @app.get("/api/chat")
-def current_chat():
-    return history(chat_id())
+def current_chat(request: Request):
+    with database() as db:
+        return history(db, chat_id(request))
 
 
-@app.post("/api/chat")
-def start_chat():
-    name = field("name", 50)
-    phone = field("phone", 30, False)
-    category = field("category", 30)
-    text = field("text", 1500)
-    if category not in CATEGORIES:
-        abort(400)
+@app.post("/api/chat", status_code=201)
+def start_chat(data: NewChat, request: Request, response: Response):
     token = secrets.token_urlsafe(32)
     key = hashlib.sha256(token.encode()).hexdigest()
     with database() as db:
-        db.execute("INSERT INTO chats VALUES (?,?,?,?)", (key, name, phone, category))
-        db.execute("INSERT INTO messages(chat_id,body) VALUES (?,?)", (key, text))
-    response = history(key)
-    response.set_cookie("chat", token, httponly=True, samesite="Strict", max_age=2592000,
-                        secure=request.is_secure, path="/api")
-    return response, 201
+        db.execute("INSERT INTO chats VALUES (?,?,?,?)", (key, data.name, data.phone, data.category))
+        db.execute("INSERT INTO messages(chat_id,body) VALUES (?,?)", (key, data.text))
+        response.set_cookie("chat", token, httponly=True, samesite="strict", max_age=2592000,
+                            secure=request.url.scheme == "https", path="/api")
+        return history(db, key)
 
 
-@app.post("/api/messages")
-def send_message():
-    text = field("text", 1500)
-    key = chat_id()
+@app.post("/api/messages", status_code=201)
+def send_message(data: Message, request: Request):
+    key = chat_id(request)
     with database() as db:
         if not db.execute("SELECT 1 FROM chats WHERE id=?", (key,)).fetchone():
-            abort(404)
-        db.execute("INSERT INTO messages(chat_id,body) VALUES (?,?)", (key, text))
-    return history(key), 201
+            raise HTTPException(404, "Обращение не найдено")
+        db.execute("INSERT INTO messages(chat_id,body) VALUES (?,?)", (key, data.text))
+        return history(db, key)
