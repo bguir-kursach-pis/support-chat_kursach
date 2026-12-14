@@ -12,7 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-from summarizer import summarize
+from summarizer import summarize_thread as summarize
 
 ROOT = Path(__file__).resolve().parent
 app = FastAPI(title="Поддержка и сводки обращений")
@@ -30,7 +30,7 @@ class NewChat(Message):
 
 
 class SummaryRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=12000, pattern=r"\S")
+    text: str = Field(min_length=1, max_length=60000, pattern=r"\S")
     example_count: Literal[0, 1, 2, 5] = 0
 
 
@@ -39,7 +39,7 @@ async def api_headers(request: Request, call_next):
     path = request.url.path
     if not path.startswith("/api/"):
         return await call_next(request)
-    limit = 150000 if path == "/api/summary" else 16384
+    limit = 720000 if path == "/api/summary" else 16384
     if int(request.headers.get("content-length", 0)) > limit:
         return JSONResponse({"detail": "Слишком большой запрос"}, status_code=413)
     response = await call_next(request)

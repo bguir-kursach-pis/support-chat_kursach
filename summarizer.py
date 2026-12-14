@@ -1,6 +1,7 @@
 """Локальная суммаризация через Ollama. Только стандартная библиотека Python."""
 import argparse
 import json
+import os
 from pathlib import Path
 from urllib import error, request
 
@@ -78,7 +79,7 @@ def build_messages(text, example_count=0):
 
 def post_json(endpoint, payload, timeout=300):
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    req = request.Request("http://127.0.0.1:11434" + endpoint, data=data,
+    req = request.Request(os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") + endpoint, data=data,
                           headers={"Content-Type": "application/json"})
     # Локальный запрос не должен направляться через системный прокси.
     opener = request.build_opener(request.ProxyHandler({}))
@@ -118,6 +119,32 @@ def summarize(text, model=MODEL, example_count=0):
                     ("total_duration", "load_duration", "prompt_eval_count", "eval_count")},
         "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
     }
+
+
+def summarize_thread(text, example_count=0):
+    if len(text) > 60000:
+        raise ValueError("Максимальная длина переписки 60 000 символов.")
+    parts = []
+    while len(text) > 8000:
+        end = text.rfind("\n", 4000, 8000)
+        if end < 0:
+            end = 8000
+        parts.append(text[:end])
+        text = text[end:].lstrip()
+    if text.strip():
+        parts.append(text)
+    if len(parts) <= 1:
+        return summarize(text, example_count=example_count)
+    notes = []
+    for index, part in enumerate(parts, 1):
+        result = summarize(part, example_count=example_count)
+        notes.append(f"Часть {index}: " + readable(result["summary"]))
+    combined = "\n".join(notes)
+    if len(combined) >= len("\n".join(parts)):
+        raise ValueError("Промежуточные сводки слишком длинные.")
+    result = summarize_thread(combined, example_count)
+    result["parts"] = len(parts)
+    return result
 
 
 def readable(summary):
