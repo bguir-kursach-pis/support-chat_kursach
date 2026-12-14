@@ -57,6 +57,11 @@ footer { padding:10px; text-align:center; color:#52695f; font-size:13px }
   h2 { font-size:17px }
   article { max-width:94% }
 }
+details {padding:10px 20px; background:#e4f6ec; overflow:auto; max-height:43%; flex-shrink:0}
+summary {cursor:pointer; font-weight:600}
+details button {margin:8px; background:#00633e; color:white}
+details button:hover {background:#004529}
+#result {white-space:pre-line; overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -79,6 +84,12 @@ footer { padding:10px; text-align:center; color:#52695f; font-size:13px }
       <div><h2 id="name"></h2><small id="topic"></small></div>
       <button id="back">К списку</button>
     </div>
+    <details id="summary">
+      <summary>Сводка для второй линии</summary>
+      <label>Примеров <select id="shots" style="width:auto"><option>0</option><option>2</option><option>5</option></select></label>
+      <button id="generate">Подготовить сводку</button>
+      <div id="result" role="status"></div>
+    </details>
     <div id="log" role="log"></div>
     <form>
       <input id="reply" aria-label="Ответ клиенту" placeholder="Ответ клиенту" required maxlength="1500">
@@ -116,6 +127,8 @@ function render() {
   list.replaceChildren();
   log.replaceChildren();
   form.hidden = !active;
+  document.querySelector("#summary").hidden = !active;
+  document.querySelector("#result").textContent = active?.summary || "";
   document.querySelector("#name").textContent = active?.name || "Нет обращений";
   document.querySelector("#topic").textContent = active?.category || "";
   if (!active) {
@@ -167,6 +180,7 @@ async function refresh() {
       const previous = new Map(tickets.map(item => [item.id, item]));
       tickets = rows.map(row => {
         const item = previous.get(row.id) || {};
+        if (item.messages?.length !== row.messages.length) item.summary = "";
         row.messages.forEach(message => {
           message[1] = new Date(message[1]).toLocaleString("ru-RU", {dateStyle:"short", timeStyle:"short"});
         });
@@ -200,6 +214,38 @@ form.onsubmit = async event => {
     alert("Проверьте историю перед повторной отправкой.");
   } finally {
     button.disabled = false;
+  }
+};
+const generate = document.querySelector("#generate");
+generate.onclick = async () => {
+  const ticket = active;
+  if (!ticket || generate.disabled) return;
+  const size = ticket.messages.length;
+  const count = Number(document.querySelector("#shots").value);
+  const text = ticket.messages.map(([body, time, mine]) =>
+    (mine ? "Поддержка: " : "Клиент: ") + body).join("\n");
+  generate.disabled = true;
+  generate.textContent = "Обработка…";
+  try {
+    const result = await api("/api/summary", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text, example_count:count})
+    });
+    const s = result.summary;
+    ticket.summary = size === ticket.messages.length ? [
+      "Примеров: " + count,
+      "Проблема: " + s.problem,
+      "Действия: " + s.actions_taken,
+      "Статус: " + s.current_status,
+      "Открытые вопросы: " + s.unresolved_questions,
+      "Причина передачи: " + s.escalation_reason
+    ].join("\n") : "Чат обновился. Повторите запрос.";
+  } catch (error) {
+    ticket.summary = error.message;
+  } finally {
+    generate.disabled = false;
+    generate.textContent = "Подготовить сводку";
+    if (active === ticket) document.querySelector("#result").textContent = ticket.summary;
   }
 };
 render();
