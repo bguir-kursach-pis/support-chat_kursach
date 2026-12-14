@@ -81,24 +81,15 @@ footer { padding:10px; text-align:center; color:#52695f; font-size:13px }
     </div>
     <div id="log" role="log"></div>
     <form>
-      <input id="reply" aria-label="Пробный ответ" placeholder="Пробный ответ" required maxlength="1500">
+      <input id="reply" aria-label="Ответ клиенту" placeholder="Ответ клиенту" required maxlength="1500">
       <button>Отправить</button>
     </form>
   </section>
 </div>
-<footer>Учебный режим. Обращения вымышлены. Ответы видны только здесь до обновления страницы.</footer>
+<footer role="status">Загрузка обращений…</footer>
 </main>
 <script>
-const tickets = [
-  {name:"Мария Волкова", category:"Переводы", messages:[
-    ["Отправила перевод час назад. Деньги списались, но получатель их пока не видит.", "14:05"],
-    ["Какой статус указан в истории операций?", "14:07", true],
-    ["Всё ещё написано «В обработке».", "14:09"]
-  ]},
-  {name:"Илья Соколов", category:"Карты", messages:[["Банкомат вернул карту без наличных. Как проверить списание?", "13:52"]]},
-  {name:"Анна Коваль", category:"Приложение", messages:[["После обновления не открывается выписка.", "13:41"]]},
-  {name:"Павел Лис", category:"Другое", messages:[["Где получить справку о закрытии счёта?", "12:36"]]}
-];
+let tickets = [];
 const panel = document.querySelector(".panel");
 const search = document.querySelector("#search");
 const category = document.querySelector("#category");
@@ -154,16 +145,66 @@ function render() {
 reply.oninput = () => { active.draft = reply.value; };
 search.oninput = category.onchange = render;
 document.querySelector("#back").onclick = () => panel.classList.remove("open");
-form.onsubmit = event => {
+const statusLine = document.querySelector("footer");
+let revision = "";
+let loading = false;
+
+async function api(url, options) {
+  const response = await fetch(url, options);
+  if (response.status === 401) location.replace("/login");
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.detail || "Ошибка запроса");
+  return data;
+}
+
+async function refresh() {
+  if (loading) return;
+  loading = true;
+  try {
+    const rows = await api("/api/tickets");
+    const next = JSON.stringify(rows);
+    if (next !== revision) {
+      const previous = new Map(tickets.map(item => [item.id, item]));
+      tickets = rows.map(row => {
+        const item = previous.get(row.id) || {};
+        row.messages.forEach(message => {
+          message[1] = new Date(message[1]).toLocaleString("ru-RU", {dateStyle:"short", timeStyle:"short"});
+        });
+        return Object.assign(item, row);
+      });
+      revision = next;
+      render();
+    }
+    statusLine.textContent = rows.length ? "" : "Обращений пока нет";
+  } catch {
+    statusLine.textContent = "Нет связи с сервером. Повторяем запрос.";
+  } finally {
+    loading = false;
+  }
+}
+form.onsubmit = async event => {
   event.preventDefault();
-  if (!active || !reply.value.trim()) return;
-  const time = new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit"});
-  active.messages.push([reply.value.trim(), time, true]);
-  active.draft = "";
-  render();
-  reply.focus();
+  const ticket = active;
+  const text = reply.value;
+  const button = form.querySelector("button");
+  if (!ticket || !text.trim() || button.disabled) return;
+  button.disabled = true;
+  try {
+    await api("/api/tickets/" + ticket.id + "/reply", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text})
+    });
+    if (ticket.draft === text) ticket.draft = "";
+    if (active === ticket) reply.value = ticket.draft || "";
+    await refresh();
+  } catch {
+    alert("Проверьте историю перед повторной отправкой.");
+  } finally {
+    button.disabled = false;
+  }
 };
 render();
+refresh();
+setInterval(refresh, 4000);
 </script>
 </body>
 </html>

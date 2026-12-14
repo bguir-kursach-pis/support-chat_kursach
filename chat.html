@@ -196,12 +196,13 @@ const input = send.querySelector('input');
 const notice = document.querySelector('#alert');
 
 function showChat(data) {
+  main.dataset.version = JSON.stringify(data);
   entry.hidden = true;
   main.hidden = false;
   document.querySelector('.status').textContent = data.category;
   chat.replaceChildren();
   let day;
-  for (const {body, created} of data.messages) {
+  for (const {body, created, sender} of data.messages) {
     const date = new Date(created);
     const label = date.toLocaleDateString('ru-RU');
     if (day !== label) {
@@ -212,7 +213,7 @@ function showChat(data) {
       chat.append(divider);
     }
     const message = document.createElement('article');
-    message.className = 'mine';
+    if (sender !== 'operator') message.className = 'mine';
     const bubble = document.createElement('p');
     const time = document.createElement('time');
     time.dateTime = created;
@@ -288,6 +289,20 @@ async function restore() {
   }
 }
 restore();
+setInterval(async () => {
+  if (main.hidden) return;
+  const version = main.dataset.version;
+  try {
+    const response = await fetch('/api/chat');
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!main.hidden && data && version === main.dataset.version && JSON.stringify(data) !== version) {
+      showChat(data);
+    }
+  } catch {
+    // Следующий запрос повторится через четыре секунды.
+  }
+}, 4000);
 </script>
 </body>
 </html>
