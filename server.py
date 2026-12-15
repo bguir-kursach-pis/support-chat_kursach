@@ -1,4 +1,5 @@
 import hashlib
+import logging
 import os
 import secrets
 import sqlite3
@@ -42,7 +43,14 @@ async def api_headers(request: Request, call_next):
     limit = 720000 if path == "/api/summary" else 16384
     if int(request.headers.get("content-length", 0)) > limit:
         return JSONResponse({"detail": "Слишком большой запрос"}, status_code=413)
+    started = monotonic()
     response = await call_next(request)
+    route = request.scope.get("route")
+    logging.getLogger("uvicorn.error").info(
+        "%s %s status=%s elapsed_ms=%.1f",
+        request.method, getattr(route, "path", "unknown"), response.status_code,
+        (monotonic() - started) * 1000,
+    )
     response.headers["Cache-Control"] = "no-store"
     return response
 

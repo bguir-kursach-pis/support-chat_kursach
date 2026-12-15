@@ -1,0 +1,32 @@
+services:
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 30
+  download:
+    image: ollama/ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+    command: ["pull", "qwen3:4b"]
+  web:
+    build: .
+    environment:
+      OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:?Set OPERATOR_PASSWORD}
+      OLLAMA_URL: http://ollama:11434
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - chats:/app/instance
+    depends_on:
+      download:
+        condition: service_completed_successfully
+volumes:
+  models:
+  chats:
