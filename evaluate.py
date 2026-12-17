@@ -29,10 +29,10 @@ def scores(case, summary):
             "exact_facts": sum(hits) / len(hits)}
 
 
-def main():
-    dataset = (ROOT / "data/evaluation.json").read_bytes()
+def main(dataset_name="evaluation"):
+    dataset = (ROOT / f"data/{dataset_name}.json").read_bytes()
     cases = json.loads(dataset)
-    path = ROOT / "results" / "evaluation.jsonl"
+    path = ROOT / "results" / f"{dataset_name}.jsonl"
     path.parent.mkdir(exist_ok=True)
     version = hashlib.sha256(dataset + (ROOT / "summarizer.py").read_bytes()
                              + (ROOT / "data/demo_examples.json").read_bytes()).hexdigest()

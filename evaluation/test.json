@@ -1,0 +1,2034 @@
+{
+  "profile": {
+    "train": {
+      "source": "synthetic",
+      "language": "ru",
+      "count": 5,
+      "sha256": "42a7529e87250494963bf1c6f7417ba16032d31402e887a4fb735f7bb92d3a47",
+      "missing": 0,
+      "duplicates": 0,
+      "chars": [
+        114,
+        309
+      ],
+      "summary_chars": [
+        159,
+        201,
+        246,
+        295,
+        339
+      ],
+      "categories": {
+        "без разметки": 5
+      },
+      "turns": null
+    },
+    "validation": {
+      "source": "synthetic",
+      "language": "ru",
+      "count": 20,
+      "sha256": "5455efb4eeb23498d5ca0138471ef135cd439b1a6dd26e93eb7866d4e98f9242",
+      "missing": 0,
+      "duplicates": 0,
+      "chars": [
+        218,
+        279
+      ],
+      "summary_chars": [
+        92,
+        97,
+        100,
+        101,
+        102,
+        102,
+        105,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        120,
+        120,
+        124,
+        126
+      ],
+      "categories": {
+        "без разметки": 20
+      },
+      "turns": {
+        "1": 20
+      }
+    },
+    "test": {
+      "source": "synthetic",
+      "language": "ru",
+      "count": 20,
+      "sha256": "1a5831f5f701ba662e7ae58b58f95fa0e6a5c51112536779ae1d8d1d7a6b1078",
+      "missing": 0,
+      "duplicates": 0,
+      "chars": [
+        360,
+        1245
+      ],
+      "summary_chars": [
+        131,
+        138,
+        139,
+        143,
+        163,
+        164,
+        169,
+        174,
+        180,
+        180,
+        182,
+        183,
+        183,
+        189,
+        191,
+        193,
+        195,
+        196,
+        197,
+        202
+      ],
+      "categories": {
+        "Карты": 5,
+        "Платежи": 5,
+        "Доступ": 5,
+        "Документы": 5
+      },
+      "turns": {
+        "10": 4,
+        "16": 6,
+        "26": 10
+      }
+    }
+  },
+  "results": [
+    {
+      "summary": {
+        "problem": "Не удаётся активировать карту",
+        "actions_taken": "Смена ПИН в банкомате",
+        "current_status": "Карта по-прежнему неактивна",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Передаю второй линии, нужно проверить активацию"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1234831800,
+        "load_duration": 2567200,
+        "prompt_eval_count": 547,
+        "eval_count": 88
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 1,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.2452736000004734,
+      "noise": false,
+      "rouge_l": 0.717948717948718,
+      "token_f1": 0.717948717948718,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не удаётся активировать карту",
+        "actions_taken": "Клиент сменил ПИН в банкомате, но карта остаётся неактивной.",
+        "current_status": "Карта неактивна, обращение передаётся второй линии для проверки активации.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка активации карты второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1254146400,
+        "load_duration": 2046800,
+        "prompt_eval_count": 877,
+        "eval_count": 112
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 1,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.2598048999998355,
+      "noise": false,
+      "rouge_l": 0.4489795918367347,
+      "token_f1": 0.4489795918367347,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Не удаётся активировать карту",
+        "actions_taken": "Клиент сменил ПИН в банкомате, но карта остаётся неактивной.",
+        "current_status": "Карта неактивна. Обращение передаётся второй линии для проверки активации.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Второй линии нужно проверить активацию карты."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1329100500,
+        "load_duration": 3611500,
+        "prompt_eval_count": 1544,
+        "eval_count": 112
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 1,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.3358441000000312,
+      "noise": false,
+      "rouge_l": 0.5714285714285714,
+      "token_f1": 0.5714285714285714,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Не проходит оплата интернета",
+        "actions_taken": "Клиент выбрал провайдера, но платеж отклонён",
+        "current_status": "Платёж отклонён",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Передаю второй линии, нужно проверить шлюз платежей"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1033484600,
+        "load_duration": 2575800,
+        "prompt_eval_count": 552,
+        "eval_count": 88
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 2,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.0393710999996983,
+      "noise": true,
+      "rouge_l": 0.6842105263157895,
+      "token_f1": 0.6842105263157895,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не проходит оплата интернета, код ошибки B348",
+        "actions_taken": "Клиент перезапустил выбор провайдера, но платеж отклонён",
+        "current_status": "Оплата интернета отклонена, обращение передаётся второй линии для проверки шлюза платежей",
+        "unresolved_questions": "Причина ошибки B348 не установлена",
+        "escalation_reason": "Требуется проверка шлюза платежей второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1439041900,
+        "load_duration": 3289500,
+        "prompt_eval_count": 882,
+        "eval_count": 130
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 2,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.4719309000001886,
+      "noise": true,
+      "rouge_l": 0.33962264150943394,
+      "token_f1": 0.33962264150943394,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не проходит оплата интернета, ошибка B348.",
+        "actions_taken": "Клиент перезапустил выбор провайдера, но оплата отклонена.",
+        "current_status": "Оплата отклонена, обращение передаётся второй линии для проверки шлюза платежей.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка шлюза платежей второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1380173700,
+        "load_duration": 2635500,
+        "prompt_eval_count": 1549,
+        "eval_count": 118
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 2,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.3872366999994483,
+      "noise": true,
+      "rouge_l": 0.375,
+      "token_f1": 0.375,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Профиль заблокирован после поездки",
+        "actions_taken": "Подтверждение личности в отделении",
+        "current_status": "Профиль заблокирован",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Нужно снять ограничение"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 929771400,
+        "load_duration": 3202500,
+        "prompt_eval_count": 554,
+        "eval_count": 76
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 3,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 0.9500797999999122,
+      "noise": true,
+      "rouge_l": 0.6875,
+      "token_f1": 0.6875,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Профиль заблокирован после поездки",
+        "actions_taken": "Клиент подтвердил личность в отделении, профиль заблокирован",
+        "current_status": "Профиль заблокирован, обращение передаётся второй линии для снятия ограничения",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется снятие ограничения профиля второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1303783400,
+        "load_duration": 3099100,
+        "prompt_eval_count": 884,
+        "eval_count": 112
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 3,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.3106729999999516,
+      "noise": true,
+      "rouge_l": 0.4888888888888889,
+      "token_f1": 0.4888888888888889,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Профиль заблокирован после поездки, код ошибки B355.",
+        "actions_taken": "Клиент подтвердил личность в отделении, профиль заблокирован.",
+        "current_status": "Профиль заблокирован. Обращение передаётся второй линии для снятия ограничения.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется снятие ограничения профиля второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1406432600,
+        "load_duration": 3667600,
+        "prompt_eval_count": 1551,
+        "eval_count": 120
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 3,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.4125129000003653,
+      "noise": true,
+      "rouge_l": 0.5,
+      "token_f1": 0.5,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Старая фамилия в договоре после загрузки нового паспорта",
+        "actions_taken": "Клиент загрузил новый паспорт",
+        "current_status": "Фамилия не обновилась",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Передаю второй линии, нужно проверить синхронизацию данных"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1140171300,
+        "load_duration": 3313000,
+        "prompt_eval_count": 546,
+        "eval_count": 98
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 4,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.160702900000615,
+      "noise": false,
+      "rouge_l": 0.6190476190476191,
+      "token_f1": 0.7142857142857143,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "В договоре старая фамилия",
+        "actions_taken": "Клиент загрузил новый паспорт, но фамилия не обновилась.",
+        "current_status": "Отчёт не формируется, обращение передаётся второй линии для проверки синхронизации данных.",
+        "unresolved_questions": "Причина ошибки не установл: не указано",
+        "escalation_reason": "Требуется проверка синхронизации данных второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1383171700,
+        "load_duration": 3744700,
+        "prompt_eval_count": 876,
+        "eval_count": 122
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 4,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.40278330000001,
+      "noise": false,
+      "rouge_l": 0.4528301886792453,
+      "token_f1": 0.4528301886792453,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "В договоре старая фамилия",
+        "actions_taken": "Клиент загрузил новый паспорт, но фамилия не обновилась.",
+        "current_status": "В договоре остаётся старая фамилия. Обращение передаётся второй линии для проверки синхронизации данных.",
+        "unresolved_questions": "Причина ошибки синхронизации данных не установлена.",
+        "escalation_reason": "Требуется проверка синхронизации данных второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1560738900,
+        "load_duration": 4793100,
+        "prompt_eval_count": 1543,
+        "eval_count": 133
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 4,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.5806284000000232,
+      "noise": false,
+      "rouge_l": 0.43636363636363634,
+      "token_f1": 0.43636363636363634,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Перевыпуск карты застрял с кодом ошибки B369",
+        "actions_taken": "Повторный выбор отделения, переключение на мобильную сеть, перезапуск приложения",
+        "current_status": "Заявка зависла с кодом ошибки B3:69",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Передано на вторую линию для проверки очереди заявок"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1390102100,
+        "load_duration": 3658600,
+        "prompt_eval_count": 659,
+        "eval_count": 119
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 5,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.3981278999999631,
+      "noise": false,
+      "rouge_l": 0.2545454545454545,
+      "token_f1": 0.32727272727272727,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Застрял перевыпуск карты",
+        "actions_taken": "Проверка подключения без Wi-Fi (переключение на мобильную сеть), перезапуск приложения, повторный выбор отделения",
+        "current_status": "Заявка зависла с ошибкой B369",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка очереди заявок второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1267706700,
+        "load_duration": 2543500,
+        "prompt_eval_count": 989,
+        "eval_count": 110
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 5,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.296303899999657,
+      "noise": false,
+      "rouge_l": 0.2692307692307692,
+      "token_f1": 0.34615384615384615,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Застрял перевыпуск карты",
+        "actions_taken": "Проверка подключения без Wi-Fi: приложение работает на мобильной сети, остальные разделы открываются. Перезапуск приложения не помог: ошибка B369 повторяется.",
+        "current_status": "Заявка на перевыпуск карты зависла в очереди. Обращение передаётся второй линии для проверки очереди заявок.",
+        "unresolved_questions": "Причина ошибки B369 не установлена.",
+        "escalation_reason": "Требуется проверка очереди заявок второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1783384900,
+        "load_duration": 2697400,
+        "prompt_eval_count": 1656,
+        "eval_count": 153
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 5,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.8138103000001138,
+      "noise": false,
+      "rouge_l": 0.2535211267605634,
+      "token_f1": 0.30985915492957744,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Автоплатёж сработал после отключения подписки, код ошибки B376",
+        "actions_taken": "Проверка списка подписок, переключение на мобильную сеть, перезапуск приложения",
+        "current_status": "Код ошибки B376 сохранён, подписка отключена, деньги списаны",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Необходимо найти причину списания, код ошибки B376 сохранён"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1484380500,
+        "load_duration": 3149300,
+        "prompt_eval_count": 677,
+        "eval_count": 126
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 6,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.4917576999996527,
+      "noise": true,
+      "rouge_l": 0.4666666666666667,
+      "token_f1": 0.5,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не формируется отчёт за май, ошибка R17.",
+        "actions_taken": "Проверка в другом браузере не помогла, ошибка сохранилась.",
+        "current_status": "Отчёт не формируется, обращение передаётся второй линии.",
+        "unresolved_questions": "Причина ошибки R17 не установлена.",
+        "escalation_reason": "Требуется проверка формирования отчётов второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1347251900,
+        "load_duration": 2719200,
+        "prompt_eval_count": 1007,
+        "eval_count": 116
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 6,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.3721435999996174,
+      "noise": true,
+      "rouge_l": 0.06896551724137931,
+      "token_f1": 0.06896551724137931,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Автоплатёж сработал после отключения, но появляется ошибка B376 при попытке оплаты.",
+        "actions_taken": "Проверка списка подписок показала отключение подписки и списание денег. Приложение обновлено до версии 7.5.2. Переключение на мобильную сеть позволило открыть другие разделы. Перезапуск приложения не устранил ошибку B376.",
+        "current_status": "Ошибка B376 сохраняется после перезапуска приложения. Обращение передаётся второй линии для проверки причины списания.",
+        "unresolved_questions": "Причина ошибки B376 не установлена.",
+        "escalation_reason": "Требуется проверка причины ошибки B376 и списания денег второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2405074600,
+        "load_duration": 4820900,
+        "prompt_eval_count": 1674,
+        "eval_count": 211
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 6,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.4250725000001694,
+      "noise": true,
+      "rouge_l": 0.23157894736842105,
+      "token_f1": 0.23157894736842105,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Проблема с привязкой нового телефона (код ошибки B383)",
+        "actions_taken": "Отвязал старое устройство, переключился на мобильную сеть, перезапустил приложение",
+        "current_status": "Привязка недоступна (код ошибки B383)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Необходимо проверить регистрацию устройства на втором уровне поддержки"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1420282500,
+        "load_duration": 4299700,
+        "prompt_eval_count": 673,
+        "eval_count": 121
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 7,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.4376778999994713,
+      "noise": true,
+      "rouge_l": 0.32727272727272727,
+      "token_f1": 0.36363636363636365,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не привязывается новый телефон",
+        "actions_taken": "Проверка подключения без Wi-Fi (мобильная сеть), перезапуск приложения, отвязывание старого устройства",
+        "current_status": "Привязка недоступна, ошибка B383",
+        "unresolved_questions": "Причина ошибки B383 не установлена",
+        "escalation_reason": "Требуется проверка регистрации устройства второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1366391000,
+        "load_duration": 3643400,
+        "prompt_eval_count": 1003,
+        "eval_count": 117
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 7,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.396233200000097,
+      "noise": true,
+      "rouge_l": 0.2962962962962963,
+      "token_f1": 0.4074074074074074,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не привязывается новый телефон, ошибка B383.",
+        "actions_taken": "Клиент отвязал старое устройство, переключился на мобильную сеть, перезапустил приложение. Все действия не помогли: ошибка B383 сохраняется.",
+        "current_status": "Ошибка B383 сохраняется, обращение передаётся второй линии для проверки регистрации устройства.",
+        "unresolved_questions": "Причина ошибки B383 не установлена.",
+        "escalation_reason": "Требуется проверка регистрации устройства второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1744386300,
+        "load_duration": 3117200,
+        "prompt_eval_count": 1670,
+        "eval_count": 148
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 7,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.7526485999997021,
+      "noise": true,
+      "rouge_l": 0.38235294117647056,
+      "token_f1": 0.38235294117647056,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Отсутствие подписи на выписке",
+        "actions_taken": "Клиент скачал оригинал заново, переключился на мобильную сеть, перезапустил приложение",
+        "current_status": "Код ошибки B390 (подпись отсутствует)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Поддержка передала второй линии для проверки подписи банка"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1298410600,
+        "load_duration": 3588600,
+        "prompt_eval_count": 660,
+        "eval_count": 109
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 8,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.3056234000005134,
+      "noise": false,
+      "rouge_l": 0.38461538461538464,
+      "token_f1": 0.46153846153846156,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Нет подписи на выписке",
+        "actions_taken": "Клиент переключился на мобильную сеть, перезапустил приложение, проверил обновления, скачал оригинал заново",
+        "current_status": "Отчёт не формируется, ошибка B390 сохраняется, обращение передаётся второй линии для проверки подписи банка",
+        "unresolved_questions": "Причина ошибки B390 не установлена",
+        "escalation_reason": "Требуется проверка подписи банка второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1617877100,
+        "load_duration": 3639400,
+        "prompt_eval_count": 990,
+        "eval_count": 143
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 8,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.62504540000009,
+      "noise": false,
+      "rouge_l": 0.3125,
+      "token_f1": 0.375,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Нет подписи на выписке",
+        "actions_taken": "Клиент скачал оригинал заново, переключился на мобильную сеть, перезапустил приложение. Все действия не устранили ошибку B390.",
+        "current_status": "В приложении отсутствует подпись на выписке. Обращение передаётся второй линии для проверки подпись банка.",
+        "unresolved_questions": "Причина ошибки B390 не установлена.",
+        "escalation_reason": "Требуется проверка подпись банка второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1758665400,
+        "load_duration": 2564100,
+        "prompt_eval_count": 1657,
+        "eval_count": 149
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 8,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.7652828999998746,
+      "noise": false,
+      "rouge_l": 0.35294117647058826,
+      "token_f1": 0.4117647058823529,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Карта не добавляется в кошелёк",
+        "actions_taken": "Удаление старой карты, переключение на мобильную сеть, перезапуск приложения",
+        "current_status": "Ошибка B397 (добавление отклонено)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Необходимо проверить выпуск токена"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1192478600,
+        "load_duration": 3383800,
+        "prompt_eval_count": 665,
+        "eval_count": 99
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 9,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.2215701999994053,
+      "noise": false,
+      "rouge_l": 0.5,
+      "token_f1": 0.5833333333333334,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Карта не добавляется в кошелёк",
+        "actions_taken": "Клиент удалил старую карту, переключился на мобильную сеть, перезапустил приложение. Ошибка B397 сохраняется.",
+        "current_status": "Отчёт не формируется, обращение передаётся второй линии.",
+        "unresolved_questions": "Причина ошибки B397 не установлена.",
+        "escalation_reason": "Требуется проверка выпуска токена второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1558153400,
+        "load_duration": 2831100,
+        "prompt_eval_count": 995,
+        "eval_count": 136
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 9,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.5641772999997556,
+      "noise": false,
+      "rouge_l": 0.36666666666666664,
+      "token_f1": 0.43333333333333335,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Карта не добавляется в кошелёк",
+        "actions_taken": "Клиент удалил старую карту, переключился на мобильную сеть, перезапустил приложение. Ошибка B397 сохраняется.",
+        "current_status": "Карта не добавляется в кошелёк. Обращение передаётся второй линии для проверки выпуска токена.",
+        "unresolved_questions": "Причина ошибки B397 не установлена.",
+        "escalation_reason": "Требуется проверка выпуска токена второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1800758900,
+        "load_duration": 3635500,
+        "prompt_eval_count": 1662,
+        "eval_count": 152
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 9,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.8080989999998565,
+      "noise": false,
+      "rouge_l": 0.3333333333333333,
+      "token_f1": 0.3939393939393939,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не открывается оплата по QR-коду",
+        "actions_taken": "Разрешение доступа к камере, переключение на мобильную сеть, перезапуск приложения",
+        "current_status": "Ошибка B4: код не читается (последнее подтверждённое состояние)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не открывается оплата по QR-коду, код B404, проблема не решена после попыток разрешения доступа к камере, переключения на мобильную сеть и перезапуска приложения"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1765816200,
+        "load_duration": 2307600,
+        "prompt_eval_count": 678,
+        "eval_count": 156
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 10,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.7914287999992666,
+      "noise": true,
+      "rouge_l": 0.2857142857142857,
+      "token_f1": 0.38961038961038963,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не открывается оплата по QR-коду, ошибка B404",
+        "actions_taken": "Проверка подключения без Wi-Fi (мобильная сеть), перезапуск приложения, разрешение доступа к камере",
+        "current_status": "Ошибка B404 сохраняется после перезапуска приложения",
+        "unresolved_questions": "Причина ошибки B404 не установлена",
+        "escalation_reason": "Требуется проверка распознавания QR-кода второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1576474600,
+        "load_duration": 3816100,
+        "prompt_eval_count": 1008,
+        "eval_count": 138
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 10,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.5978636999998344,
+      "noise": true,
+      "rouge_l": 0.30303030303030304,
+      "token_f1": 0.3333333333333333,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не открывается оплата по QR-коду, ошибка B404.",
+        "actions_taken": "Клиент разрешил доступ к камере, переключился на мобильную сеть, перезапустил приложение. Все действия не помогли: ошибка B404 сохраняется.",
+        "current_status": "Оплата по QR-коду не работает. Обращение передаётся второй линии для проверки распознавания.",
+        "unresolved_questions": "Причина ошибки B404 не установлена.",
+        "escalation_reason": "Требуется проверка распознавания QR-кода второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1951863500,
+        "load_duration": 3283000,
+        "prompt_eval_count": 1675,
+        "eval_count": 168
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 10,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.9807155000007697,
+      "noise": true,
+      "rouge_l": 0.41025641025641024,
+      "token_f1": 0.41025641025641024,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Пропал доступ к детскому счёту",
+        "actions_taken": "Обновил согласие, перезапустил приложение, проверил подключение без Wi-Fi, отправил снимок экрана",
+        "current_status": "Счёт скрыт (код ошибки B411)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Необходимо восстановить права на детский счёт"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1352389300,
+        "load_duration": 3256500,
+        "prompt_eval_count": 866,
+        "eval_count": 109
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 11,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.3777675000001182,
+      "noise": true,
+      "rouge_l": 0.4727272727272727,
+      "token_f1": 0.5454545454545454,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Пропал доступ к детскому счёту",
+        "actions_taken": "Обновление согласия, переключение на мобильную сеть, перезапуск приложения, проверка подключения без Wi-Fi, отправка снимка экрана без личных данных",
+        "current_status": "Счёт скрыт, доступ к детскому счёту пропал, ошибка B411",
+        "unresolved_questions": "Причина ошибки B411 не установлена, требуется восстановление прав",
+        "escalation_reason": "Требуется восстановление прав на детский счёт через вторую линию"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1801378400,
+        "load_duration": 3086100,
+        "prompt_eval_count": 1196,
+        "eval_count": 156
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 11,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.8277336000001014,
+      "noise": true,
+      "rouge_l": 0.24,
+      "token_f1": 0.32,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Пропал доступ к детскому счёту, ошибка B411.",
+        "actions_taken": "Обновление согласия не помогло. Приложение перезапущено, ошибка B411 сохраняется. Проверка подключения без Wi-Fi показала, что другие разделы открываются. Снимок экрана с ошибкой отправлен.",
+        "current_status": "Счёт скрыт. Обращение передаётся второй линии для восстановления прав.",
+        "unresolved_questions": "Причина ошибки B411 не установлена.",
+        "escalation_reason": "Требуется восстановление прав на детский счёт второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2003979800,
+        "load_duration": 2646200,
+        "prompt_eval_count": 1863,
+        "eval_count": 165
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 11,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.0271130999999514,
+      "noise": true,
+      "rouge_l": 0.3076923076923077,
+      "token_f1": 0.3076923076923077,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не загружается фото паспорта",
+        "actions_taken": "Уменьшил файл до 1 МБ, переключился на мобильную сеть, перезапустил приложение, проверил историю прошлых обращений",
+        "current_status": "Ошибка B418 (загрузка прерывается)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Ошибка B418 повторяется после попыток уменьшения файла, переключения на мобильную сеть и перезапуска приложения"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1679889000,
+        "load_duration": 2629100,
+        "prompt_eval_count": 864,
+        "eval_count": 141
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 12,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.6875847000001158,
+      "noise": false,
+      "rouge_l": 0.3283582089552239,
+      "token_f1": 0.44776119402985076,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не загружается фото паспорта",
+        "actions_taken": "Проверка в другом браузере не помогла, ошибка сохранилась.",
+        "current_status": "Отчёт не формируется, обращение передаётся второй линии.",
+        "unresolved_questions": "Причина ошибки R17 не установлена.",
+        "escalation_reason": "Требуется проверка формирования отчётов второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1368373100,
+        "load_duration": 3638700,
+        "prompt_eval_count": 1194,
+        "eval_count": 111
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 12,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.3746743000001516,
+      "noise": false,
+      "rouge_l": 0.20689655172413793,
+      "token_f1": 0.20689655172413793,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Не загружается фото паспорта",
+        "actions_taken": "Уменьшил файл до 1 МБ, переключился на мобильную сеть, перезапустил приложение. Ошибка B418 сохраняется.",
+        "current_status": "Файл не загружается, ошибка B418 повторяется. Обращение передаётся второй линии для проверки приёма файлов.",
+        "unresolved_questions": "Причина ошибки B418 не установлена.",
+        "escalation_reason": "Требуется проверка приёма файлов второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1866186000,
+        "load_duration": 2573500,
+        "prompt_eval_count": 1861,
+        "eval_count": 153
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 12,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.8728706000001694,
+      "noise": false,
+      "rouge_l": 0.30985915492957744,
+      "token_f1": 0.36619718309859156,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Нельзя отключить покупки в сети",
+        "actions_taken": "Клиент сохранил запрет повторно, переключился на мобильную сеть, перезапустил приложение, проверил историю прошлых обращений, отправил снимок экрана без личных данных",
+        "current_status": "Последнее подтверждённое состояние: покупки разрешены (код ошибки B425)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Необходимо проверить настройки карты"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1684820500,
+        "load_duration": 3217500,
+        "prompt_eval_count": 861,
+        "eval_count": 142
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 13,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.7204719999999725,
+      "noise": false,
+      "rouge_l": 0.48484848484848486,
+      "token_f1": 0.5454545454545454,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Нельзя отключить покупки в сети",
+        "actions_taken": "Проверка подключения без Wi-Fi (мобильная сеть), перезапуск приложения, проверка истории обращений, отправка снимка экрана без личных данных",
+        "current_status": "Отчёт о проблеме передаётся второй линии для проверки настроек карты",
+        "unresolved_questions": "Причина ошибки B425 не установлена",
+        "escalation_reason": "Требуется проверка настроек карты второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1673747000,
+        "load_duration": 2595300,
+        "prompt_eval_count": 1191,
+        "eval_count": 141
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 13,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.6801918999999543,
+      "noise": false,
+      "rouge_l": 0.22535211267605634,
+      "token_f1": 0.28169014084507044,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Нельзя отключить покупки в сети",
+        "actions_taken": "Клиент сохранил запрет повторно, переключился на мобильную сеть, перезапустил приложение. После этого покупки разрешены.",
+        "current_status": "Покупки разрешены, но ошибка B425 сохраняется при попытке отключения.",
+        "unresolved_questions": "Причина ошибки B425 не установлена.",
+        "escalation_reason": "Требуется проверка настроек карты второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1744562500,
+        "load_duration": 2564500,
+        "prompt_eval_count": 1858,
+        "eval_count": 141
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 13,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.7522143000005599,
+      "noise": false,
+      "rouge_l": 0.36363636363636365,
+      "token_f1": 0.45454545454545453,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не сохраняется шаблон оплаты",
+        "actions_taken": "Клиент сократил название шаблона, переключился на мобильную сеть, перезапустил приложение, отправил снимок экрана без личных данных",
+        "current_status": "Ошибка B432 сохраняется после перезапуска приложения",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Ошибка сохраняется после нескольких попыток исправления, клиент упомянул, что проблема возникла вчера около 12:15, приложение версии 7.13.2, шаблон исчезает после попыток сохранения"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2024585600,
+        "load_duration": 2564400,
+        "prompt_eval_count": 870,
+        "eval_count": 175
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 14,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.0314939999998387,
+      "noise": true,
+      "rouge_l": 0.2857142857142857,
+      "token_f1": 0.36363636363636365,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не сохраняется шаблон оплаты",
+        "actions_taken": "Проверка подключения без Wi-Fi (мобильная сеть), перезапуск приложения, проверка настройки после предыдущего обращения, отправка снимка экрана без личных данных",
+        "current_status": "Шаблон исчезает после попыток сохранения, ошибка B432 сохраняется",
+        "unresolved_questions": "Причина ошибки B432 не установлена",
+        "escalation_reason": "Требуется проверка сохранения шаблона второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1757247000,
+        "load_duration": 2738000,
+        "prompt_eval_count": 1200,
+        "eval_count": 151
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 14,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.7643639999996594,
+      "noise": true,
+      "rouge_l": 0.23880597014925373,
+      "token_f1": 0.3283582089552239,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не сохраняется шаблон оплаты, ошибка B432.",
+        "actions_taken": "Клиент сократил название шаблона, но после этого шаблон исчез. Переключение на мобильную сеть позволило открыть другие разделы приложения. Перезапуск приложения не устранил ошибку B432. Клиент подтвердил, что на другом устройстве настройки не менялись.",
+        "current_status": "Шаблон оплаты исчез. Обращение передаётся второй линии для проверки сохранения.",
+        "unresolved_questions": "Причина ошибки B432 не установлена.",
+        "escalation_reason": "Требуется проверка сохранения шаблона оплаты второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2326283600,
+        "load_duration": 2156700,
+        "prompt_eval_count": 1867,
+        "eval_count": 196
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 14,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.3443083000001934,
+      "noise": true,
+      "rouge_l": 0.2823529411764706,
+      "token_f1": 0.2823529411764706,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не приходят запросы подтверждения",
+        "actions_taken": "Проверка подключения без Wi-Fi, перезапуск приложения, проверка версии приложения (7.14.2), сверка истории прошлых обращений",
+        "current_status": "Ошибка B439 сохраняется после перезапуска приложения и проверки подключения без Wi-Fi",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Ошибка B439 сохраняется после повторных попыток исправления, требуется проверка доставки"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1669079500,
+        "load_duration": 2576400,
+        "prompt_eval_count": 870,
+        "eval_count": 141
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 15,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.675325499999417,
+      "noise": true,
+      "rouge_l": 0.2318840579710145,
+      "token_f1": 0.2608695652173913,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не приходят запросы подтверждения",
+        "actions_taken": "Проверка подключения без Wi-Fi, перезапуск приложения, проверка версии приложения (7.14.2), проверка истории прошлых обращений",
+        "current_status": "Ошибка B439 сохраняется после перезапуска приложения и проверки подключения без Wi-Fi",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка доставки запросов второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1563712900,
+        "load_duration": 2828200,
+        "prompt_eval_count": 1200,
+        "eval_count": 131
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 15,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.5708112000002075,
+      "noise": true,
+      "rouge_l": 0.24615384615384617,
+      "token_f1": 0.27692307692307694,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не приходят запросы подтверждения после обновления приложения до версии 7.14.2.",
+        "actions_taken": "Клиент включил уведомления, переключился на мобильную сеть, перезапустил приложение. Ошибка B439 сохраняется.",
+        "current_status": "Запросы подтверждения отсутствуют. Обращение передаётся второй линии для проверки доставки.",
+        "unresolved_questions": "Причина ошибки B439 не установлена.",
+        "escalation_reason": "Требуется проверка доставки второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1942512200,
+        "load_duration": 3468700,
+        "prompt_eval_count": 1867,
+        "eval_count": 161
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 15,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.9622690000005605,
+      "noise": true,
+      "rouge_l": 0.2647058823529412,
+      "token_f1": 0.35294117647058826,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Неверная валюта в справке (код B446)",
+        "actions_taken": "Клиент выбрал счёт в евро, переключился на мобильную сеть, перезапустил приложение, отправил снимок экрана без личных данных",
+        "current_status": "Справка выводится в рублях (код B446)",
+        "unresolved_questions": "Не указано, какая версия приложения используется (клиент указал 7.15.2, но поддержка не подтверждает)",
+        "escalation_reason": "Необходимо проверить расчёт валюты, так как ошибка повторяется после перезапуска приложения и не устраняется при изменении сети"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2103975500,
+        "load_duration": 2057300,
+        "prompt_eval_count": 859,
+        "eval_count": 181
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 16,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.112788499999624,
+      "noise": false,
+      "rouge_l": 0.3595505617977528,
+      "token_f1": 0.4943820224719101,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "В справке неверная валюта",
+        "actions_taken": "Клиент проверил подключение без Wi-Fi, перезапустил приложение, выбрал счёт в евро, но справка отображается в рублях. Ошибка B446 повторяется.",
+        "current_status": "Отчёт о проблеме передаётся второй линии для проверки расчёта валюты.",
+        "unresolved_questions": "Причина ошибки B446 не установлена.",
+        "escalation_reason": "Требуется проверка расчёта валюты второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1723243000,
+        "load_duration": 3413500,
+        "prompt_eval_count": 1189,
+        "eval_count": 147
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 16,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.7292139999999563,
+      "noise": false,
+      "rouge_l": 0.3561643835616438,
+      "token_f1": 0.4383561643835616,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "В справке неверная валюта",
+        "actions_taken": "Клиент выбрал счёт в евро, но справка отображается в рублях. Проверка подключения без Wi-Fi показала, что другие разделы открываются. Перезапуск приложения не помог. Снимок экрана с ошибкой отправлен.",
+        "current_status": "В справке отображается валюта в рублях, ошибка B446 сохраняется. Обращение передаётся второй линии для проверки расчёта валюты.",
+        "unresolved_questions": "Причина ошибки B446 не установлена.",
+        "escalation_reason": "Требуется проверка расчёта валюты второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2171698900,
+        "load_duration": 4711900,
+        "prompt_eval_count": 1856,
+        "eval_count": 181
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 16,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.179561300000387,
+      "noise": false,
+      "rouge_l": 0.3595505617977528,
+      "token_f1": 0.42696629213483145,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не удаётся разблокировать карту",
+        "actions_taken": "Проверка версии приложения (7.16.2), переключение на мобильную сеть, перезапуск приложения, проверка истории прошлых обращений, отправка снимка экрана без личных данных",
+        "current_status": "Блокировка карты активна (код B453)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не удаётся разблокировать карту, код B453, блокировка активна"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1687227400,
+        "load_duration": 2723600,
+        "prompt_eval_count": 860,
+        "eval_count": 144
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 17,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.714464699999553,
+      "noise": false,
+      "rouge_l": 0.23880597014925373,
+      "token_f1": 0.29850746268656714,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не удаётся разблокировать карту",
+        "actions_taken": "Проверка подключения без Wi-Fi (переключение на мобильную сеть), перезапуск приложения, проверка истории прошлых обращений, отправка снимка экрана без личных данных",
+        "current_status": "Блокировка карты активна, ошибка B453 сохраняется",
+        "unresolved_questions": "Причина блокировки карты не установлена",
+        "escalation_reason": "Требуется проверка причины блокировки карты второй линией"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1711816200,
+        "load_duration": 3140300,
+        "prompt_eval_count": 1190,
+        "eval_count": 145
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 17,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.7194636000003811,
+      "noise": false,
+      "rouge_l": 0.2608695652173913,
+      "token_f1": 0.34782608695652173,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не удаётся разблокировать карту",
+        "actions_taken": "Клиент подтвердил операцию кодом, переключился на мобильную сеть, перезапустил приложение. Ошибка B453 сохраняется.",
+        "current_status": "Блокировка карты активна. Обращение передаётся второй линии для проверки причины блокировки.",
+        "unresolved_questions": "Причина ошибки блокировки B453 не установлена.",
+        "escalation_reason": "Требуется проверка причины блокировки карты второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1819818700,
+        "load_duration": 2053100,
+        "prompt_eval_count": 1857,
+        "eval_count": 149
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 17,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.8266966999999568,
+      "noise": false,
+      "rouge_l": 0.3283582089552239,
+      "token_f1": 0.417910447761194,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не проходит досрочное погашение",
+        "actions_taken": "Пополнение основного счёта, переключение на мобильную сеть, перезапуск приложения, проверка истории прошлых обращений",
+        "current_status": "Заявление отклонено (код ошибки B460)",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не проходит досрочное погашение, код ошибки B460, заявление отклонено"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1625593500,
+        "load_duration": 3783400,
+        "prompt_eval_count": 872,
+        "eval_count": 134
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 18,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.655033299999559,
+      "noise": true,
+      "rouge_l": 0.2711864406779661,
+      "token_f1": 0.3050847457627119,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не проходит досрочное погашение, ошибка B460",
+        "actions_taken": "Проверка в другом браузере не помогла, ошибка сохранилась.",
+        "current_status": "Отчёт не формируется, обращение передаётся второй линии.",
+        "unresolved_questions": "Причина ошибки R17 не установлена.",
+        "escalation_reason": "Требуется проверка формирования отчётов второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1467151200,
+        "load_duration": 3235600,
+        "prompt_eval_count": 1202,
+        "eval_count": 121
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 18,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.4948660000000018,
+      "noise": true,
+      "rouge_l": 0.2413793103448276,
+      "token_f1": 0.2413793103448276,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не проходит досрочное погашение, ошибка B460.",
+        "actions_taken": "Пополнение основного счёта не помогло: заявление отклонено. Переключение на мобильную сеть позволило открыть другие разделы приложения, но ошибка B460 повторилась после перезапуска приложения. Проверка подключения без Wi-Fi не устранила проблему. Клиент подтвердил, что настройки не изменялись после предыдущего обращения.",
+        "current_status": "Заявление отклонено, ошибка B460 сохраняется. Обращение передаётся второй линии для проверки графика кредита.",
+        "unresolved_questions": "Причина ошибки B460 не установлена.",
+        "escalation_reason": "Требуется проверка графика кредита второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2569031100,
+        "load_duration": 3093000,
+        "prompt_eval_count": 1869,
+        "eval_count": 219
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 18,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.576804400000583,
+      "noise": true,
+      "rouge_l": 0.22916666666666666,
+      "token_f1": 0.22916666666666666,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Сеанс обрывается с кодом ошибки B467",
+        "actions_taken": "Клиент включил автоматическое время, переключился на мобильную сеть, перезапустил приложение. Поддержка проверила версию приложения (7.18.2), запросила историю прошлых обращений и снимок экрана без личных данных.",
+        "current_status": "Сеанс обрывается с кодом ошибки B467. Снимок экрана с ошибкой отправлен. Поддержка передаёт вопрос на второй уровень для проверки срока сессии.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Поддержка передаёт вопрос на второй уровень для проверки срока сессии"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2206347100,
+        "load_duration": 3280000,
+        "prompt_eval_count": 870,
+        "eval_count": 190
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 19,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.228660000000673,
+      "noise": true,
+      "rouge_l": 0.2608695652173913,
+      "token_f1": 0.2826086956521739,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Сеанс обрывается с кодом ошибки B467",
+        "actions_taken": "Проверка подключения без Wi-Fi (мобильная сеть), перезапуск приложения, проверка истории обращений, отправка снимка экрана без личных данных",
+        "current_status": "Сеанс обрывается с кодом ошибки B467, обращение передаётся второй линии для проверки срока сессии",
+        "unresolved_questions": "Причина ошибки B467 не установлена",
+        "escalation_reason": "Требуется проверка срока сессии и причины ошибки B467"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1901563700,
+        "load_duration": 3090000,
+        "prompt_eval_count": 1200,
+        "eval_count": 164
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 19,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 1.9077442999996492,
+      "noise": true,
+      "rouge_l": 0.18181818181818182,
+      "token_f1": 0.23376623376623376,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Сеанс приложения закрывается с кодом ошибки B467.",
+        "actions_taken": "Клиент включил автоматическое время, переключился на мобильную сеть, перезапустил приложение. Ошибка B467 повторяется.",
+        "current_status": "Сеанс закрывается с ошибкой B467. Обращение передаётся второй линии для проверки срока сессии.",
+        "unresolved_questions": "Причина ошибки B467 не установлена.",
+        "escalation_reason": "Требуется проверка срока сессии для определения причины ошибки B467."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1997366100,
+        "load_duration": 3619400,
+        "prompt_eval_count": 1867,
+        "eval_count": 165
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 19,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.0054534999999305,
+      "noise": true,
+      "rouge_l": 0.2465753424657534,
+      "token_f1": 0.3013698630136986,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Договор не отправляется на почту",
+        "actions_taken": "Проверка папки спама, переключение на мобильную сеть, перезапуск приложения, проверка версии приложения (7.19.2), отправка снимка экрана без личных данных",
+        "current_status": "Ошибка B474 сохраняется после перезапуска приложения и проверки подключения без Wi-Fi",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Ошибка B474 сохраняется после нескольких попыток исправления, клиент упомянул, что проблема возникла вчера около 18:15, приложение версии 7.19.2, ранее уже обращался по этой проблеме, но чат закрылся до ответа"
+      },
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2324315900,
+        "load_duration": 3667100,
+        "prompt_eval_count": 858,
+        "eval_count": 204
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 20,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.3328856999996788,
+      "noise": false,
+      "rouge_l": 0.1836734693877551,
+      "token_f1": 0.2653061224489796,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Договор не отправляется на почту",
+        "actions_taken": "Проверка папки спама, переключение на мобильную сеть, перезапуск приложения, проверка версии приложения (7.19.2), отправка снимка экрана без личных данных",
+        "current_status": "Ошибка B474 сохраняется после перезапуска приложения и проверки подключения без Wi-Fi",
+        "unresolved_questions": "Причина ошибки B474 не установлена, требуется проверка отправки договора второй линией",
+        "escalation_reason": "Требуется проверка отправки договора второй линией из-за неисправности отправки писем"
+      },
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2079422100,
+        "load_duration": 3422300,
+        "prompt_eval_count": 1188,
+        "eval_count": 181
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 20,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.0870543999999427,
+      "noise": false,
+      "rouge_l": 0.20930232558139536,
+      "token_f1": 0.27906976744186046,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Договор не отправляется на почту",
+        "actions_taken": "Проверка папки спама не помогла. Приложение версии 7.19.2. Переключение на мобильную сеть позволило открыть другие разделы. Перезапуск приложения не устранил ошибку B474. Снимок экрана с ошибкой отправлен.",
+        "current_status": "Договор не отправляется на почту. Обращение передаётся второй линии для проверки отправки.",
+        "unresolved_questions": "Причина ошибки B474 не установлена.",
+        "escalation_reason": "Требуется проверка отправки договора второй линией."
+      },
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v2",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2132244100,
+        "load_duration": 3123900,
+        "prompt_eval_count": 1855,
+        "eval_count": 177
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "case": 20,
+      "version": "e611418d4089776bf1efdba27cc24e654a3b189ab96832ba1b793c575161bbe9",
+      "seconds": 2.1396875999998883,
+      "noise": false,
+      "rouge_l": 0.24096385542168675,
+      "token_f1": 0.26506024096385544,
+      "exact_facts": 0.5
+    }
+  ]
+}
