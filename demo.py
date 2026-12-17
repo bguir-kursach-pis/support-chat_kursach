@@ -28,6 +28,10 @@ if submit:
         for key, label in FIELDS.items():
             st.subheader(label)
             st.text(result["summary"][key])
+        if result["source_codes"]:
+            st.text("Коды в переписке: " + ", ".join(result["source_codes"]))
+        if result["unconfirmed_codes"]:
+            st.warning("Сверьте коды из ответа: " + ", ".join(result["unconfirmed_codes"]))
         st.caption(result["limitations"])
     except httpx.HTTPStatusError as error:
         st.error(error.response.json().get("detail", "Ошибка запроса"))

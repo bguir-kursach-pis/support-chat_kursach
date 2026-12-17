@@ -19,6 +19,7 @@ services:
     build: .
     environment:
       OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:?Set OPERATOR_PASSWORD}
+      LOG_SYNTHETIC_DATA: "${LOG_SYNTHETIC_DATA:-0}"
       OLLAMA_URL: http://ollama:11434
     ports:
       - "127.0.0.1:8000:8000"

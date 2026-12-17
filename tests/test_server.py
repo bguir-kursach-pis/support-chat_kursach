@@ -48,7 +48,7 @@ class ChatTest(unittest.TestCase):
         self.assertEqual(self.client.post("/api/summary", json={"text": " "}).status_code, 400)
         model.assert_not_called()
         result = self.client.post("/api/summary", json={"text": "Сбой", "example_count": 5})
-        self.assertEqual(result.json(), model.return_value)
+        self.assertEqual(result.json()["summary"], model.return_value["summary"])
         model.assert_called_once_with("Сбой", example_count=5)
 
         self.client.post("/api/logout")
@@ -67,3 +67,11 @@ class ChatTest(unittest.TestCase):
         answer = self.client.get("/api/chat").json()["messages"][-1]
         self.assertEqual(answer["sender"], "operator")
         self.assertEqual(answer["body"], "Ответ")
+
+    @patch("server.summarize")
+    def test_changed_code(self, model):
+        model.return_value = {"summary": {"problem": "Ошибка B3:69"}}
+        self.client.post("/api/login", json={"password": "тест"})
+        result = self.client.post("/api/summary", json={"text": "Ошибка B369"}).json()
+        self.assertEqual(result["source_codes"], ["B369"])
+        self.assertEqual(result["unconfirmed_codes"], ["B3:69"])

@@ -1,5 +1,7 @@
 import hashlib
 import logging
+import re
+import json
 import os
 import secrets
 import sqlite3
@@ -132,10 +134,21 @@ def health():
     return {"status": "ok"}
 
 
+CODE = re.compile(r"\b[A-Z]{1,6}[-:]?\d+(?::\d+)?\b")
+
+
 @app.post("/api/summary", dependencies=[Depends(require_operator)])
 def summary(data: SummaryRequest):
     try:
-        return summarize(data.text, example_count=data.example_count)
+        result = summarize(data.text, example_count=data.example_count)
+        source = list(dict.fromkeys(CODE.findall(data.text)))
+        output = CODE.findall(" ".join(result["summary"].values()))
+        result["source_codes"] = source
+        result["unconfirmed_codes"] = sorted(set(output) - set(source))
+        if os.getenv("LOG_SYNTHETIC_DATA") == "1":
+            logging.getLogger("uvicorn.error").info("%s", json.dumps(
+                {"request": data.model_dump(), "response": result}, ensure_ascii=False))
+        return result
     except RuntimeError as exc:
         raise HTTPException(503, "Проверьте Ollama и установленную модель") from exc
     except ValueError as exc:

@@ -234,6 +234,8 @@ generate.onclick = async () => {
     const s = result.summary;
     ticket.summary = size === ticket.messages.length ? [
       "Примеров: " + count,
+      "Коды в переписке: " + (result.source_codes.join(", ") || "не найдены"),
+      result.unconfirmed_codes.length ? "Проверьте коды из ответа: " + result.unconfirmed_codes.join(", ") : "",
       "Проблема: " + s.problem,
       "Действия: " + s.actions_taken,
       "Статус: " + s.current_status,
