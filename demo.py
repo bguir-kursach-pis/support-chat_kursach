@@ -1,0 +1,35 @@
+"""Демонстрационный интерфейс к REST API."""
+import os
+
+import httpx
+import streamlit as st
+
+st.set_page_config(page_title="Сводка обращения")
+st.title("Сводка обращения")
+with st.form("summary"):
+    password = st.text_input("Пароль оператора", type="password")
+    text = st.text_area("Переписка", height=260, max_chars=60000)
+    count = st.selectbox("Число примеров", [0, 2, 5])
+    submit = st.form_submit_button("Подготовить сводку")
+if submit:
+    if not password or not text.strip():
+        st.error("Введите пароль и переписку.")
+        st.stop()
+    try:
+        with httpx.Client(base_url=os.getenv("API_URL", "http://127.0.0.1:8000"),
+                          timeout=600, trust_env=False) as client:
+            client.post("/api/login", json={"password": password}).raise_for_status()
+            try:
+                response = client.post("/api/summary", json={"text": text, "example_count": count})
+                result = response.raise_for_status().json()
+            finally:
+                client.post("/api/logout")
+        from summarizer import FIELDS
+        for key, label in FIELDS.items():
+            st.subheader(label)
+            st.text(result["summary"][key])
+        st.caption(result["limitations"])
+    except httpx.HTTPStatusError as error:
+        st.error(error.response.json().get("detail", "Ошибка запроса"))
+    except httpx.RequestError:
+        st.error("Нет ответа от API. Проверьте запуск сервера.")

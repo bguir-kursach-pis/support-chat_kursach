@@ -27,6 +27,16 @@ services:
     depends_on:
       download:
         condition: service_completed_successfully
+  demo:
+    build:
+      context: .
+      target: demo
+    environment:
+      API_URL: http://web:8000
+    depends_on:
+      - web
+    ports:
+      - "127.0.0.1:8501:8501"
 volumes:
   models:
   chats:
