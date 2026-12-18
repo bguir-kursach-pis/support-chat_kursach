@@ -124,6 +124,7 @@ def summarize(text, model=MODEL, example_count=0):
 def summarize_thread(text, example_count=0):
     if len(text) > 60000:
         raise ValueError("Максимальная длина переписки 60 000 символов.")
+    text = text.strip()
     parts = []
     while len(text) > 8000:
         end = text.rfind("\n", 4000, 8000)
@@ -134,7 +135,7 @@ def summarize_thread(text, example_count=0):
     if text.strip():
         parts.append(text)
     if len(parts) <= 1:
-        return summarize(text, example_count=example_count)
+        return summarize(parts[0] if parts else text, example_count=example_count)
     notes = []
     for index, part in enumerate(parts, 1):
         result = summarize(part, example_count=example_count)
