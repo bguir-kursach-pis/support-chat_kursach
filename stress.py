@@ -24,7 +24,7 @@ def variants(case):
 def main():
     cases = json.loads((ROOT / "data/holdout.json").read_text(encoding="utf8"))
     rows = []
-    for index in (10, 11, 12, 13):
+    for index in (10, 11, 12, 13, 14, 15, 16, 17):
         case = cases[index]
         code, status = case["facts"]
         for variant, text in variants(case):

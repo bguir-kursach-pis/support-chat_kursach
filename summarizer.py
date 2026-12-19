@@ -125,6 +125,7 @@ def summarize_thread(text, example_count=0):
     if len(text) > 60000:
         raise ValueError("Максимальная длина переписки 60 000 символов.")
     text = text.strip()
+    ending = "\n".join(text[-1800:].splitlines()[-6:])
     parts = []
     while len(text) > 8000:
         end = text.rfind("\n", 4000, 8000)
@@ -140,6 +141,8 @@ def summarize_thread(text, example_count=0):
     for index, part in enumerate(parts, 1):
         result = summarize(part, example_count=example_count)
         notes.append(f"Часть {index}: " + readable(result["summary"]))
+    notes.append("Последние реплики исходного чата (повтор для сверки, не новые события). "
+                 "Определи статус по ним. Не суммируй число попыток из частей.\n" + ending)
     combined = "\n".join(notes)
     if len(combined) >= len("\n".join(parts)):
         raise ValueError("Промежуточные сводки слишком длинные.")

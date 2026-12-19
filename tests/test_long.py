@@ -12,6 +12,7 @@ class LongThreadTest(unittest.TestCase):
         self.assertEqual(result["parts"], 2)
         self.assertEqual(model.call_count, 3)
         self.assertIn("B42", model.call_args_list[1].args[0])
+        self.assertIn("Поддержка: ошибка B42", model.call_args.args[0])
         self.assertIn("Часть 2", model.call_args.args[0])
 
     def test_limit(self):
