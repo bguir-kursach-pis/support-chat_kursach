@@ -144,6 +144,8 @@ def summary(data: SummaryRequest):
         source = list(dict.fromkeys(CODE.findall(data.text)))
         output = CODE.findall(" ".join(result["summary"].values()))
         result["source_codes"] = source
+        result["last_messages"] = data.text.strip().splitlines()[-4:]
+        result["missing_codes"] = [code for code in source if code not in output]
         result["unconfirmed_codes"] = sorted(set(output) - set(source))
         if os.getenv("LOG_SYNTHETIC_DATA") == "1":
             logging.getLogger("uvicorn.error").info("%s", json.dumps(

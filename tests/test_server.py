@@ -73,5 +73,7 @@ class ChatTest(unittest.TestCase):
         model.return_value = {"summary": {"problem": "Ошибка B3:69"}}
         self.client.post("/api/login", json={"password": "тест"})
         result = self.client.post("/api/summary", json={"text": "Ошибка B369"}).json()
+        self.assertEqual(result["last_messages"], ["Ошибка B369"])
+        self.assertEqual(result["missing_codes"], ["B369"])
         self.assertEqual(result["source_codes"], ["B369"])
         self.assertEqual(result["unconfirmed_codes"], ["B3:69"])

@@ -32,6 +32,10 @@ if submit:
             st.text("Коды в переписке: " + ", ".join(result["source_codes"]))
         if result["unconfirmed_codes"]:
             st.warning("Сверьте коды из ответа: " + ", ".join(result["unconfirmed_codes"]))
+        if result["missing_codes"]:
+            st.warning("В сводке пропущены коды: " + ", ".join(result["missing_codes"]))
+        with st.expander("Последние строки исходной переписки"):
+            st.text("\n".join(result["last_messages"]))
         st.caption(result["limitations"])
     except httpx.HTTPStatusError as error:
         st.error(error.response.json().get("detail", "Ошибка запроса"))

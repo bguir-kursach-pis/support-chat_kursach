@@ -236,11 +236,15 @@ generate.onclick = async () => {
       "Примеров: " + count,
       "Коды в переписке: " + (result.source_codes.join(", ") || "не найдены"),
       result.unconfirmed_codes.length ? "Проверьте коды из ответа: " + result.unconfirmed_codes.join(", ") : "",
+      result.missing_codes.length ? "В сводке пропущены коды: " + result.missing_codes.join(", ") : "",
       "Проблема: " + s.problem,
       "Действия: " + s.actions_taken,
       "Статус: " + s.current_status,
       "Открытые вопросы: " + s.unresolved_questions,
-      "Причина передачи: " + s.escalation_reason
+      "Причина передачи: " + s.escalation_reason,
+      "",
+      "Последние строки переписки для сверки:",
+      ...result.last_messages
     ].join("\n") : "Чат обновился. Повторите запрос.";
   } catch (error) {
     ticket.summary = error.message;
