@@ -5,7 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "data"
-SPLITS = {"train": "demo_examples.json", "validation": "evaluation.json", "test": "holdout.json"}
+SPLITS = {"development": "development.json", "train": "demo_examples.json", "validation": "evaluation.json", "test": "holdout.json"}
 
 
 def profile():
@@ -33,6 +33,8 @@ def profile():
                              if split != "train" else None)
         if missing or duplicates:
             raise ValueError(result[split])
+    if sum(group["count"] for group in result.values()) < 100 or result["test"]["count"] < 20:
+        raise ValueError("Недостаточно диалогов")
     return result
 
 
