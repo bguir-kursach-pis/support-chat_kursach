@@ -106,6 +106,19 @@ textarea { resize: vertical; min-height: 100px }
 #alert:empty { display: none }
 button:disabled { opacity: .6; cursor: wait }
 .mine p { white-space: pre-wrap }
+a {color:#005838;text-decoration:none}
+a:hover {text-decoration:underline}
+.counter {font-size:12px;text-align:right;color:#516e61;margin-top:-10px}
+#question {min-height:128px}
+#send textarea {flex:1;min-width:0;min-height:26px;max-height:120px;margin:0;padding:2px;border:0;background:white;resize:none}
+#send textarea:focus {outline:0}
+#send:focus-within {box-shadow:0 0 0 3px #d0efdc}
+#send button:disabled {background:#b7c9bf}
+#history article p {white-space:pre-wrap;overflow-wrap:anywhere}
+#history article {flex-shrink:0}
+#history article:not(.mine) p::before {content:"Поддержка";display:block;font-weight:650;color:#006441;font-size:12px;margin-bottom:4px}
+:focus-visible {outline:3px solid #64bb91;outline-offset:2px}
+@media(max-width:480px){.support svg{display:none}.bar{gap:6px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
@@ -118,7 +131,7 @@ button:disabled { opacity: .6; cursor: wait }
         <path fill="white" d="M12 32 32 11Q30 34 12 32Z"/>
       </svg>Лист Банк
     </div>
-    <div class="support"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg>Поддержка 24/7</div>
+    <div class="support"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg><a href="/support" target="_blank" rel="noopener">Вход оператора</a></div>
   </div>
 </div>
 <div id="alert" role="alert"></div>
@@ -156,7 +169,7 @@ button:disabled { opacity: .6; cursor: wait }
   <form id="start">
     <h1>Чат с поддержкой</h1>
     <label>Ваше имя<input id="client" required maxlength="50" placeholder="Как к вам обращаться?" autocomplete="given-name"></label>
-    <label>Телефон <span>· необязательно</span><input type="tel" maxlength="30" placeholder="+375 (__) ___-__-__" autocomplete="off"></label>
+
     <label>Категория
       <select id="category" required>
         <option value="">Выберите категорию</option>
@@ -167,6 +180,7 @@ button:disabled { opacity: .6; cursor: wait }
       </select>
     </label>
     <label>Ваш вопрос<textarea id="question" required maxlength="1500" placeholder="Опишите, что произошло" rows="3"></textarea></label>
+    <div class="counter" id="length">0 / 1500</div>
     <button type="submit">Начать чат <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     <small>Учебная страница. Используйте вымышленные данные. Не указывайте ПИН-код, CVV и коды из СМС.</small>
   </form>
@@ -182,7 +196,7 @@ button:disabled { opacity: .6; cursor: wait }
 
   </section>
   <form id="send">
-    <input required maxlength="1500" aria-label="Сообщение" placeholder="Напишите сообщение…" autocomplete="off">
+    <textarea required rows="1" maxlength="1500" aria-label="Сообщение" placeholder="Напишите сообщение…"></textarea>
     <button aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg></button>
   </form>
 </main>
@@ -192,10 +206,13 @@ const start = document.querySelector('#start');
 const main = document.querySelector('main');
 const chat = document.querySelector('#history');
 const send = document.querySelector('#send');
-const input = send.querySelector('input');
+const input = send.querySelector('textarea');
 const notice = document.querySelector('#alert');
 
 function showChat(data) {
+  const follow = main.hidden || chat.scrollHeight - chat.scrollTop - chat.clientHeight < 80 ||
+    data.messages.at(-1)?.sender === "client";
+  const position = chat.scrollTop;
   main.dataset.version = JSON.stringify(data);
   entry.hidden = true;
   main.hidden = false;
@@ -222,7 +239,7 @@ function showChat(data) {
     message.append(bubble);
     chat.append(message);
   }
-  chat.scrollTop = chat.scrollHeight;
+  chat.scrollTop = follow ? chat.scrollHeight : position;
 }
 
 async function submit(form, url, data) {
@@ -240,6 +257,8 @@ async function submit(form, url, data) {
     if (!response.ok) throw new Error();
     showChat(await response.json());
     form.reset();
+    input.style.height = "auto";
+    document.querySelector("#length").textContent = "0 / 1500";
     input.focus();
   } catch {
     notice.textContent = 'Не удалось подтвердить отправку. Проверьте соединение и историю чата.';
@@ -250,15 +269,27 @@ async function submit(form, url, data) {
   }
 }
 
-for (const field of document.querySelectorAll('#client, #question, #send input')) {
+for (const field of document.querySelectorAll('#client, #question, #send textarea')) {
   field.oninput = () => field.setCustomValidity(field.value.trim() ? '' : 'Заполните поле');
 }
 
+question.addEventListener("input", () => {
+  document.querySelector("#length").textContent = question.value.length + " / 1500";
+});
+input.addEventListener("input", () => {
+  input.style.height = "auto";
+  input.style.height = input.scrollHeight + "px";
+});
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    send.requestSubmit();
+  }
+});
 start.onsubmit = event => {
   event.preventDefault();
   submit(start, '/api/chat', {
     name: document.querySelector('#client').value,
-    phone: start.querySelector('[type=tel]').value,
     category: document.querySelector('#category').value,
     text: document.querySelector('#question').value
   });
