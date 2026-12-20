@@ -57,11 +57,57 @@ footer { padding:10px; text-align:center; color:#52695f; font-size:13px }
   h2 { font-size:17px }
   article { max-width:94% }
 }
-details {padding:10px 20px; background:#e4f6ec; overflow:auto; max-height:43%; flex-shrink:0}
-summary {cursor:pointer; font-weight:600}
-details button {margin:8px; background:#00633e; color:white}
-details button:hover {background:#004529}
-#result {white-space:pre-line; overflow-wrap:anywhere}
+body {background:#eef4f0}
+main {width:min(1480px,96%)}
+header {height:72px}
+header button {background:#fff;color:#16583f;border:1px solid #cbded4;padding:8px 15px}
+header button:hover {background:#d7eee0}
+.panel {height:calc(100dvh - 112px);grid-template-columns:clamp(280px,25vw,360px) minmax(0,1fr);border-radius:20px}
+.panel.expanded {grid-template-columns:clamp(280px,25vw,360px) minmax(0,1fr) minmax(320px,28%)}
+#list button {grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;border:1px solid transparent}
+#list button[aria-pressed=true] {background:#e3f6eb;border-color:#b2e3c8}
+#list button b,#list button span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#list button span {color:#4a6058;font-size:14px}
+#list button i {display:grid;place-items:center;background:#dbeee5;color:#006441;font:600 15px system-ui;border-radius:50%;width:40px;height:40px;grid-row:1/4}
+#list button[aria-pressed=true] i {background:#006441;color:white}
+#total {padding:3px 9px;border-radius:20px;background:#e7f2ec}
+.row {padding:15px 20px;border-bottom:1px solid #e1ebe6}
+.row div {min-width:0;overflow-wrap:anywhere}
+#toggle {margin-left:auto;background:#e0f5e8;color:#005733;font-weight:600}
+article {white-space:pre-wrap;flex-shrink:0}
+article.mine {background:#006a46;color:white}
+article.mine time {color:#c7f2df}
+#summary {padding:20px;border-left:1px solid #d6e8df;overflow:auto;display:block}
+.heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.heading h2 {font-size:18px}
+#close {font-size:24px;padding:2px 10px}
+#summary label {font-size:14px;color:#52695f}
+#shots {margin:7px 0 12px}
+#generate,#copy {width:100%;font-weight:600;background:#006a46;color:white}
+#copy {background:#e0f5e8;color:#005733}
+#result {overflow-wrap:anywhere;margin:18px 0}
+#result p {margin:4px 0 14px}
+#result b {color:#006441;font-size:13px}
+#result .warning {background:#fff2d3;padding:10px;color:#774100;border-radius:10px}
+#result details {white-space:pre-wrap;font-size:14px}
+summary {cursor:pointer}
+button:disabled {opacity:.55;cursor:wait}
+:focus-visible {outline:3px solid #64bb91;outline-offset:2px}
+#log:empty::before {content:"Выберите обращение в списке";margin:auto;color:#52695f}
+@media(max-width:1080px) {
+  .panel.expanded {grid-template-columns:280px minmax(0,1fr)}
+  #summary {position:fixed;inset:0 0 0 auto;width:min(430px,100%);background:white;box-shadow:0 0 80px #163b2c36;z-index:2}
+}
+@media(max-width:720px) {
+  .panel,.panel.expanded {grid-template-columns:1fr}
+  .row {padding:10px;gap:5px}
+  .row button,header button {padding:8px;font-size:13px}
+  header {height:62px;gap:7px;font-size:13px}
+  header strong {font-size:16px}
+  .panel {height:calc(100dvh - 96px)}
+  form {padding:10px;gap:6px}
+  form button {padding:12px}
+}
 </style>
 </head>
 <body>
@@ -70,7 +116,7 @@ details button:hover {background:#004529}
 <div class="panel">
   <aside>
     <div class="filters">
-      <h1>Обращения</h1>
+      <h1>Обращения <small id="total"></small></h1>
       <input id="search" type="search" aria-label="Поиск по имени или сообщению" placeholder="Имя или текст сообщения">
       <select id="category" aria-label="Категория">
         <option value="">Все категории</option>
@@ -82,20 +128,26 @@ details button:hover {background:#004529}
   <section aria-label="Переписка">
     <div class="row">
       <div><h2 id="name"></h2><small id="topic"></small></div>
-      <button id="back">К списку</button>
+      <button id="toggle" aria-controls="summary">Сводка</button><button id="back">К списку</button>
     </div>
-    <details id="summary">
-      <summary>Сводка для второй линии</summary>
-      <label>Примеров <select id="shots" style="width:auto"><option>0</option><option>2</option><option>5</option></select></label>
-      <button id="generate">Подготовить сводку</button>
-      <div id="result" role="status"></div>
-    </details>
     <div id="log" role="log"></div>
     <form>
-      <input id="reply" aria-label="Ответ клиенту" placeholder="Ответ клиенту" required maxlength="1500">
+      <input id="reply" aria-label="Напишите ответ" placeholder="Напишите ответ" required maxlength="1500">
       <button>Отправить</button>
     </form>
   </section>
+  <aside id="summary" hidden>
+    <div class="heading"><h2>Сводка для второй линии</h2><button id="close" aria-label="Закрыть сводку">×</button></div>
+    <label for="shots">Примеры для модели</label>
+    <select id="shots">
+      <option value="0">Без примеров</option>
+      <option value="2">2 примера</option>
+      <option value="5">5 примеров</option>
+    </select>
+    <button id="generate">Подготовить сводку</button>
+    <div id="result" role="status"></div>
+    <button id="copy" hidden>Скопировать сводку</button>
+  </aside>
 </div>
 <footer role="status">Загрузка обращений…</footer>
 </main>
@@ -109,6 +161,57 @@ const log = document.querySelector("#log");
 const reply = document.querySelector("#reply");
 const form = document.querySelector("section form");
 let active;
+const drawer = document.querySelector("#summary");
+const toggle = document.querySelector("#toggle");
+const copy = document.querySelector("#copy");
+const resultBox = document.querySelector("#result");
+
+function openSummary(show) {
+  drawer.hidden = !show;
+  panel.classList.toggle("expanded", show);
+  toggle.setAttribute("aria-expanded", String(show));
+}
+toggle.onclick = () => openSummary(drawer.hidden);
+document.querySelector("#close").onclick = () => openSummary(false);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") openSummary(false);
+});
+
+function displaySummary() {
+  const data = active?.summary;
+  resultBox.replaceChildren();
+  copy.hidden = !data?.summary;
+  copy.textContent = "Скопировать сводку";
+  if (!data?.summary) {
+    resultBox.textContent = data || "Сводка появится здесь после обработки переписки.";
+    return;
+  }
+  const fields = data.summary;
+  add(resultBox, "p", "Примеров: " + data.example_count);
+  for (const [title, codes] of [["Коды в чате", data.source_codes],
+       ["Проверьте коды ответа", data.unconfirmed_codes], ["Пропущены коды", data.missing_codes]]) {
+    if (codes.length) add(resultBox, "p", title + ": " + codes.join(", ")).className =
+      codes === data.source_codes ? "" : "warning";
+  }
+  const pairs = [["Проблема", fields.problem], ["Действия", fields.actions_taken],
+    ["Статус", fields.current_status], ["Открытые вопросы", fields.unresolved_questions],
+    ["Причина передачи", fields.escalation_reason]];
+  for (const [title, value] of pairs) {
+    add(resultBox, "b", title);
+    add(resultBox, "p", value);
+  }
+  const details = add(resultBox, "details", "");
+  add(details, "summary", "Сверить с перепиской");
+  add(details, "p", data.last_messages.join("\n"));
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(pairs.map(pair => pair.join(": ")).join("\n"));
+      copy.textContent = "Скопировано";
+    } catch {
+      copy.textContent = "Выделите текст и нажмите Ctrl+C";
+    }
+  };
+}
 
 function add(parent, tag, text) {
   const node = document.createElement(tag);
@@ -127,18 +230,22 @@ function render() {
   list.replaceChildren();
   log.replaceChildren();
   form.hidden = !active;
-  document.querySelector("#summary").hidden = !active;
-  document.querySelector("#result").textContent = active?.summary || "";
+  toggle.hidden = !active;
+  if (!active) openSummary(false);
+  document.querySelector("#total").textContent = visible.length;
+  displaySummary();
   document.querySelector("#name").textContent = active?.name || "Нет обращений";
   document.querySelector("#topic").textContent = active?.category || "";
   if (!active) {
-    add(list, "p", "Измените запрос или категорию.");
+    add(list, "p", tickets.length ? "Измените запрос или категорию." : "Здесь появятся новые обращения.");
     return;
   }
   for (const ticket of visible) {
     const button = add(list, "button", "");
     button.setAttribute("aria-pressed", ticket === active);
+    add(button, "i", ticket.name.slice(0, 1).toUpperCase());
     add(button, "b", ticket.name);
+    add(button, "span", ticket.messages.at(-1)[0]);
     add(button, "small", ticket.category + " · " + ticket.messages.at(-1)[1]);
     button.onclick = () => {
       active = ticket;
@@ -225,33 +332,21 @@ generate.onclick = async () => {
   const text = ticket.messages.map(([body, time, mine]) =>
     (mine ? "Поддержка: " : "Клиент: ") + body).join("\n");
   generate.disabled = true;
+  ticket.summary = "Обрабатываем переписку…";
+  displaySummary();
   generate.textContent = "Обработка…";
   try {
     const result = await api("/api/summary", {
       method:"POST", headers:{"Content-Type":"application/json"},
       body:JSON.stringify({text, example_count:count})
     });
-    const s = result.summary;
-    ticket.summary = size === ticket.messages.length ? [
-      "Примеров: " + count,
-      "Коды в переписке: " + (result.source_codes.join(", ") || "не найдены"),
-      result.unconfirmed_codes.length ? "Проверьте коды из ответа: " + result.unconfirmed_codes.join(", ") : "",
-      result.missing_codes.length ? "В сводке пропущены коды: " + result.missing_codes.join(", ") : "",
-      "Проблема: " + s.problem,
-      "Действия: " + s.actions_taken,
-      "Статус: " + s.current_status,
-      "Открытые вопросы: " + s.unresolved_questions,
-      "Причина передачи: " + s.escalation_reason,
-      "",
-      "Последние строки переписки для сверки:",
-      ...result.last_messages
-    ].join("\n") : "Чат обновился. Повторите запрос.";
+    ticket.summary = size === ticket.messages.length ? result : "Чат обновился. Повторите запрос.";
   } catch (error) {
     ticket.summary = error.message;
   } finally {
     generate.disabled = false;
     generate.textContent = "Подготовить сводку";
-    if (active === ticket) document.querySelector("#result").textContent = ticket.summary;
+    if (active === ticket) displaySummary();
   }
 };
 render();
