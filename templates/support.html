@@ -142,7 +142,7 @@ button:disabled {opacity:.55;cursor:wait}
     <select id="shots">
       <option value="0">Без примеров</option>
       <option value="2">2 примера</option>
-      <option value="5">5 примеров</option>
+      <option value="5" selected>5 примеров</option>
     </select>
     <button id="generate">Подготовить сводку</button>
     <div id="result" role="status"></div>
@@ -221,12 +221,17 @@ function add(parent, tag, text) {
 }
 
 function render() {
+  const previousPosition = log.scrollTop;
+  const atEnd = log.scrollHeight - log.clientHeight - previousPosition < 80;
   const query = search.value.trim().toLowerCase();
   const visible = tickets.filter(ticket =>
     (!category.value || ticket.category === category.value) &&
     [ticket.name, ...ticket.messages.map(item => item[0])].some(value => value.toLowerCase().includes(query))
   );
-  if (!visible.includes(active)) active = visible[0];
+  if (!visible.includes(active)) {
+    active = visible[0];
+    openSummary(false);
+  }
   list.replaceChildren();
   log.replaceChildren();
   form.hidden = !active;
@@ -248,6 +253,7 @@ function render() {
     add(button, "span", ticket.messages.at(-1)[0]);
     add(button, "small", ticket.category + " · " + ticket.messages.at(-1)[1]);
     button.onclick = () => {
+      if (active !== ticket) openSummary(false);
       active = ticket;
       panel.classList.add("open");
       render();
@@ -260,7 +266,8 @@ function render() {
     add(bubble, "time", (mine ? "Вы" : active.name) + " · " + time);
   }
   reply.value = active.draft || "";
-  log.scrollTop = log.scrollHeight;
+  log.scrollTop = atEnd || log.dataset.ticket !== active.id ? log.scrollHeight : previousPosition;
+  log.dataset.ticket = active.id;
 }
 reply.oninput = () => { active.draft = reply.value; };
 search.oninput = category.onchange = render;
@@ -315,7 +322,10 @@ form.onsubmit = async event => {
       method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text})
     });
     if (ticket.draft === text) ticket.draft = "";
-    if (active === ticket) reply.value = ticket.draft || "";
+    if (active === ticket) {
+      reply.value = ticket.draft || "";
+      log.scrollTop = log.scrollHeight;
+    }
     await refresh();
   } catch {
     alert("Проверьте историю перед повторной отправкой.");

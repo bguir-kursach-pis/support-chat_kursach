@@ -12,25 +12,34 @@ h1 {font-size:24px}
 input,button {display:block; width:100%; box-sizing:border-box; font:inherit; border-radius:13px; padding:12px; margin:8px 0 18px; border:1px solid #bdd7c8}
 button {background:#007549; color:white; cursor:pointer}
 p {color:#942620}
+.show {display:flex;align-items:center;gap:8px;font-size:14px;color:#355747}
+.show input {width:16px;height:16px;margin:0;accent-color:#007549}
+button:hover {background:#005d3b}
+:focus-visible {outline:3px solid #64bb91;outline-offset:2px}
 </style>
 <main>
 <b>Лист Банк</b>
 <h1>Вход оператора</h1>
 <form method="post" action="/api/login">
 <label>Пароль<input type="password" autocomplete="current-password" maxlength="256" required></label>
+<label class="show"><input type="checkbox">Показать пароль</label>
 <p role="alert"></p>
 <button>Войти</button>
 </form>
 <a href="/chat">Открыть чат клиента</a>
 </main>
 <script>
+const password = document.querySelector("[autocomplete=current-password]");
+document.querySelector(".show input").onchange = event => {
+  password.type = event.target.checked ? "text" : "password";
+};
 document.querySelector("form").onsubmit = async event => {
   event.preventDefault();
   const error = document.querySelector("p");
   try {
     const response = await fetch("/api/login", {
       method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({password:document.querySelector("input").value})
+      body:JSON.stringify({password:password.value})
     });
     if (response.ok) location.replace("/support");
     else error.textContent = (await response.json()).detail;
