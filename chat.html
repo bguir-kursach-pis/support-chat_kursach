@@ -273,6 +273,7 @@ for (const field of document.querySelectorAll('#client, #question, #send textare
   field.oninput = () => field.setCustomValidity(field.value.trim() ? '' : 'Заполните поле');
 }
 
+const question = document.querySelector("#question");
 question.addEventListener("input", () => {
   document.querySelector("#length").textContent = question.value.length + " / 1500";
 });
