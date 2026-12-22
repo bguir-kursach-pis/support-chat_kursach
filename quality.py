@@ -18,8 +18,9 @@ def report():
         return mean(r["rouge_l"] for r in rows if r["example_count"] == n)
 
     selected = max((2, 5), key=lambda n: metric(validation, n))
+    semantic = json.loads((ROOT / "bert.json").read_bytes())["means"]
     for count in (0, 2, 5):
-        print(f"{count} примеров: валидация {metric(validation, count):.4f}, тест {metric(test, count):.4f}")
+        print(f"{count} примеров: валидация {metric(validation, count):.4f}, тест {metric(test, count):.4f}, BERTScore {semantic[str(count)]:.4f}")
     score = metric(test, selected)
     print(f"Выбрано {selected} примеров. ROUGE-L F1 ≥ {TARGET}: {score >= TARGET}")
     print(f"Разница с zero-shot: {score - metric(test, 0):+.4f}")
