@@ -179,6 +179,8 @@ def database():
             columns = {row["name"] for row in db.execute("PRAGMA table_info(messages)")}
             if "sender" not in columns:
                 db.execute("ALTER TABLE messages ADD COLUMN sender TEXT DEFAULT 'client'")
+            if not any(row["name"] == "closed" for row in db.execute("PRAGMA table_info(chats)")):
+                db.execute("ALTER TABLE chats ADD COLUMN closed INTEGER NOT NULL DEFAULT 0")
             yield db
 
 
@@ -186,12 +188,20 @@ def chat_id(request: Request):
     return hashlib.sha256(request.cookies.get("chat", "").encode()).hexdigest()
 
 
+def require_open(db, key):
+    row = db.execute("SELECT closed FROM chats WHERE id=?", (key,)).fetchone()
+    if not row:
+        raise HTTPException(404, "Обращение не найдено")
+    if row["closed"]:
+        raise HTTPException(409, "Вопрос закрыт")
+
+
 def history(db, key):
-    chat = db.execute("SELECT category FROM chats WHERE id=?", (key,)).fetchone()
+    chat = db.execute("SELECT category, closed FROM chats WHERE id=?", (key,)).fetchone()
     if not chat:
         return None
     rows = db.execute("SELECT body, created, sender FROM messages WHERE chat_id=? ORDER BY id", (key,))
-    return {"category": chat["category"], "messages": [dict(row) for row in rows]}
+    return {"closed": bool(chat["closed"]), "category": chat["category"], "messages": [dict(row) for row in rows]}
 
 
 @app.get("/api/chat")
@@ -205,7 +215,7 @@ def start_chat(data: NewChat, request: Request, response: Response):
     token = secrets.token_urlsafe(32)
     key = hashlib.sha256(token.encode()).hexdigest()
     with database() as db:
-        db.execute("INSERT INTO chats VALUES (?,?,?,?)", (key, data.name, data.phone, data.category))
+        db.execute("INSERT INTO chats(id,name,phone,category) VALUES (?,?,?,?)", (key, data.name, data.phone, data.category))
         db.execute("INSERT INTO messages(chat_id,body) VALUES (?,?)", (key, data.text))
         response.set_cookie("chat", token, httponly=True, samesite="strict", max_age=2592000,
                             secure=request.url.scheme == "https", path="/api")
@@ -216,8 +226,7 @@ def start_chat(data: NewChat, request: Request, response: Response):
 def send_message(data: Message, request: Request):
     key = chat_id(request)
     with database() as db:
-        if not db.execute("SELECT 1 FROM chats WHERE id=?", (key,)).fetchone():
-            raise HTTPException(404, "Обращение не найдено")
+        require_open(db, key)
         db.execute("INSERT INTO messages(chat_id,body) VALUES (?,?)", (key, data.text))
         return history(db, key)
 
@@ -226,7 +235,7 @@ def send_message(data: Message, request: Request):
 def tickets():
     with database() as db:
         rows = db.execute("""
-            SELECT chats.id, chats.name, chats.category, messages.body,
+            SELECT chats.id, chats.name, chats.category, chats.closed, messages.body,
                    messages.created, messages.sender
             FROM chats JOIN messages ON chats.id = messages.chat_id
             ORDER BY messages.id
@@ -235,7 +244,7 @@ def tickets():
         for row in rows:
             key = row["id"]
             ticket = result.setdefault(key, {
-                "id": key, "name": row["name"], "category": row["category"], "messages": []
+                "id": key, "closed": bool(row["closed"]), "name": row["name"], "category": row["category"], "messages": []
             })
             ticket["messages"].append([row["body"], row["created"], row["sender"] == "operator"])
         return sorted(result.values(), key=lambda item: item["messages"][-1][1], reverse=True)
@@ -244,8 +253,33 @@ def tickets():
 @app.post("/api/tickets/{key}/reply", dependencies=[Depends(require_operator)], status_code=201)
 def reply(key: str, data: Message):
     with database() as db:
-        if not db.execute("SELECT 1 FROM chats WHERE id=?", (key,)).fetchone():
-            raise HTTPException(404, "Обращение не найдено")
+        require_open(db, key)
         db.execute("INSERT INTO messages(chat_id,body,sender) VALUES (?,?,'operator')",
                    (key, data.text))
         return {"sent": True}
+
+
+def close_chat(key):
+    with database() as db:
+        if not db.execute("UPDATE chats SET closed=1 WHERE id=?", (key,)).rowcount:
+            raise HTTPException(404, "Обращение не найдено")
+        return {"closed": True}
+
+
+@app.post("/api/chat/close")
+def close_current(request: Request):
+    return close_chat(chat_id(request))
+
+
+@app.post("/api/tickets/{key}/close", dependencies=[Depends(require_operator)])
+def close_ticket(key: str):
+    return close_chat(key)
+
+
+@app.delete("/api/tickets/{key}", dependencies=[Depends(require_operator)])
+def delete_ticket(key: str):
+    with database() as db:
+        db.execute("DELETE FROM messages WHERE chat_id=?", (key,))
+        if not db.execute("DELETE FROM chats WHERE id=?", (key,)).rowcount:
+            raise HTTPException(404, "Обращение не найдено")
+        return {"deleted": True}

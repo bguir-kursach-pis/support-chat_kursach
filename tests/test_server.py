@@ -29,6 +29,29 @@ class ChatTest(unittest.TestCase):
         self.assertIsNone(other.get("/api/chat").json())
         self.assertEqual(other.post("/api/messages", json={"text": "Тест"}).status_code, 404)
 
+    def test_ticket_lifecycle(self):
+        operator = TestClient(app)
+        operator.post("/api/login", json={"password": "тест"})
+        for by_client in (True, False):
+            self.client.post("/api/chat", json=self.data)
+            ticket = operator.get("/api/tickets").json()[0]
+            self.assertFalse(ticket["closed"])
+            url = "/api/tickets/" + ticket["id"]
+            self.assertEqual(self.client.delete(url).status_code, 401)
+            self.assertEqual(self.client.post(url + "/close").status_code, 401)
+            response = self.client.post("/api/chat/close") if by_client else operator.post(url + "/close")
+            self.assertEqual(response.status_code, 200)
+            self.assertTrue(operator.get("/api/tickets").json()[0]["closed"])
+            message = {"text": "Ещё вопрос"}
+            self.assertEqual(self.client.post("/api/messages", json=message).status_code, 409)
+            self.assertEqual(operator.post(url + "/reply", json=message).status_code, 409)
+            history = self.client.get("/api/chat").json()
+            self.assertTrue(history["closed"])
+            self.assertEqual(len(history["messages"]), 1)
+            self.assertEqual(operator.delete(url).status_code, 200)
+            self.assertIsNone(self.client.get("/api/chat").json())
+            self.assertEqual(operator.get("/api/tickets").json(), [])
+
     def test_validation(self):
         for invalid in ({"category": "?"}, {"name": " "}, {"text": ""}, {"text": "x" * 1501}):
             response = self.client.post("/api/chat", json={**self.data, **invalid})
