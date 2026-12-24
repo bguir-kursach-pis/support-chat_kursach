@@ -108,6 +108,13 @@ button:disabled {opacity:.55;cursor:wait}
   form {padding:10px;gap:6px}
   form button {padding:12px}
 }
+#list .ticket {display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center}
+#list .remove {display:grid;grid-template-columns:1fr;place-items:center;color:#64796e;padding:10px 0}
+#list .remove:hover,#list .remove:focus-visible {background:#ffeded;color:#ad2929}
+#list small {overflow-wrap:anywhere}
+#finish {border:1px solid #cbded4;color:#005535}
+.row {flex-wrap:wrap}
+.row > div {flex:1;min-width:95px}
 </style>
 </head>
 <body>
@@ -128,6 +135,7 @@ button:disabled {opacity:.55;cursor:wait}
   <section aria-label="Переписка">
     <div class="row">
       <div><h2 id="name"></h2><small id="topic"></small></div>
+      <button id="finish" hidden>Закрыть вопрос</button>
       <button id="toggle" aria-controls="summary">Сводка</button><button id="back">К списку</button>
     </div>
     <div id="log" role="log"></div>
@@ -220,6 +228,23 @@ function add(parent, tag, text) {
   return node;
 }
 
+const finish = document.querySelector("#finish");
+async function changeTicket(ticket, remove) {
+  const question = remove
+    ? "Удалить обращение и всю переписку без возможности восстановления?"
+    : "Закрыть вопрос? Переписка останется доступна для чтения.";
+  if (!confirm(question + "\n" + ticket.name + " · " + ticket.category + "\n" + ticket.messages.at(-1)[0].slice(0, 80))) return;
+  try {
+    await api("/api/tickets/" + ticket.id + (remove ? "" : "/close"), {
+      method: remove ? "DELETE" : "POST"
+    });
+    await refresh();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+finish.onclick = () => changeTicket(active, false);
+
 function render() {
   const previousPosition = log.scrollTop;
   const atEnd = log.scrollHeight - log.clientHeight - previousPosition < 80;
@@ -234,24 +259,36 @@ function render() {
   }
   list.replaceChildren();
   log.replaceChildren();
-  form.hidden = !active;
+  form.hidden = finish.hidden = !active || active.closed;
+  if (!active) {
+    panel.classList.remove("open");
+    reply.value = "";
+  }
   toggle.hidden = !active;
   if (!active) openSummary(false);
   document.querySelector("#total").textContent = visible.length;
   displaySummary();
   document.querySelector("#name").textContent = active?.name || "Нет обращений";
-  document.querySelector("#topic").textContent = active?.category || "";
+  document.querySelector("#topic").textContent = active ? active.category + (active.closed ? " · Вопрос закрыт" : "") : "";
   if (!active) {
     add(list, "p", tickets.length ? "Измените запрос или категорию." : "Здесь появятся новые обращения.");
     return;
   }
   for (const ticket of visible) {
-    const button = add(list, "button", "");
+    const row = add(list, "div", "");
+    row.className = "ticket";
+    const button = add(row, "button", "");
+    const remove = add(row, "button", "");
+    remove.className = "remove";
+    remove.title = "Удалить обращение";
+    remove.setAttribute("aria-label", "Удалить обращение: " + ticket.name);
+    remove.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>';
+    remove.onclick = () => changeTicket(ticket, true);
     button.setAttribute("aria-pressed", ticket === active);
     add(button, "i", ticket.name.slice(0, 1).toUpperCase());
     add(button, "b", ticket.name);
     add(button, "span", ticket.messages.at(-1)[0]);
-    add(button, "small", ticket.category + " · " + ticket.messages.at(-1)[1]);
+    add(button, "small", (ticket.closed ? "Закрыто · " : "") + ticket.category + " · " + ticket.messages.at(-1)[1]);
     button.onclick = () => {
       if (active !== ticket) openSummary(false);
       active = ticket;
@@ -315,7 +352,7 @@ form.onsubmit = async event => {
   const ticket = active;
   const text = reply.value;
   const button = form.querySelector("button");
-  if (!ticket || !text.trim() || button.disabled) return;
+  if (!ticket || ticket.closed || !text.trim() || button.disabled) return;
   button.disabled = true;
   try {
     await api("/api/tickets/" + ticket.id + "/reply", {
