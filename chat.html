@@ -119,6 +119,10 @@ a:hover {text-decoration:underline}
 #history article:not(.mine) p::before {content:"Поддержка";display:block;font-weight:650;color:#006441;font-size:12px;margin-bottom:4px}
 :focus-visible {outline:3px solid #64bb91;outline-offset:2px}
 @media(max-width:480px){.support svg{display:none}.bar{gap:6px}.brand{font-size:17px}}
+#actions {display:flex;align-items:center;gap:10px;padding:10px 5%;border-top:1px solid #dfebe4}
+#waiting {font-size:14px;color:#276046}
+#finish {margin-left:auto;flex-shrink:0;color:#005535}
+#send[hidden] {display:none}
 </style>
 </head>
 <body>
@@ -195,6 +199,10 @@ a:hover {text-decoration:underline}
   <section id="history" role="log" aria-label="История сообщений">
 
   </section>
+  <div id="actions">
+    <span id="waiting" role="status"></span>
+    <button id="finish">Закрыть вопрос</button>
+  </div>
   <form id="send">
     <textarea required rows="1" maxlength="1500" aria-label="Сообщение" placeholder="Напишите сообщение…"></textarea>
     <button aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg></button>
@@ -209,6 +217,22 @@ const send = document.querySelector('#send');
 const input = send.querySelector('textarea');
 const notice = document.querySelector('#alert');
 
+const finish = document.querySelector('#finish');
+finish.onclick = async () => {
+  if (send.hidden) return document.querySelector('.back').click();
+  if (!confirm('Закрыть вопрос? История останется, но ответить в этом чате больше не получится.')) return;
+  finish.disabled = true;
+  try {
+    const response = await fetch('/api/chat/close', {method:'POST'});
+    if (!response.ok) throw new Error();
+    await restore();
+  } catch {
+    notice.textContent = 'Не удалось закрыть вопрос. Обновите страницу.';
+  } finally {
+    finish.disabled = false;
+  }
+};
+
 function showChat(data) {
   const follow = main.hidden || chat.scrollHeight - chat.scrollTop - chat.clientHeight < 80 ||
     data.messages.at(-1)?.sender === "client";
@@ -217,6 +241,13 @@ function showChat(data) {
   entry.hidden = true;
   main.hidden = false;
   document.querySelector('.status').textContent = data.category;
+  send.hidden = data.closed;
+  finish.textContent = data.closed ? 'Новый вопрос' : 'Закрыть вопрос';
+  const answered = data.messages.some(message => message.sender === 'operator');
+  const waiting = document.querySelector('#waiting');
+  waiting.textContent = data.closed ? 'Вопрос закрыт' :
+    data.messages.at(-1)?.sender !== 'client' ? '' :
+    answered ? 'Ждём ответа оператора…' : 'Соединяем с оператором…';
   chat.replaceChildren();
   let day;
   for (const {body, created, sender} of data.messages) {
@@ -328,7 +359,15 @@ setInterval(async () => {
     const response = await fetch('/api/chat');
     if (!response.ok) return;
     const data = await response.json();
-    if (!main.hidden && data && version === main.dataset.version && JSON.stringify(data) !== version) {
+    if (main.hidden || version !== main.dataset.version) return;
+    if (!data) {
+      main.hidden = true;
+      entry.hidden = false;
+      chat.replaceChildren();
+      delete main.dataset.version;
+      send.reset();
+      notice.textContent = 'Обращение удалено. Можно задать новый вопрос.';
+    } else if (JSON.stringify(data) !== version) {
       showChat(data);
     }
   } catch {
