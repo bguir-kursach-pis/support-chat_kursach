@@ -1,30 +1,85 @@
-"""Сводка по зафиксированным экспериментам без повторного запуска модели."""
+"""Проверка сохранённых экспериментов без запуска Ollama."""
+import hashlib
 import json
+import sqlite3
+import sys
+from contextlib import closing
 from pathlib import Path
 from statistics import mean
 
-ROOT = Path(__file__).resolve().parent / "evaluation"
+from audit_results import audit
+from evaluate import scores
+from validate_data import profile
+
+ROOT = Path(__file__).resolve().parent
 TARGET = 0.30
 
 
+def reviews(version, selected, size, path):
+    grouped = {"Даниил": {}, "Станислав": {}}
+    if path.exists():
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+            for name, ticket, *values in db.execute(
+                "SELECT reviewer,ticket,accuracy,coverage,clarity FROM ratings WHERE version=? AND shots=?",
+                (version, selected)
+            ):
+                if name in grouped and 1 <= ticket <= size:
+                    if not all(isinstance(v, int) and 1 <= v <= 5 for v in values):
+                        raise ValueError("Оценка вне шкалы")
+                    grouped[name][ticket] = values
+    for name, rows in grouped.items():
+        print(f"{name}: {len(rows)}/{size}")
+    if any(len(rows) != size for rows in grouped.values()):
+        print("Экспертная оценка не завершена")
+        return None
+    values = [v for rows in grouped.values() for v in rows.values()]
+    result = dict(zip(("Точность", "Полнота", "Ясность"), map(mean, zip(*values))))
+    for label, value in result.items():
+        print(f"{label}: {value:.2f} из 5")
+    return result
+
+
 def report():
-    validation = json.loads((ROOT / "validation.json").read_bytes())
-    test = json.loads((ROOT / "test.json").read_bytes())["results"]
-    for rows in [validation, test]:
-        expected = {(i, n) for i in range(1, 21) for n in (0, 2, 5)}
-        if len(rows) != len(expected) or {(r["case"], r["example_count"]) for r in rows} != expected:
-            raise ValueError("Проверьте полноту прогонов")
-    def metric(rows, n):
-        return mean(r["rouge_l"] for r in rows if r["example_count"] == n)
+    groups = profile()
+    print("Диалогов:", sum(g["count"] for g in groups.values()))
+    folder = ROOT / "evaluation"
+    dataset = (ROOT / "data/holdout.json").read_bytes().replace(b"\r\n", b"\n")
+    run = (folder / "test.json").read_bytes().replace(b"\r\n", b"\n")
+    experiment = json.loads(run)
+    if experiment["profile"]["test"]["sha256"] not in {
+        hashlib.sha256(blob).hexdigest() for blob in (dataset, dataset.replace(b"\n", b"\r\n"))
+    }:
+        raise ValueError("Изменён тестовый набор")
+    audit(verbose=False)
+    test = experiment["results"]
+    validation = json.loads((folder / "validation.json").read_bytes())
+    cases = json.loads((ROOT / "data/evaluation.json").read_bytes())
+    expected = {(i, n) for i in range(1, len(cases) + 1) for n in (0, 2, 5)}
+    if len(validation) != len(expected) or {(r["case"], r["example_count"]) for r in validation} != expected:
+        raise ValueError("Проверьте полноту валидации")
+    for row in validation:
+        for key, value in scores(cases[row["case"] - 1], row["summary"]).items():
+            if abs(value - row[key]) > 1e-8:
+                raise ValueError("Расхождение метрик валидации")
+    bert = json.loads((folder / "bert.json").read_bytes())["scores"]
+
+    def metric(rows, n, key="rouge_l"):
+        return mean(r[key] for r in rows if r["example_count"] == n)
 
     selected = max((2, 5), key=lambda n: metric(validation, n))
-    semantic = json.loads((ROOT / "bert.json").read_bytes())["means"]
-    for count in (0, 2, 5):
-        print(f"{count} примеров: валидация {metric(validation, count):.4f}, тест {metric(test, count):.4f}, BERTScore {semantic[str(count)]:.4f}")
+    print("Примеров | Валидация | ROUGE-L | BERTScore | F1 слов | Точные фразы")
+    for n in (0, 2, 5):
+        semantic = mean(r["f1"] for r in bert if r["shots"] == n)
+        print(f"{n:8} | {metric(validation,n):9.4f} | {metric(test,n):7.4f} | {semantic:9.4f} | "
+              f"{metric(test,n,'token_f1'):7.4f} | {metric(test,n,'exact_facts'):.4f}")
     score = metric(test, selected)
-    print(f"Выбрано {selected} примеров. ROUGE-L F1 ≥ {TARGET}: {score >= TARGET}")
+    print(f"Выбрано {selected} примеров. Порог {TARGET:.2f} " + ("достигнут" if score >= TARGET else "не достигнут"))
     print(f"Разница с zero-shot: {score - metric(test, 0):+.4f}")
+    version = hashlib.sha256(dataset + run).hexdigest()
+    reviews(version, selected, len(json.loads(dataset)), ROOT / "instance/reviews.sqlite")
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     report()

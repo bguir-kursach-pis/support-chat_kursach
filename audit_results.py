@@ -9,7 +9,7 @@ from summarizer import FIELDS
 ROOT = Path(__file__).resolve().parent
 
 
-def audit():
+def audit(verbose=True):
     raw = (ROOT / "evaluation/test.json").read_bytes().replace(b"\r\n", b"\n")
     data = json.loads(raw)
     cases = json.loads((ROOT / "data/holdout.json").read_bytes())
@@ -31,7 +31,7 @@ def audit():
             if abs(row[metric] - value) > 1e-8:
                 raise ValueError(f"Расхождение {metric}, пример {row['case']}")
         code = case["facts"][0]
-        if code not in " ".join(summary.values()):
+        if verbose and code not in " ".join(summary.values()):
             print(row["case"], row["example_count"], code)
 
 
