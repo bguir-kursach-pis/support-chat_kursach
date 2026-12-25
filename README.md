@@ -60,6 +60,9 @@ python -m uvicorn server:app --host 127.0.0.1 --port 8000
 
 ## Эксперименты
 
+[Таблица результатов, десять ошибок и выводы](evaluation/report.md).
+Запустите `python -X utf8 quality.py` для проверки сохранённых данных и просмотра прогресса экспертной оценки. Ollama для этого не нужна.
+
 - python validate_data.py проверяет состав выборок.
 - python evaluate_test.py проверяет тестовые обращения. python quality.py показывает сохранённые метрики.
 - python semantic.py рассчитывает BERTScore. Установите зависимости из requirements-metrics.txt.

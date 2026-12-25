@@ -1,5 +1,7 @@
 """Локальный замер API на синтетических данных."""
+import json
 import os
+import statistics
 import secrets
 import subprocess
 import tempfile
@@ -29,6 +31,17 @@ def sample(stop, samples):
         stop.wait(0.5)
 
 
+def compare(short, long):
+    metrics = [
+        ("short_mean_s", statistics.mean(short), "<=", 5),
+        ("long_mean_s", statistics.mean(long), "<=", 20),
+        ("short_per_min", 60 / statistics.mean(short), ">=", 12),
+    ]
+    return {key: {"value": round(value, 4), "target": limit, "operator": op,
+                  "passed": value <= limit if op == "<=" else value >= limit}
+            for key, value, op, limit in metrics}
+
+
 def main():
     password = secrets.token_urlsafe()
     os.environ["OPERATOR_PASSWORD"] = password
@@ -36,24 +49,42 @@ def main():
     with tempfile.TemporaryDirectory() as folder, TestClient(app) as client:
         os.environ["CHAT_DB"] = str(Path(folder) / "test.sqlite")
         client.post("/api/login", json={"password": password}).raise_for_status()
+        def request_summary(text):
+            response = client.post("/api/summary", json={"text": text, "example_count": 5})
+            return response.raise_for_status().json()
+
+        warm = request_summary(demo)
         samples = []
         stop = Event()
         worker = Thread(target=sample, args=(stop, samples))
         worker.start()
         durations = []
         try:
-            for text in [demo, demo, demo, demo * 15]:
+            for text in [demo] * 6 + [demo * 15] * 3:
                 start = time.perf_counter()
-                data = client.post("/api/summary", json={"text": text}).raise_for_status().json()
+                data = request_summary(text)
                 seconds = time.perf_counter() - start
                 durations.append(seconds)
-                print(len(text), data.get("parts", 1), round(seconds, 2), data["summary"])
+                print(len(text), data.get("parts", 1), round(seconds, 3), flush=True)
         finally:
             stop.set()
             worker.join()
-        print("short_requests_per_min", 180 / sum(durations[:3]))
+        peaks = {}
         for key, values in zip(["cpu_pct", "ram_mib", "gpu_pct", "vram_mib"], zip(*samples)):
-            print(key, max((v for v in values if v is not None), default=None))
+            peaks[key] = max((v for v in values if v is not None), default=None)
+        result = {
+            "method": "FastAPI TestClient, sequential, one warmup excluded, demo_chat.txt x1 and x15",
+            "model": warm["model"], "shots": 5, "chars": [len(demo), len(demo)*15],
+            "short_seconds": durations[:6], "long_seconds": durations[6:],
+            "comparison": compare(durations[:6], durations[6:]),
+            "system_peaks": peaks, "samples": len(samples),
+            "ram_total_mib": psutil.virtual_memory().total // 2**20,
+        }
+        output = json.dumps(result, indent=2)
+        folder = ROOT / "results"
+        folder.mkdir(exist_ok=True)
+        (folder / "performance.json").write_text(output, encoding="utf8")
+        print(output)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,50 @@
+{
+  "method": "FastAPI TestClient, sequential, one warmup excluded, demo_chat.txt x1 and x15",
+  "model": "qwen3:4b",
+  "shots": 5,
+  "chars": [
+    765,
+    11475
+  ],
+  "short_seconds": [
+    2.592588599999999,
+    2.6137820000000147,
+    2.598587199999997,
+    2.6110912000000326,
+    2.5951797999999826,
+    2.6239702000000307
+  ],
+  "long_seconds": [
+    12.14739469999995,
+    11.269111599999974,
+    11.15813419999995
+  ],
+  "comparison": {
+    "short_mean_s": {
+      "value": 2.6059,
+      "target": 5,
+      "operator": "<=",
+      "passed": true
+    },
+    "long_mean_s": {
+      "value": 11.5249,
+      "target": 20,
+      "operator": "<=",
+      "passed": true
+    },
+    "short_per_min": {
+      "value": 23.025,
+      "target": 12,
+      "operator": ">=",
+      "passed": true
+    }
+  },
+  "system_peaks": {
+    "cpu_pct": 31.9,
+    "ram_mib": 9856,
+    "gpu_pct": 100,
+    "vram_mib": 3830
+  },
+  "samples": 89,
+  "ram_total_mib": 32012
+}
