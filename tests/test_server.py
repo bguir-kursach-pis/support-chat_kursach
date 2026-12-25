@@ -72,11 +72,24 @@ class ChatTest(unittest.TestCase):
         model.assert_not_called()
         result = self.client.post("/api/summary", json={"text": "Сбой", "example_count": 5})
         self.assertEqual(result.json()["summary"], model.return_value["summary"])
+        self.assertGreaterEqual(result.json()["elapsed_seconds"], 0)
         model.assert_called_once_with("Сбой", example_count=5)
 
         self.client.post("/api/logout")
         self.assertEqual(self.client.post("/api/summary", json=data).status_code, 401)
         model.assert_called_once()
+
+    @patch("server.performance", {"state": "idle", "done": 0, "total": 9})
+    @patch("server.Thread")
+    def test_performance(self, thread):
+        url = "/api/performance"
+        self.assertEqual(self.client.get(url).status_code, 401)
+        self.assertEqual(self.client.post(url).status_code, 401)
+        self.client.post("/api/login", json={"password": "тест"})
+        self.assertEqual(self.client.post(url).status_code, 202)
+        self.assertEqual(self.client.get(url).json()["state"], "warming")
+        self.assertEqual(self.client.post(url).status_code, 409)
+        thread.return_value.start.assert_called_once()
 
     def test_reply(self):
         self.client.post("/api/chat", json=self.data)

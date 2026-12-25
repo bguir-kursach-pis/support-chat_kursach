@@ -2,9 +2,9 @@ FROM python:3.13-slim AS base
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY server.py summarizer.py chat.html ./
+COPY benchmark.py server.py summarizer.py chat.html ./
 COPY templates templates
-COPY data/demo_examples.json data/
+COPY data/demo_chat.txt data/demo_examples.json data/
 FROM base AS demo
 COPY demo.py requirements-demo.txt ./
 RUN pip install --no-cache-dir -r requirements-demo.txt

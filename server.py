@@ -1,4 +1,8 @@
 import hashlib
+import subprocess
+import sys
+from threading import Lock, Thread
+from datetime import datetime, timezone
 import logging
 import re
 import json
@@ -140,7 +144,9 @@ CODE = re.compile(r"\b[A-Z]{1,6}[-:]?\d+(?::\d+)?\b")
 @app.post("/api/summary", dependencies=[Depends(require_operator)])
 def summary(data: SummaryRequest):
     try:
+        started = monotonic()
         result = summarize(data.text, example_count=data.example_count)
+        result["elapsed_seconds"] = round(monotonic() - started, 3)
         source = list(dict.fromkeys(CODE.findall(data.text)))
         output = CODE.findall(" ".join(result["summary"].values()))
         result["source_codes"] = source
@@ -155,6 +161,50 @@ def summary(data: SummaryRequest):
         raise HTTPException(503, "Проверьте Ollama и установленную модель") from exc
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+
+
+performance_lock = Lock()
+performance = {"state": "idle", "done": 0, "total": 9}
+
+
+def measure_performance():
+    # Separate process keeps the benchmark login and temporary database isolated.
+    try:
+        command = [sys.executable, "-X", "utf8", str(ROOT / "benchmark.py"), "--web"]
+        with subprocess.Popen(command, stdout=subprocess.PIPE, encoding="utf8",
+                              cwd=ROOT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) as process:
+            report = None
+            for line in process.stdout:
+                if line.startswith("STEP "):
+                    with performance_lock:
+                        performance.update(state="running", done=int(line.split()[1]))
+                elif line.startswith("REPORT "):
+                    report = json.loads(line[7:])
+            if process.wait() or not report:
+                raise RuntimeError("Benchmark failed")
+        report["finished"] = datetime.now(timezone.utc).isoformat()
+        with performance_lock:
+            performance.update(state="ready", result=report)
+    except Exception:
+        logging.getLogger("uvicorn.error").exception("Benchmark failed")
+        with performance_lock:
+            performance.update(state="error")
+
+
+@app.get("/api/performance", dependencies=[Depends(require_operator)])
+def performance_status():
+    with performance_lock:
+        return performance.copy()
+
+
+@app.post("/api/performance", dependencies=[Depends(require_operator)], status_code=202)
+def start_performance():
+    with performance_lock:
+        if performance["state"] in ("warming", "running"):
+            raise HTTPException(409, "Тест уже запущен")
+        performance.update(state="warming", done=0)
+        Thread(target=measure_performance, daemon=True).start()
+        return performance.copy()
 
 
 @contextmanager

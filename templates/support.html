@@ -115,11 +115,36 @@ button:disabled {opacity:.55;cursor:wait}
 #finish {border:1px solid #cbded4;color:#005535}
 .row {flex-wrap:wrap}
 .row > div {flex:1;min-width:95px}
+#perfOpen {display:flex;align-items:center;gap:7px}
+#perf {border:none;border-radius:22px;color:inherit;width:min(590px,95vw);max-height:92dvh;padding:24px;box-shadow:0 20px 80px #082e2440}
+#perf::backdrop {background:#102e2580}
+#perf .heading {margin-bottom:8px}
+#perf p {color:#466155;margin:10px 0;font-size:14px}
+#perfClose {padding:0 10px;font-size:24px}
+#perfRun {background:#006a46;color:white;font-weight:600}
+#perfSave {background:#e0f5e8;color:#005733}
+#perf progress {width:100%;accent-color:#007549;height:10px}
+#perf table {border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}
+#perf th,#perf td {text-align:right;padding:11px 4px;border-bottom:1px solid #dfece4}
+#perf tr > :first-child {text-align:left}
+#perf th {color:#52695f;font-size:13px}
+#perf .pass {color:#006441}
+#perf .fail {color:#a53914}
+#peaks {display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+#peaks div,.timing {border-radius:12px;background:#edf7f1;padding:10px 12px;color:#005535}
+#peaks b {display:block}
+#perf .buttons {display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+@media(max-width:600px){
+  #perfOpen span {display:none}
+  #perf {padding:16px}
+  #perf table,#perf th {font-size:12px}
+  #perf .buttons button {flex:1;padding:10px}
+}
 </style>
 </head>
 <body>
 <main>
-<header><span class="logo"></span><strong>Лист Банк</strong><small>Кабинет оператора</small><a href="/chat">Чат клиента</a><form action="/api/logout" method="post" style="padding:0"><button>Выйти</button></form></header>
+<header><span class="logo"></span><strong>Лист Банк</strong><small>Кабинет оператора</small><a href="/chat">Чат клиента</a><button id="perfOpen" title="Производительность" aria-label="Производительность" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M6 13h1m5-7v1m6 6h1"/><circle cx="12" cy="14" r="1"/></svg><span>Производительность</span></button><form action="/api/logout" method="post" style="padding:0"><button>Выйти</button></form></header>
 <div class="panel">
   <aside>
     <div class="filters">
@@ -159,6 +184,23 @@ button:disabled {opacity:.55;cursor:wait}
 </div>
 <footer role="status">Загрузка обращений…</footer>
 </main>
+<dialog id="perf" aria-labelledby="perfHeading">
+  <div class="heading"><h2 id="perfHeading">Производительность</h2>
+    <button id="perfClose" aria-label="Закрыть окно">×</button></div>
+  <p>6 коротких и 3 длинных учебных запроса с пятью примерами. Во время теста сводки могут готовиться дольше. Окно можно закрыть.</p>
+  <div role="status" id="perfStatus"></div>
+  <progress id="perfBar" aria-label="Ход проверки" max="9" hidden></progress>
+  <div id="perfResults" hidden>
+    <p id="perfDate"></p>
+    <table><thead><tr><th>Показатель</th><th>Цель</th><th>Замер</th><th>Итог</th></tr></thead>
+      <tbody id="perfRows"></tbody></table>
+    <strong>Пиковая нагрузка</strong>
+    <div id="peaks"></div>
+    <small>Показания всей системы. Скорость рассчитана по последовательным запросам после прогрева.</small>
+  </div>
+  <div class="buttons"><button id="perfRun" disabled>Запустить тест</button>
+    <button id="perfSave" hidden>Скачать JSON</button></div>
+</dialog>
 <script>
 let tickets = [];
 const panel = document.querySelector(".panel");
@@ -182,7 +224,7 @@ function openSummary(show) {
 toggle.onclick = () => openSummary(drawer.hidden);
 document.querySelector("#close").onclick = () => openSummary(false);
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") openSummary(false);
+  if (event.key === "Escape" && !perf.open) openSummary(false);
 });
 
 function displaySummary() {
@@ -195,7 +237,7 @@ function displaySummary() {
     return;
   }
   const fields = data.summary;
-  add(resultBox, "p", "Примеров: " + data.example_count);
+  add(resultBox, "p", "Сводка готова за " + numberRu(data.elapsed_seconds) + " с · Примеров: " + data.example_count).className = "timing";
   for (const [title, codes] of [["Коды в чате", data.source_codes],
        ["Проверьте коды ответа", data.unconfirmed_codes], ["Пропущены коды", data.missing_codes]]) {
     if (codes.length) add(resultBox, "p", title + ": " + codes.join(", ")).className =
@@ -399,6 +441,80 @@ generate.onclick = async () => {
 render();
 refresh();
 setInterval(refresh, 4000);
+
+const perf = document.querySelector("#perf");
+const run = document.querySelector("#perfRun");
+const saveReport = document.querySelector("#perfSave");
+const bar = document.querySelector("#perfBar");
+const note = document.querySelector("#perfStatus");
+const numberRu = value => value.toLocaleString("ru-RU", {maximumFractionDigits:2});
+let pollTimer, polling = false;
+
+function showReport(report) {
+  const rows = document.querySelector("#perfRows");
+  rows.replaceChildren();
+  document.querySelector("#perfDate").textContent = "Последний замер · " +
+    new Date(report.finished).toLocaleString("ru-RU") + " · " + report.model;
+  for (const [key, label] of [["short_mean_s","Короткий чат, с"],["long_mean_s","Длинный чат, с"],["short_per_min","Запросов/мин"]]) {
+    const metric = report.comparison[key];
+    const row = add(rows, "tr", "");
+    add(row, "td", label);
+    add(row, "td", (metric.operator === "<=" ? "≤ " : "≥ ") + metric.target);
+    add(row, "td", numberRu(metric.value));
+    add(row, "td", metric.passed ? "В норме" : "Вне цели").className = metric.passed ? "pass" : "fail";
+  }
+  const peaks = document.querySelector("#peaks");
+  peaks.replaceChildren();
+  for (const [key, label, unit] of [["cpu_pct","Процессор","%"],["gpu_pct","Видеокарта","%"],["ram_mib","ОЗУ","МиБ"],["vram_mib","Видеопамять","МиБ"]]) {
+    const value = report.system_peaks[key];
+    const tile = add(peaks, "div", "");
+    add(tile, "small", label);
+    add(tile, "b", value == null ? "Нет данных" : numberRu(value) + " " + unit);
+  }
+  saveReport.onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)], {type:"application/json"}));
+    link.download = "performance.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  };
+}
+
+async function checkTest(start = false) {
+  if (polling) return;
+  polling = true;
+  clearTimeout(pollTimer);
+  run.disabled = true;
+  let repeat = false;
+  try {
+    const data = await api("/api/performance", {method:start ? "POST" : "GET"});
+    repeat = ["warming","running"].includes(data.state);
+    run.disabled = repeat;
+    bar.hidden = !repeat;
+    if (data.state === "warming") bar.removeAttribute("value");
+    else bar.value = data.done;
+    note.textContent = {
+      idle:"Тест ещё не запускался", warming:"Прогрев модели…",
+      running:"Выполнено запросов: " + data.done + " из " + data.total,
+      ready:"Тест завершён", error:"Тест прерван. Проверьте Ollama и модель qwen3:4b."
+    }[data.state];
+    document.querySelector("#perfResults").hidden = saveReport.hidden = !data.result;
+    if (data.result) showReport(data.result);
+  } catch (error) {
+    note.textContent = "Проверяем состояние теста…";
+    repeat = true;
+  } finally {
+    polling = false;
+    if (repeat && perf.open) pollTimer = setTimeout(checkTest, 1500);
+  }
+}
+document.querySelector("#perfOpen").onclick = () => {
+  perf.showModal();
+  checkTest();
+};
+document.querySelector("#perfClose").onclick = () => perf.close();
+perf.onclose = () => clearTimeout(pollTimer);
+run.onclick = () => checkTest(true);
 </script>
 </body>
 </html>

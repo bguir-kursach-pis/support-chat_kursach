@@ -1,5 +1,6 @@
 """Локальный замер API на синтетических данных."""
 import json
+import sys
 import os
 import statistics
 import secrets
@@ -54,6 +55,9 @@ def main():
             return response.raise_for_status().json()
 
         warm = request_summary(demo)
+        web = "--web" in sys.argv
+        if web:
+            print("STEP 0", flush=True)
         samples = []
         stop = Event()
         worker = Thread(target=sample, args=(stop, samples))
@@ -65,7 +69,10 @@ def main():
                 data = request_summary(text)
                 seconds = time.perf_counter() - start
                 durations.append(seconds)
-                print(len(text), data.get("parts", 1), round(seconds, 3), flush=True)
+                if web:
+                    print("STEP", len(durations), flush=True)
+                else:
+                    print(len(text), data.get("parts", 1), round(seconds, 3), flush=True)
         finally:
             stop.set()
             worker.join()
@@ -80,6 +87,9 @@ def main():
             "system_peaks": peaks, "samples": len(samples),
             "ram_total_mib": psutil.virtual_memory().total // 2**20,
         }
+        if web:
+            print("REPORT", json.dumps(result), flush=True)
+            return
         output = json.dumps(result, indent=2)
         folder = ROOT / "results"
         folder.mkdir(exist_ok=True)
