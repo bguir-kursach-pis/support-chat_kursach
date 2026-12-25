@@ -333,3 +333,19 @@ def delete_ticket(key: str):
         if not db.execute("DELETE FROM chats WHERE id=?", (key,)).rowcount:
             raise HTTPException(404, "Обращение не найдено")
         return {"deleted": True}
+
+
+@app.get("/api/analytics", dependencies=[Depends(require_operator)])
+def analytics():
+    """Сохранённые результаты эксперимента и синтетические диалоги."""
+    report = json.loads((ROOT / "evaluation/dashboard.json").read_bytes())
+    groups = {}
+    for filename in ("development", "demo_examples", "evaluation", "holdout"):
+        cases = json.loads((ROOT / "data" / (filename + ".json")).read_bytes())
+        groups[filename] = [
+            {"text": row.get("text") or row["transcript"],
+             "reference": row.get("reference") or " ".join(row["summary"].values()),
+             "category": row.get("category", "Без категории")}
+            for row in cases
+        ]
+    return {**report, "groups": groups}

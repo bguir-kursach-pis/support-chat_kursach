@@ -91,6 +91,15 @@ class ChatTest(unittest.TestCase):
         self.assertEqual(self.client.post(url).status_code, 409)
         thread.return_value.start.assert_called_once()
 
+    def test_analytics(self):
+        self.assertEqual(self.client.get("/api/analytics").status_code, 401)
+        self.client.post("/api/login", json={"password": "тест"})
+        data = self.client.get("/api/analytics").json()
+        self.assertEqual(len(data["groups"]["holdout"]), 20)
+        self.assertEqual(len(data["errors"]), 10)
+        self.assertEqual([row[0] for row in data["metrics"]], [0, 2, 5])
+        self.assertAlmostEqual(data["ratings"][-1][-1], 4.65833, places=4)
+
     def test_reply(self):
         self.client.post("/api/chat", json=self.data)
         self.assertEqual(self.client.get("/api/tickets").status_code, 401)

@@ -4,7 +4,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY benchmark.py server.py summarizer.py chat.html ./
 COPY templates templates
-COPY data/demo_chat.txt data/demo_examples.json data/
+COPY data/ data/
+COPY evaluation/dashboard.json evaluation/
 FROM base AS demo
 COPY demo.py requirements-demo.txt ./
 RUN pip install --no-cache-dir -r requirements-demo.txt

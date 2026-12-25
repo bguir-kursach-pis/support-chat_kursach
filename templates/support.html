@@ -140,11 +140,58 @@ button:disabled {opacity:.55;cursor:wait}
   #perf table,#perf th {font-size:12px}
   #perf .buttons button {flex:1;padding:10px}
 }
+#tools {position:relative}
+#toolsList {position:absolute;right:0;top:calc(100% + 7px);background:white;padding:7px;border:1px solid #dceae2;box-shadow:0 12px 35px #193d2526;border-radius:16px;z-index:4;width:232px}
+#toolsList button {display:block;text-align:left;width:100%;padding:12px;border:0;border-radius:10px;font-size:15px}
+#analyticsOpen {white-space:nowrap;background:#006a46;color:white}
+#analyticsOpen:hover {background:#005535}
+#insight {width:min(860px,96vw);max-height:90dvh;border:none;border-radius:22px;padding:24px;color:inherit}
+#insight::backdrop {background:#102e2580}
+#insight .heading {margin-bottom:12px}
+#hideInsight {font-size:23px;padding:0 10px}
+#stats {font-size:14px;overflow-wrap:anywhere}
+#stats p {color:#456459;margin:9px 0 16px;white-space:pre-wrap}
+#stats h3 {margin:16px 0 6px}
+#stats table {border-collapse:collapse;width:100%;margin:14px 0;text-align:right}
+#stats td,#stats th {border-bottom:1px solid #dfebe4;padding:11px 7px}
+#stats th {font-size:13px;color:#52695f}
+#stats tr>:first-child {text-align:left}
+#stats tr:last-child,.highlight {background:#e5f6ec;color:#005535;font-weight:600}
+.highlight {padding:15px;border-radius:14px;font-size:17px;margin:12px 0}
+#stats details {border-top:1px solid #dfebe4;padding:12px 0}
+#stats summary {font-weight:600}
+.graph {display:grid;grid-template-columns:110px 1fr 55px;align-items:center;gap:9px;margin:8px 0}
+.graph div {background:#edf4ef;border-radius:8px}
+.graph i {display:block;background:#10865c;border-radius:8px;height:10px}
+#stats select {margin:6px 0}
+#stats button {background:#006a46;color:white;margin:8px 0}
+.variants {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.variants>div {padding:14px;background:#f1f8f4;border-radius:14px}
+.variants b {color:#006441}
+#stats .variants p {margin:4px 0 10px}
+@media(max-width:680px){
+ #insight {padding:14px}
+ .variants {grid-template-columns:1fr}
+ #stats td,#stats th {padding:7px 2px;font-size:12px}
+ #toolsList {position:fixed;top:55px;right:10px}
+ header {flex-wrap:wrap;gap:5px}
+ header strong {font-size:14px}
+ header a {font-size:12px}
+}
+@media(max-width:390px){header strong {display:none} header a {margin-left:0;margin-right:auto}}
 </style>
 </head>
 <body>
 <main>
-<header><span class="logo"></span><strong>Лист Банк</strong><small>Кабинет оператора</small><a href="/chat">Чат клиента</a><button id="perfOpen" title="Производительность" aria-label="Производительность" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M6 13h1m5-7v1m6 6h1"/><circle cx="12" cy="14" r="1"/></svg><span>Производительность</span></button><form action="/api/logout" method="post" style="padding:0"><button>Выйти</button></form></header>
+<header><span class="logo"></span><strong>Лист Банк</strong><small>Кабинет оператора</small><a href="/chat">Чат клиента</a><div id="tools">
+<button id="analyticsOpen" aria-expanded="false" aria-controls="toolsList">Аналитика ▾</button>
+<nav id="toolsList" hidden aria-label="Аналитика">
+<button id="perfOpen">Производительность</button>
+<button data-view="compare">Сравнение моделей</button>
+<button data-view="quality">Анализ качества</button>
+<button data-view="dataset">Датасет</button>
+<button data-view="expert">Экспертная оценка</button>
+</nav></div><form action="/api/logout" method="post" style="padding:0"><button>Выйти</button></form></header>
 <div class="panel">
   <aside>
     <div class="filters">
@@ -184,6 +231,9 @@ button:disabled {opacity:.55;cursor:wait}
 </div>
 <footer role="status">Загрузка обращений…</footer>
 </main>
+<dialog id="insight" aria-labelledby="insightTitle">
+<div class="heading"><h2 id="insightTitle"></h2><button id="hideInsight" aria-label="Закрыть аналитику">×</button></div>
+<div id="stats"></div></dialog>
 <dialog id="perf" aria-labelledby="perfHeading">
   <div class="heading"><h2 id="perfHeading">Производительность</h2>
     <button id="perfClose" aria-label="Закрыть окно">×</button></div>
@@ -224,7 +274,7 @@ function openSummary(show) {
 toggle.onclick = () => openSummary(drawer.hidden);
 document.querySelector("#close").onclick = () => openSummary(false);
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && !perf.open) openSummary(false);
+  if (event.key === "Escape" && !perf.open && !insight.open && toolsList.hidden) openSummary(false);
 });
 
 function displaySummary() {
@@ -515,6 +565,155 @@ document.querySelector("#perfOpen").onclick = () => {
 document.querySelector("#perfClose").onclick = () => perf.close();
 perf.onclose = () => clearTimeout(pollTimer);
 run.onclick = () => checkTest(true);
+
+const toolsList = document.querySelector("#toolsList");
+const openerButton = document.querySelector("#analyticsOpen");
+const insight = document.querySelector("#insight");
+const stats = document.querySelector("#stats");
+function menu(show) {
+  toolsList.hidden = !show;
+  openerButton.setAttribute("aria-expanded", String(show));
+}
+openerButton.onclick = () => menu(toolsList.hidden);
+document.addEventListener("click", e => { if (!openerButton.contains(e.target)) menu(false); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !toolsList.hidden) { menu(false); openerButton.focus(); }
+});
+document.querySelector("#hideInsight").onclick = () => insight.close();
+insight.onclose = () => openerButton.focus();
+perf.addEventListener("close", () => openerButton.focus());
+const fixed = (n, digits=2) => n.toLocaleString("ru-RU",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+function grid(head, rows, digits) {
+  const table = add(stats,"table","");
+  for (const [i,values] of [head,...rows].entries()) {
+    const tr = add(table,"tr","");
+    values.forEach(v => add(tr,i ? "td":"th",typeof v === "number" ? fixed(v,digits) : v));
+  }
+}
+function graph(label,value,max,display) {
+  const row = add(stats,"div","");
+  row.className = "graph";
+  add(row,"span",label);
+  add(add(row,"div",""),"i","").style.width = 100*value/max+"%";
+  add(row,"b",display);
+}
+function highlight(text) { add(stats,"div",text).className="highlight"; }
+function expertView(data) {
+  const avg = data.ratings.at(-1);
+  highlight("Общая оценка · " + fixed(avg[4]) + " из 5");
+  add(stats,"p","Даниил и Станислав независимо оценили по 20 сводок Qwen3:4b с пятью примерами. Всего 40 оценок по трём критериям.");
+  const labels = ["Точность","Полнота","Ясность"];
+  labels.forEach((label,i)=>graph(label,avg[i+1],5,fixed(avg[i+1])));
+  grid(["Участник",...labels,"Итог"],data.ratings,2);
+  add(stats,"p","Итог рассчитан по исходным баллам до округления. Самый низкий средний балл получила полнота. При проверке стоит обратить внимание на пропущенные детали.");
+}
+function qualityView(data) {
+  const score = data.metrics[2][1];
+  highlight("ROUGE-L · "+fixed(score,4)+" при цели 0,30 · "+(score>=0.30?"Цель достигнута":"Ниже цели"));
+  add(stats,"p","20 отложенных диалогов, по три сводки на каждый. Ноль примеров соответствует базовому режиму, пять основному.");
+  for(const [n,v] of data.metrics) graph(n===2?"2 примера":n+" примеров",v,1,fixed(v,4));
+  grid(["Примеры","ROUGE-L","BERTScore","F1 слов","Фразы"],data.metrics.map(([n,...rest])=>[String(n),...rest]),4);
+  add(stats,"p","Без примеров лучше совпадают слова и контрольные фразы. С пятью примерами выше смысловое сходство по BERTScore.");
+  add(stats,"h3","Разбор ошибок · 10 обращений");
+  for(const [id,source,issue,why] of data.errors) {
+    const detail=add(stats,"details","");
+    add(detail,"summary","№ "+id.trim()+" · "+source);
+    add(detail,"p",issue);
+    add(detail,"b","Возможная причина");
+    add(detail,"p",why);
+  }
+}
+function choice(parent,label,labels) {
+  const select=add(parent,"select","");
+  select.setAttribute("aria-label",label);
+  labels.forEach(l=>add(select,"option",l));
+  return select;
+}
+function datasetView({groups}) {
+  const all=Object.values(groups).flat();
+  highlight(all.length+" синтетических диалогов · русский язык");
+  const keys=["holdout","evaluation","development","demo_examples"];
+  const names=["Тест","Валидация","Разработка","Примеры для модели"];
+  const group=choice(stats,"Выборка",keys.map((k,i)=>names[i]+" · "+groups[k].length));
+  const content=add(stats,"div","");
+  group.onchange=()=>{
+    content.replaceChildren();
+    const cases=groups[keys[group.selectedIndex]];
+    const lengths=cases.map(c=>c.text.length);
+    add(content,"p","Длина переписки от "+Math.min(...lengths)+" до "+Math.max(...lengths)+" символов.");
+    const counts=new Map();
+    cases.forEach(c=>counts.set(c.category,(counts.get(c.category)||0)+1));
+    for(const [label,n] of counts) {
+      const row=add(content,"div","");
+      row.className="graph";
+      add(row,"span",label);
+      add(add(row,"div",""),"i","").style.width=100*n/cases.length+"%";
+      add(row,"b",n);
+    }
+    const example=choice(content,"Диалог",cases.map((c,i)=> "№ "+(i+1)+" · "+c.text.slice(0,55)));
+    const reference=add(content,"p","");
+    reference.className="timing";
+    const details=add(content,"details","");
+    add(details,"summary","Исходная переписка");
+    const original=add(details,"p","");
+    example.onchange=()=>{
+      const item=cases[example.selectedIndex];
+      reference.textContent="Эталонная сводка\n"+item.reference;
+      original.textContent=item.text;
+    };
+    example.onchange();
+  };
+  group.onchange();
+}
+let comparing=false;
+function compareView({groups}) {
+  add(stats,"p","Одна и та же переписка будет отправлена в Qwen3:4b три раза. Меняется только число примеров в запросе.");
+  const ticket=active;
+  const options=["Учебная переписка"];
+  if(ticket) options.unshift("Открытый чат · "+ticket.name);
+  const source=choice(stats,"Источник",options);
+  const button=add(stats,"button","Сравнить режимы");
+  const hint=add(stats,"p","");
+  const cards=add(stats,"div","");
+  cards.className="variants";
+  button.onclick=async()=>{
+    if(comparing) { hint.textContent="Предыдущий запрос ещё обрабатывается. Повторите через несколько секунд."; return; }
+    const text=ticket && source.selectedIndex===0 ?
+      ticket.messages.map(([body,time,mine])=>(mine?"Поддержка: ":"Клиент: ")+body).join("\n") : groups.holdout[0].text;
+    comparing=source.disabled=button.disabled=true;
+    cards.replaceChildren();
+    try {
+      for(const n of [0,2,5]) {
+        hint.textContent="Обработка · "+(cards.children.length+1)+" из 3";
+        const card=add(cards,"div","");
+        add(card,"b",["Без примеров","2 примера","5 примеров"][cards.children.length-1]);
+        const result=await api("/api/summary",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,example_count:n})});
+        add(card,"p",fixed(result.elapsed_seconds)+" с");
+        for(const [key,label] of Object.entries({problem:"Проблема",actions_taken:"Действия",current_status:"Статус",unresolved_questions:"Открытые вопросы",escalation_reason:"Причина передачи"})){
+          add(card,"b",label);
+          add(card,"p",result.summary[key]);
+        }
+        if(!insight.open || !cards.isConnected) return;
+      }
+      hint.textContent="Готово · время указано для каждого режима";
+    } catch(error) { hint.textContent=error.message; }
+    finally { comparing=source.disabled=button.disabled=false; }
+  };
+}
+let loadId=0;
+toolsList.querySelectorAll("[data-view]").forEach(item=>item.onclick=async()=>{
+  const id=++loadId;
+  document.querySelector("#insightTitle").textContent=item.textContent;
+  stats.textContent="Загрузка…";
+  insight.showModal();
+  insight.scrollTop=0;
+  try {
+    const data=await api("/api/analytics");
+    if(id!==loadId || !insight.open) return;
+    stats.replaceChildren();
+    ({compare:compareView,quality:qualityView,dataset:datasetView,expert:expertView})[item.dataset.view](data);
+  } catch(error) { if(id===loadId) stats.textContent=error.message; }
+});
 </script>
 </body>
 </html>
