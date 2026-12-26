@@ -97,6 +97,14 @@ class ChatTest(unittest.TestCase):
         data = self.client.get("/api/analytics").json()
         self.assertEqual(len(data["groups"]["holdout"]), 20)
         self.assertEqual(len(data["errors"]), 10)
+        for group, key in (("holdout", "metrics"), ("control20", "control_metrics")):
+            cases = data["groups"][group]
+            self.assertEqual(len(cases), 20)
+            for case in cases:
+                self.assertEqual([a["shots"] for a in case["answers"]], [0, 2, 5])
+                self.assertTrue(case["text"] and case["reference"])
+            for index, row in enumerate(data[key]):
+                self.assertAlmostEqual(row[1], sum(c["answers"][index]["rouge"] for c in cases) / len(cases))
         self.assertEqual([row[0] for row in data["metrics"]], [0, 2, 5])
         self.assertAlmostEqual(data["ratings"][-1][-1], 4.65833, places=4)
 

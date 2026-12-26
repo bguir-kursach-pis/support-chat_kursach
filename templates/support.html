@@ -179,6 +179,14 @@ button:disabled {opacity:.55;cursor:wait}
  header a {font-size:12px}
 }
 @media(max-width:390px){header strong {display:none} header a {margin-left:0;margin-right:auto}}
+#stats .switcher {display:flex;gap:4px;background:#eef4f0;border-radius:14px;padding:4px}
+#stats .switcher button {flex:1;margin:0;padding:10px 6px;background:transparent;color:#335b49;font-size:14px}
+#stats .switcher button[aria-pressed=true] {background:#006a46;color:white;font-weight:600}
+#stats .sourceChat {max-height:260px;overflow:auto;padding:14px;background:#f6f8f7;border-radius:14px;line-height:1.65}
+#stats .variants h4 {margin:0 0 6px}
+#stats .variants small {display:block;margin-bottom:12px}
+#stats .variants .primary {box-shadow:inset 0 0 0 1px #89c8a8}
+#stats select {max-width:100%}
 </style>
 </head>
 <body>
@@ -601,21 +609,70 @@ function highlight(text) { add(stats,"div",text).className="highlight"; }
 function expertView(data) {
   const avg = data.ratings.at(-1);
   highlight("Общая оценка · " + fixed(avg[4]) + " из 5");
-  add(stats,"p","Даниил и Станислав независимо оценили по 20 сводок Qwen3:4b с пятью примерами. Всего 40 оценок по трём критериям.");
+  add(stats,"p","В первичной проверке Даниил и Станислав независимо оценили по 20 сводок Qwen3:4b с пятью примерами. Всего 40 оценок по трём критериям.");
   const labels = ["Точность","Полнота","Ясность"];
   labels.forEach((label,i)=>graph(label,avg[i+1],5,fixed(avg[i+1])));
   grid(["Участник",...labels,"Итог"],data.ratings,2);
   add(stats,"p","Итог рассчитан по исходным баллам до округления. Самый низкий средний балл получила полнота. При проверке стоит обратить внимание на пропущенные детали.");
 }
 function qualityView(data) {
-  const score = data.metrics[2][1];
-  highlight("ROUGE-L · "+fixed(score,4)+" при цели 0,30 · "+(score>=0.30?"Цель достигнута":"Ниже цели"));
-  add(stats,"p","20 отложенных диалогов, по три сводки на каждый. Ноль примеров соответствует базовому режиму, пять основному.");
-  for(const [n,v] of data.metrics) graph(n===2?"2 примера":n+" примеров",v,1,fixed(v,4));
-  grid(["Примеры","ROUGE-L","BERTScore","F1 слов","Фразы"],data.metrics.map(([n,...rest])=>[String(n),...rest]),4);
+  const switcher=add(stats,"div","");
+  switcher.className="switcher";
+  const buttons=["Независимая проверка","Первичная проверка"].map((label,i)=>{
+    const btn=add(switcher,"button",label);
+    btn.onclick=()=>showSet(i===0);
+    return btn;
+  });
+  function showSet(control) {
+    stats.replaceChildren(switcher);
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",control===(i===0)));
+    const cases=data.groups[control?"control20":"holdout"];
+    add(stats,"p",control
+      ? "20 новых диалогов после завершения настройки. Здесь показаны сохранённые ответы ИИ. Оценки участников относятся к первичной проверке."
+      : "20 диалогов, которые оценили Даниил и Станислав. Средняя оценка варианта с пятью примерами составила "+fixed(data.ratings.at(-1)[4])+" из 5.");
+    const metrics=control?data.control_metrics:data.metrics;
+    const score=metrics[2][1];
+    highlight("5 примеров · ROUGE-L "+fixed(score,4)+" при цели 0,30 · "+(score>=0.30?"Цель достигнута":"Ниже цели"));
+    add(stats,"h3","Сравните сводки с перепиской");
+    const select=choice(stats,"Обращение",cases.map((c,i)=> "№ "+(i+1)+" · "+c.text.split("\n")[0].replace(/^Клиент: */,"")));
+    const body=add(stats,"div","");
+    select.onchange=()=>{
+      body.replaceChildren();
+      const item=cases[select.selectedIndex];
+      const text=add(body,"p",item.text);
+      text.className="sourceChat";
+      text.tabIndex=0;
+      add(body,"b","Эталонная сводка");
+      add(body,"p",item.reference);
+      const cards=add(body,"div","");
+      cards.className="variants";
+      const labels={problem:"Проблема",actions_taken:"Действия",current_status:"Статус",unresolved_questions:"Открытые вопросы",escalation_reason:"Причина передачи"};
+      for(const answer of item.answers) {
+        const card=add(cards,"div","");
+        if(answer.shots===5) card.className="primary";
+        add(card,"h4",answer.shots===0?"Без примеров":answer.shots===2?"2 примера":"5 примеров");
+        add(card,"small","ROUGE-L "+fixed(answer.rouge,4));
+        for(const [key,label] of Object.entries(labels)){
+          add(card,"b",label);
+          add(card,"p",answer.summary[key]);
+        }
+      }
+    };
+    select.onchange();
+    add(stats,"h3","Средние результаты по 20 диалогам");
+    qualityTable(metrics,control?[]:data.errors);
+    insight.scrollTop=0;
+  }
+  showSet(true);
+}
+function qualityTable(metrics,errors) {
+  add(stats,"p","Во всех режимах работает Qwen3:4b. Меняется число примеров в запросе. Основной режим использует пять примеров.");
+  for(const [n,v] of metrics) graph(n===2?"2 примера":n+" примеров",v,1,fixed(v,4));
+  grid(["Примеры","ROUGE-L","BERTScore","F1 слов","Фразы"],metrics.map(([n,...rest])=>[String(n),...rest]),4);
   add(stats,"p","Без примеров лучше совпадают слова и контрольные фразы. С пятью примерами выше смысловое сходство по BERTScore.");
+  if (!errors.length) return;
   add(stats,"h3","Разбор ошибок · 10 обращений");
-  for(const [id,source,issue,why] of data.errors) {
+  for(const [id,source,issue,why] of errors) {
     const detail=add(stats,"details","");
     add(detail,"summary","№ "+id.trim()+" · "+source);
     add(detail,"p",issue);
@@ -632,8 +689,8 @@ function choice(parent,label,labels) {
 function datasetView({groups}) {
   const all=Object.values(groups).flat();
   highlight(all.length+" синтетических диалогов · русский язык");
-  const keys=["holdout","evaluation","development","demo_examples"];
-  const names=["Тест","Валидация","Разработка","Примеры для модели"];
+  const keys=["control20","holdout","evaluation","development","demo_examples"];
+  const names=["Независимая проверка","Первичная проверка","Валидация","Разработка","Примеры для модели"];
   const group=choice(stats,"Выборка",keys.map((k,i)=>names[i]+" · "+groups[k].length));
   const content=add(stats,"div","");
   group.onchange=()=>{

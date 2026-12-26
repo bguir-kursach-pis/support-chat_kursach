@@ -340,7 +340,7 @@ def analytics():
     """Сохранённые результаты эксперимента и синтетические диалоги."""
     report = json.loads((ROOT / "evaluation/dashboard.json").read_bytes())
     groups = {}
-    for filename in ("development", "demo_examples", "evaluation", "holdout"):
+    for filename in ("development", "demo_examples", "evaluation", "holdout", "control20"):
         cases = json.loads((ROOT / "data" / (filename + ".json")).read_bytes())
         groups[filename] = [
             {"text": row.get("text") or row["transcript"],
@@ -348,4 +348,17 @@ def analytics():
              "category": row.get("category", "Без категории")}
             for row in cases
         ]
-    return {**report, "groups": groups}
+    initial = json.loads((ROOT / "evaluation/test.json").read_bytes())
+    control = json.loads((ROOT / "evaluation/control20.json").read_bytes())
+    modes = (0, 2, 5)
+    for group, rows, key in (("holdout", initial["results"], "example_count"),
+                             ("control20", control["rows"], "shots")):
+        answers = {(r["case"], r[key]): r for r in rows}
+        for i, case in enumerate(groups[group], 1):
+            case["answers"] = [
+                {"shots": n, "summary": answers[i, n]["summary"], "rouge": answers[i, n]["rouge_l"]}
+                for n in modes
+            ]
+    columns = ("rouge_l", "bert", "token_f1", "exact_facts")
+    control_metrics = [[n, *(control["means"][str(n)][k] for k in columns)] for n in modes]
+    return {**report, "groups": groups, "control_metrics": control_metrics}
