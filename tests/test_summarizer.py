@@ -13,18 +13,13 @@ class SummarizerTests(unittest.TestCase):
 
     def test_few_shot_examples_are_separate_from_target(self):
         target = "Клиент: Тестовая переписка"
-        messages = build_messages(target, 2)
-        self.assertEqual([m["role"] for m in messages], ["system", "user"])
-        without_examples = json.loads(build_messages(target, 0)[-1]["content"])
-        self.assertEqual(without_examples, {"target_transcript": target})
-
-        with_two = json.loads(messages[-1]["content"])
-        with_five = json.loads(build_messages(target, 5)[-1]["content"])
-        for prompt, count in ((with_two, 2), (with_five, 5)):
-            self.assertEqual(prompt["target_transcript"], target)
-            self.assertEqual(len(prompt["examples"]), count)
-            self.assertTrue(all(item["transcript"] != target for item in prompt["examples"]))
-        self.assertEqual(with_two["examples"], with_five["examples"][:2])
+        for count in (0, 2, 5):
+            messages = build_messages(target, count)
+            self.assertEqual([m["role"] for m in messages],
+                             ["system"] + ["user", "assistant"] * count + ["user"])
+            self.assertEqual(json.loads(messages[-1]["content"]), {"target_transcript": target})
+            for example in messages[1:-1:2]:
+                self.assertNotIn(target, example["content"])
 
     def test_unknown_example_count_rejected(self):
         for count in (-1, 6):

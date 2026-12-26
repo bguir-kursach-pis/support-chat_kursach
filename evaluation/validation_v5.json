@@ -1,0 +1,2070 @@
+{
+  "rows": [
+    {
+      "summary": {
+        "problem": "Банкомат удержал карту. Клиенту нужно вернуть карту. Клиент упомянул банкомат A17.",
+        "actions_taken": "Клиент упомянул, что карту заблокировали. Поддержка передала второй линии для проверки.",
+        "current_status": "Передано на проверку второй линии",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка банкомата A17 для возврата карты"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2156554200,
+        "load_duration": 4633600,
+        "prompt_eval_count": 804,
+        "eval_count": 132
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 1,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 2.197758000000249,
+      "noise": false,
+      "rouge_l": 0.44,
+      "token_f1": 0.6,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Банкомат A17 удержал карту и требуется возврат.",
+        "actions_taken": "Клиент сообщил, что карту заблокировали и нужно вернуть карту.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка банкомата A17 для возврата карты."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1783076800,
+        "load_duration": 4860300,
+        "prompt_eval_count": 1148,
+        "eval_count": 109
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 1,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.8155857999995533,
+      "noise": false,
+      "rouge_l": 0.5217391304347826,
+      "token_f1": 0.5652173913043478,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Банкомат удержал карту (A17).",
+        "actions_taken": "Клиент заблокировал карту, требуется возврат карты.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1686330600,
+        "load_duration": 7120600,
+        "prompt_eval_count": 1840,
+        "eval_count": 88
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 1,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.7116421999999147,
+      "noise": false,
+      "rouge_l": 0.5142857142857142,
+      "token_f1": 0.5142857142857142,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Клиент утверждает, что деньги списаны дважды для заказа 384. Осталось два списания после подтверждения магазином одной оплаты.",
+        "actions_taken": "Поддержка уточнила детали, запросила информацию о действиях клиента, подтвердил, что магазин подтвердил одну оплату, и передала второй линии для проверки.",
+        "current_status": "Поддержка передала второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка двойного списания для заказа 384"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2466185500,
+        "load_duration": 4356500,
+        "prompt_eval_count": 802,
+        "eval_count": 159
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 2,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 2.4871993000001567,
+      "noise": true,
+      "rouge_l": 0.35294117647058826,
+      "token_f1": 0.4411764705882353,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Денежные средства списаны дважды для заказа 384.",
+        "actions_taken": "Клиент подтвердил, что магазин подтвердил одну оплату, осталось два списания.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка двойного списания для заказа 384."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1923056300,
+        "load_duration": 4893900,
+        "prompt_eval_count": 1146,
+        "eval_count": 117
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 2,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.9556173000000854,
+      "noise": true,
+      "rouge_l": 0.5714285714285714,
+      "token_f1": 0.5714285714285714,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Денежные средства списаны дважды для заказа 384.",
+        "actions_taken": "Клиент подтвердил, что магазин подтвердил одну оплату, но остаётся два списания.",
+        "current_status": "Обращение передаётся второй линии для проверки двойного списания.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2019997900,
+        "load_duration": 4929700,
+        "prompt_eval_count": 1838,
+        "eval_count": 109
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 2,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 2.0459344000000783,
+      "noise": true,
+      "rouge_l": 0.5531914893617021,
+      "token_f1": 0.5531914893617021,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Клиент утверждает, что выписка пропала, после обновления приложения файл пустой",
+        "actions_taken": "Передаю второй линии для проверки",
+        "current_status": "Проверка в процессе",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка файла после обновления приложения"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1534540300,
+        "load_duration": 5977800,
+        "prompt_eval_count": 776,
+        "eval_count": 94
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 3,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.5572542999998404,
+      "noise": false,
+      "rouge_l": 0.3783783783783784,
+      "token_f1": 0.43243243243243246,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Пропала выписка за март.",
+        "actions_taken": "Клиент обновил приложение, но файл выписки пустой.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1820142700,
+        "load_duration": 4848100,
+        "prompt_eval_count": 1120,
+        "eval_count": 111
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 3,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.8420993000004273,
+      "noise": false,
+      "rouge_l": 0.41379310344827586,
+      "token_f1": 0.41379310344827586,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Выписка за март пропала.",
+        "actions_taken": "Клиент обновил приложение, но файл выписки остался пустым.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Второй линии нужно проверить пропажу выписки за март."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2038821400,
+        "load_duration": 6165700,
+        "prompt_eval_count": 1812,
+        "eval_count": 119
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 3,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 2.0705066999998962,
+      "noise": false,
+      "rouge_l": 0.4,
+      "token_f1": 0.45,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент не получил перевод в сумме 450 BYN. Статус перевода в обработке.",
+        "actions_taken": "Сверены реквизиты, статус перевода в обработке",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка статуса перевода в обработке"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1833237700,
+        "load_duration": 4259800,
+        "prompt_eval_count": 819,
+        "eval_count": 109
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 4,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.8637518999998974,
+      "noise": true,
+      "rouge_l": 0.5333333333333333,
+      "token_f1": 0.5333333333333333,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не пришёл перевод 450 BYN.",
+        "actions_taken": "Клиент сверил реквизиты и уточнил статус перевода в обработке.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка перевода второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1762411700,
+        "load_duration": 5330000,
+        "prompt_eval_count": 1163,
+        "eval_count": 105
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 4,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.7942273000003297,
+      "noise": true,
+      "rouge_l": 0.6190476190476191,
+      "token_f1": 0.6190476190476191,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не пришёл перевод суммы 450 BYN.",
+        "actions_taken": "Клиент сверил реквизиты и уточнил статус перевода в обработке.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1839303900,
+        "load_duration": 6758700,
+        "prompt_eval_count": 1855,
+        "eval_count": 98
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 4,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.866001100000176,
+      "noise": true,
+      "rouge_l": 0.65,
+      "token_f1": 0.65,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент: Не меняется лимит. Клиент: лимит 700 BYN. Клиент: сохраняется старый лимит.",
+        "actions_taken": "Проверили через браузер",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка лимита через второй линии"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1775817600,
+        "load_duration": 5380700,
+        "prompt_eval_count": 811,
+        "eval_count": 111
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 5,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.8047701000000416,
+      "noise": false,
+      "rouge_l": 0.5909090909090909,
+      "token_f1": 0.7272727272727273,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не меняется лимит, текущий лимит 700 BYN.",
+        "actions_taken": "Клиент проверил лимит через браузер, но старый лимит сохраняется.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка лимита второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2009172000,
+        "load_duration": 4927100,
+        "prompt_eval_count": 1155,
+        "eval_count": 124
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 5,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 2.017864699999791,
+      "noise": false,
+      "rouge_l": 0.5238095238095238,
+      "token_f1": 0.5714285714285714,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не меняется лимит на 700 BYN.",
+        "actions_taken": "Клиент проверил лимит через браузер, но старый лимит сохраняется.",
+        "current_status": "Лимит не обновляется. Обращение передаётся второй линии.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2259677300,
+        "load_duration": 4226600,
+        "prompt_eval_count": 1847,
+        "eval_count": 125
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 5,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 2.293179599999803,
+      "noise": false,
+      "rouge_l": 0.5116279069767442,
+      "token_f1": 0.6046511627906976,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Клиент сообщает, что пропал кешбэк для операции 312. Начисления отсутствуют.",
+        "actions_taken": "Проверка категории операции",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка отсутствия начислений для операции 312"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1746842800,
+        "load_duration": 5751300,
+        "prompt_eval_count": 792,
+        "eval_count": 106
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 6,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.7783758999999009,
+      "noise": true,
+      "rouge_l": 0.41025641025641024,
+      "token_f1": 0.41025641025641024,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Пропал кешбэк для операции 312.",
+        "actions_taken": "Клиент проверил категорию, но начисления отсутствуют.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка операции 312 второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1941490300,
+        "load_duration": 4856000,
+        "prompt_eval_count": 1136,
+        "eval_count": 118
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 6,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.9698766000001342,
+      "noise": true,
+      "rouge_l": 0.35294117647058826,
+      "token_f1": 0.4117647058823529,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Пропал кешбэк для операции 312.",
+        "actions_taken": "Клиент проверил категорию, но начисления отсутствуют.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Второй линии нужно проверить операцию 312."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1967933700,
+        "load_duration": 6164800,
+        "prompt_eval_count": 1828,
+        "eval_count": 115
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 6,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.9918086000002404,
+      "noise": true,
+      "rouge_l": 0.47368421052631576,
+      "token_f1": 0.47368421052631576,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Клиент: Не приходит код. В переписке: A1.",
+        "actions_taken": "Перезапустили телефон",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка кода отсутствия"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1387300100,
+        "load_duration": 4197600,
+        "prompt_eval_count": 797,
+        "eval_count": 77
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "restored": [
+        "A1"
+      ],
+      "case": 7,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.4173885000000155,
+      "noise": false,
+      "rouge_l": 0.6060606060606061,
+      "token_f1": 0.6060606060606061,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Не приходит код. В переписке: A1.",
+        "actions_taken": "Клиент перезапустил телефон, но код отсутствует.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка кода второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 1681279800,
+        "load_duration": 5451300,
+        "prompt_eval_count": 1141,
+        "eval_count": 102
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "restored": [
+        "A1"
+      ],
+      "case": 7,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 1.7070439999997689,
+      "noise": false,
+      "rouge_l": 0.45714285714285713,
+      "token_f1": 0.45714285714285713,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не приходит код. В переписке: A1.",
+        "actions_taken": "Клиент перезапустил телефон, но код отсутствует.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 2112453900,
+        "load_duration": 4270900,
+        "prompt_eval_count": 1833,
+        "eval_count": 115
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "restored": [
+        "A1"
+      ],
+      "case": 7,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 2.132792600000357,
+      "noise": false,
+      "rouge_l": 0.6111111111111112,
+      "token_f1": 0.6111111111111112,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент не может закрыть счет 0184, так как задолженности нет, но закрытие недоступно.",
+        "actions_taken": "Уточнение деталей счета 0184, проверка остатка, подтверждение отсутствия задолженности",
+        "current_status": "Передано на проверку второй линии",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка доступности закрытия счета при отсутствии задолженности"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 5097212000,
+        "load_duration": 4575000,
+        "prompt_eval_count": 806,
+        "eval_count": 139
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 8,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 5.130104299999857,
+      "noise": true,
+      "rouge_l": 0.34615384615384615,
+      "token_f1": 0.34615384615384615,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Нельзя закрыть счёт 0184 из-за отсутствия задолженности.",
+        "actions_taken": "Клиент проверил остаток и подтвердил отсутствие задолженности.",
+        "current_status": "Отчёт о недоступности закрытия счёта передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка доступности закрытия счёта 0184 второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 5772555200,
+        "load_duration": 3761300,
+        "prompt_eval_count": 1150,
+        "eval_count": 154
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 8,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 5.796045800000229,
+      "noise": true,
+      "rouge_l": 0.39215686274509803,
+      "token_f1": 0.39215686274509803,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не может закрыть счёт 0184 из-за отсутствия задолженности.",
+        "actions_taken": "Клиент проверил остаток и подтвердил отсутствие задолженности, но закрытие счёта недоступно.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка доступности закрытия счёта 0184."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 5233252200,
+        "load_duration": 5817000,
+        "prompt_eval_count": 1842,
+        "eval_count": 149
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 8,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 5.255638099999942,
+      "noise": true,
+      "rouge_l": 0.44,
+      "token_f1": 0.44,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент сообщил, что платеж отклонён с ошибкой P42. Проверка баланса и повторная оплата также отклонены.",
+        "actions_taken": "Проверка баланса",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка платежа с ошибкой P42"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4799573600,
+        "load_duration": 4957700,
+        "prompt_eval_count": 803,
+        "eval_count": 105
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 9,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.819569199999933,
+      "noise": false,
+      "rouge_l": 0.37209302325581395,
+      "token_f1": 0.37209302325581395,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Платёж отклонён, ошибка P42.",
+        "actions_taken": "Проверка баланса не помогла, повторная оплата отклонена.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка повторной оплаты второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4637831500,
+        "load_duration": 4951700,
+        "prompt_eval_count": 1147,
+        "eval_count": 113
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 9,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.646880099999635,
+      "noise": false,
+      "rouge_l": 0.5641025641025641,
+      "token_f1": 0.5641025641025641,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Платёж отклонён с ошибкой P42.",
+        "actions_taken": "Проверили баланс, повторная оплата отклонена.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка платежа второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4339641800,
+        "load_duration": 3296000,
+        "prompt_eval_count": 1839,
+        "eval_count": 106
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 9,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.372911899999963,
+      "noise": false,
+      "rouge_l": 0.6486486486486487,
+      "token_f1": 0.6486486486486487,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент: здрасьте, ало?? повторяю!! Завис возврат. сумма 85 BYN. получили чек возврата. деньги не поступили.",
+        "actions_taken": "Передаю второй линии для проверки",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка возврата 85 BYN"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4976650200,
+        "load_duration": 6012700,
+        "prompt_eval_count": 818,
+        "eval_count": 121
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 10,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 5.000712100000328,
+      "noise": true,
+      "rouge_l": 0.6382978723404256,
+      "token_f1": 0.6382978723404256,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Завис возврат, сумма 85 BYN, деньги не поступили после получения чека возврата.",
+        "actions_taken": "Клиент подтвердил получение чека возврата, но деньги не поступили.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка статуса возврата второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 5307237600,
+        "load_duration": 3746600,
+        "prompt_eval_count": 1162,
+        "eval_count": 137
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 10,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 5.3300036999999065,
+      "noise": true,
+      "rouge_l": 0.5098039215686274,
+      "token_f1": 0.5098039215686274,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Клиент не получил деньги после возврата суммы 85 BYN.",
+        "actions_taken": "Клиент получил чек возврата, но деньги не поступили.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка возвратных операций второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4835862400,
+        "load_duration": 3730100,
+        "prompt_eval_count": 1854,
+        "eval_count": 120
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 10,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.846482999999807,
+      "noise": true,
+      "rouge_l": 0.46808510638297873,
+      "token_f1": 0.46808510638297873,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент не может открыть вклад из-за ошибки D17. После очистки кеша кнопка недоступна.",
+        "actions_taken": "Очистка кеша",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка доступности кнопки после очистки кеша"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4965238000,
+        "load_duration": 5516700,
+        "prompt_eval_count": 799,
+        "eval_count": 105
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 11,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.987806600000113,
+      "noise": false,
+      "rouge_l": 0.4186046511627907,
+      "token_f1": 0.4186046511627907,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не открывается вклад, ошибка D17.",
+        "actions_taken": "Клиент очистил кеш, но кнопка недоступна.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка доступности кнопки второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4309678200,
+        "load_duration": 4725000,
+        "prompt_eval_count": 1143,
+        "eval_count": 109
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 11,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.329372799999874,
+      "noise": false,
+      "rouge_l": 0.5142857142857142,
+      "token_f1": 0.5142857142857142,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Вклад не открывается, ошибка D17.",
+        "actions_taken": "Клиент очистил кеш, но кнопка недоступна.",
+        "current_status": "Вклад не открывается. Обращение передаётся второй линии.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Второй линии нужно проверить ошибку D17."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4699504200,
+        "load_duration": 5257100,
+        "prompt_eval_count": 1835,
+        "eval_count": 110
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 11,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.731748499999867,
+      "noise": false,
+      "rouge_l": 0.45,
+      "token_f1": 0.5,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Приложение вылетает при входе на Android 13 после переустановки",
+        "actions_taken": "Переустановка приложения",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка приложения на Android 13 после переустановки"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4328314100,
+        "load_duration": 4391000,
+        "prompt_eval_count": 791,
+        "eval_count": 94
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 12,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.337845000000016,
+      "noise": true,
+      "rouge_l": 0.41025641025641024,
+      "token_f1": 0.5128205128205128,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Приложение вылетает при входе на Android 13.",
+        "actions_taken": "Клиент переустановил приложение, но ошибка сохраняется.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка приложения на Android 13."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 5005471500,
+        "load_duration": 4171200,
+        "prompt_eval_count": 1135,
+        "eval_count": 109
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 12,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 5.037220400000024,
+      "noise": true,
+      "rouge_l": 0.43902439024390244,
+      "token_f1": 0.5365853658536586,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Приложение вылетает при входе после переустановки на Android 13.",
+        "actions_taken": "Клиент переустановил приложение, но ошибка сохраняется: приложение вылетает при входе.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка приложения на Android 13 после переустановки."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4950007700,
+        "load_duration": 4893100,
+        "prompt_eval_count": 1827,
+        "eval_count": 127
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 12,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.982750899999701,
+      "noise": true,
+      "rouge_l": 0.4489795918367347,
+      "token_f1": 0.4489795918367347,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент не видит виртуальную карту 2041 после обновления списка",
+        "actions_taken": "Обновление списка",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка наличия виртуальной карты 2041 после обновления списка"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4499897100,
+        "load_duration": 5451200,
+        "prompt_eval_count": 785,
+        "eval_count": 101
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 13,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.521078000000216,
+      "noise": false,
+      "rouge_l": 0.2926829268292683,
+      "token_f1": 0.2926829268292683,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Не видна виртуальная карта (карта 2041).",
+        "actions_taken": "Клиент обновил список, но карта отсутствует.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка виртуальной карты второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4760149900,
+        "load_duration": 5002900,
+        "prompt_eval_count": 1129,
+        "eval_count": 123
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 13,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.78311819999999,
+      "noise": false,
+      "rouge_l": 0.5405405405405406,
+      "token_f1": 0.5405405405405406,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не указано",
+        "actions_taken": "Клиент обновил список, но карта отсутствует в приложении.",
+        "current_status": "Виртуальная карта 2041 не отображается. Обращение передаётся второй линии.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 5328026800,
+        "load_duration": 3704300,
+        "prompt_eval_count": 1821,
+        "eval_count": 156
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 13,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 5.355534400000124,
+      "noise": false,
+      "rouge_l": 0.3157894736842105,
+      "token_f1": 0.47368421052631576,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Клиент: здрасьте, ало?? повторяю!! Не работает оплата телефоном. ошибка NFC12. терминал не видит телефон.",
+        "actions_taken": "Включили NFC",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка терминала на видимость телефона"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4307510000,
+        "load_duration": 5614700,
+        "prompt_eval_count": 813,
+        "eval_count": 107
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 14,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.335787800000162,
+      "noise": true,
+      "rouge_l": 0.6222222222222222,
+      "token_f1": 0.7111111111111111,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не работает оплата телефоном, ошибка NFC12.",
+        "actions_taken": "Клиент включил NFC, но терминал не видит телефон.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка терминала на видимость телефона второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 5071777800,
+        "load_duration": 3744500,
+        "prompt_eval_count": 1157,
+        "eval_count": 117
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 14,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 5.099717900000087,
+      "noise": true,
+      "rouge_l": 0.5581395348837209,
+      "token_f1": 0.5581395348837209,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не работает оплата телефоном, ошибка NFC12.",
+        "actions_taken": "Включили NFC, но терминал не видит телефон.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка терминала на видимость телефона."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4219300400,
+        "load_duration": 3676000,
+        "prompt_eval_count": 1849,
+        "eval_count": 107
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 14,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.229792399999951,
+      "noise": true,
+      "rouge_l": 0.7272727272727273,
+      "token_f1": 0.7272727272727273,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Клиент не может скачать справку в формате PDF из-за ошибки 504",
+        "actions_taken": "Смена браузера",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка ошибки 504"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 3331342700,
+        "load_duration": 5031700,
+        "prompt_eval_count": 780,
+        "eval_count": 91
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 15,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 3.3503931000000193,
+      "noise": false,
+      "rouge_l": 0.3684210526315789,
+      "token_f1": 0.3684210526315789,
+      "exact_facts": 0.0
+    },
+    {
+      "summary": {
+        "problem": "Не скачивается справка в формате PDF.",
+        "actions_taken": "Клиент сменил браузер, но ошибка 504 сохраняется.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 3919800900,
+        "load_duration": 4478600,
+        "prompt_eval_count": 1124,
+        "eval_count": 114
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 15,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 3.944191200000205,
+      "noise": false,
+      "rouge_l": 0.42424242424242425,
+      "token_f1": 0.42424242424242425,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не скачивается справка в формате PDF.",
+        "actions_taken": "Клиент сменил браузер, но появилась ошибка 504.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка ошибки 504 при скачивании справки."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4357105100,
+        "load_duration": 5233200,
+        "prompt_eval_count": 1816,
+        "eval_count": 115
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 15,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.367698199999722,
+      "noise": false,
+      "rouge_l": 0.5238095238095238,
+      "token_f1": 0.5238095238095238,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент утверждает, что сумма после сверки чека отличается от 100 EUR",
+        "actions_taken": "Сверка чека",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка суммы после сверки чека"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 3711856100,
+        "load_duration": 4950000,
+        "prompt_eval_count": 814,
+        "eval_count": 96
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 16,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 3.7359192999997504,
+      "noise": true,
+      "rouge_l": 0.3076923076923077,
+      "token_f1": 0.41025641025641024,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Неверный курс обмена, сумма отличается (100 EUR).",
+        "actions_taken": "Клиент сверил чек, но сумма отличается.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка курса обмена второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4005598100,
+        "load_duration": 3928700,
+        "prompt_eval_count": 1158,
+        "eval_count": 117
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 16,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.014682600000015,
+      "noise": true,
+      "rouge_l": 0.5853658536585366,
+      "token_f1": 0.5853658536585366,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Неверный курс обмена: сумма после сверки чека отличается на 100 EUR.",
+        "actions_taken": "Клиент сверил чек, но сумма отличается.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка курса обмена второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4143163000,
+        "load_duration": 4504100,
+        "prompt_eval_count": 1850,
+        "eval_count": 124
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 16,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.1720806000002995,
+      "noise": true,
+      "rouge_l": 0.5333333333333333,
+      "token_f1": 0.5333333333333333,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Клиент сообщает, что уведомления дублируются (пуши приходят дважды). Версия приложения 6.3. Клиент отключил СМС.",
+        "actions_taken": "Поддержка уточнила детали, запросила информацию о действиях клиента, проверила, что отключены СМС. Передала обращение второй линии для проверки.",
+        "current_status": "Обращение передано второй линии для проверки дублирования уведомлений в версии 6.3.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка дублирования уведомлений в версии 6.3 после отключения СМС"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4923762500,
+        "load_duration": 6062300,
+        "prompt_eval_count": 788,
+        "eval_count": 186
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 17,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.946196999999756,
+      "noise": false,
+      "rouge_l": 0.2777777777777778,
+      "token_f1": 0.3888888888888889,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Дублируются уведомления (версия 6.3).",
+        "actions_taken": "Клиент отключил СМС, но уведомления всё ещё приходят дважды.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4081171600,
+        "load_duration": 11970000,
+        "prompt_eval_count": 1132,
+        "eval_count": 128
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 17,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.09048729999995,
+      "noise": false,
+      "rouge_l": 0.6153846153846154,
+      "token_f1": 0.6153846153846154,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Дублируются уведомления (пуши приходят дважды).",
+        "actions_taken": "Клиент отключил СМС, но пуши приходят дважды.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка дублирования уведомлений второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4230697400,
+        "load_duration": 4329700,
+        "prompt_eval_count": 1824,
+        "eval_count": 127
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 17,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.240544899999804,
+      "noise": false,
+      "rouge_l": 0.4878048780487805,
+      "token_f1": 0.4878048780487805,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент утверждает, что кнопка отмены перевода отсутствует и перевод не отменяется (номер 918).",
+        "actions_taken": "Проверка статуса перевода",
+        "current_status": "Передаю второй линии для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка отсутствия кнопки отмены перевода"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 3552711400,
+        "load_duration": 4758600,
+        "prompt_eval_count": 798,
+        "eval_count": 110
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 18,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 3.60156330000018,
+      "noise": true,
+      "rouge_l": 0.4186046511627907,
+      "token_f1": 0.5581395348837209,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Перевод не отменяется, кнопка отмены отсутствует.",
+        "actions_taken": "Клиент проверил статус перевода, но кнопка отмены отсутствует.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка отмены перевода второй линией."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4021858400,
+        "load_duration": 3872700,
+        "prompt_eval_count": 1142,
+        "eval_count": 124
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 18,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.0411911999999575,
+      "noise": true,
+      "rouge_l": 0.5116279069767442,
+      "token_f1": 0.5116279069767442,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Перевод не отменяется, кнопка отмены отсутствует.",
+        "actions_taken": "Клиент проверил статус перевода, но кнопка отмены отсутствует.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Второй линии нужно проверить отсутствие кнопки отмены перевода."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4094297700,
+        "load_duration": 6953800,
+        "prompt_eval_count": 1834,
+        "eval_count": 128
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 18,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.125154400000156,
+      "noise": true,
+      "rouge_l": 0.4888888888888889,
+      "token_f1": 0.4888888888888889,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент сообщает об ошибке адреса доставки, город сбрасывается при вводе адреса. Заявка 635.",
+        "actions_taken": "Повторно ввели адрес, проверка через второй линии",
+        "current_status": "Передано на проверку второй линии",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка ошибки адреса доставки"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4424074700,
+        "load_duration": 5432600,
+        "prompt_eval_count": 782,
+        "eval_count": 111
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 19,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.456017499999689,
+      "noise": false,
+      "rouge_l": 0.43478260869565216,
+      "token_f1": 0.5217391304347826,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Ошибка адреса доставки, город сбрасывается при вводе.",
+        "actions_taken": "Клиент повторно ввёл адрес, но город сбрасывается.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4139024800,
+        "load_duration": 5285400,
+        "prompt_eval_count": 1126,
+        "eval_count": 117
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 19,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.171171100000265,
+      "noise": false,
+      "rouge_l": 0.5641025641025641,
+      "token_f1": 0.5641025641025641,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Ошибка адреса доставки: город сбрасывается при вводе.",
+        "actions_taken": "Клиент повторно ввел адрес, но город сбрасывается.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Не указано"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 3971151300,
+        "load_duration": 4496200,
+        "prompt_eval_count": 1818,
+        "eval_count": 116
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 19,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.001684899999873,
+      "noise": false,
+      "rouge_l": 0.5641025641025641,
+      "token_f1": 0.5641025641025641,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Клиент не может войти в приложение по лицу на iOS 18, приложение требует ввести пароль после включения биометрии",
+        "actions_taken": "Уточнение деталей, проверка биометрии, передача на вторую линию для проверки",
+        "current_status": "Передано на вторую линию для проверки",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Проверка работы биометрии на iOS 18"
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 0,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4175655800,
+        "load_duration": 4172400,
+        "prompt_eval_count": 796,
+        "eval_count": 136
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 20,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.20649370000001,
+      "noise": true,
+      "rouge_l": 0.3728813559322034,
+      "token_f1": 0.3728813559322034,
+      "exact_facts": 0.5
+    },
+    {
+      "summary": {
+        "problem": "Не работает вход по лицу на iOS 18, приложение требует пароль после включения биометрии.",
+        "actions_taken": "Клиент включил биометрию, но приложение требует пароль.",
+        "current_status": "Не указано",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Требуется проверка входа по лицу на iOS 18."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 2,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 3825095000,
+        "load_duration": 4810400,
+        "prompt_eval_count": 1140,
+        "eval_count": 127
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 20,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 3.8335115000004407,
+      "noise": true,
+      "rouge_l": 0.44,
+      "token_f1": 0.44,
+      "exact_facts": 1.0
+    },
+    {
+      "summary": {
+        "problem": "Не работает вход по лицу на iOS 18.",
+        "actions_taken": "Включена биометрия, но приложение требует пароль.",
+        "current_status": "Обращение передаётся второй линии для проверки.",
+        "unresolved_questions": "Не указано",
+        "escalation_reason": "Второй линии нужно проверить биометрию на iOS 18."
+      },
+      "retried": false,
+      "model": "qwen3:4b",
+      "example_count": 5,
+      "prompt_version": "v5",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 1200
+      },
+      "metrics": {
+        "total_duration": 4270687700,
+        "load_duration": 6830800,
+        "prompt_eval_count": 1832,
+        "eval_count": 116
+      },
+      "limitations": "Структура проверена программно. Достоверность фактов требует проверки человеком.",
+      "warnings": [],
+      "case": 20,
+      "version": "8cd52741c4707a2ae4274793991b25701e8219774a7d3850183ea90f985481fd",
+      "seconds": 4.2972022999997534,
+      "noise": true,
+      "rouge_l": 0.5957446808510638,
+      "token_f1": 0.6382978723404256,
+      "exact_facts": 1.0
+    }
+  ],
+  "means": [
+    [
+      "0",
+      0.4296174850760748,
+      0.4831311148322549
+    ],
+    [
+      "2",
+      0.5059339437258635,
+      0.5183080344013702
+    ],
+    [
+      "5",
+      0.5203179924560521,
+      0.5399915516633231
+    ]
+  ]
+}

@@ -8,7 +8,7 @@ from summarizer import ROOT, summarize_thread
 def variants(case):
     text = case["text"]
     yield "original", text
-    yield "typos", text.replace("Поддержка:", "Поддержка:  ").replace(
+    yield "typos", text.replace("Поддержка:", "Поддержка:  ").replace("Сейчас", "Сейчса").replace("пробовали", "пробывали").replace("Нужно", "Нужнно").replace(
         "ошибка", "ошипка").replace("Вчера", "Вчра").replace("Клиент: ", "Клиент: эм.. ", 1)
     lines = text.splitlines()
     trace = []

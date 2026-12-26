@@ -77,16 +77,21 @@ def chat():
 
 
 SESSION_SECONDS = 8 * 3600
-sessions: dict[str, float] = {}
+sessions: dict[str, tuple[float, str]] = {}
 
 
 class Login(BaseModel):
+    name: str = Field(min_length=1, max_length=50, pattern=r"\S")
     password: str = Field(min_length=1, max_length=256)
 
 
 def is_operator(request: Request):
     token = request.cookies.get("operator", "")
-    return sessions.get(token, 0) > monotonic()
+    expiry, name = sessions.get(token, (0, ""))
+    if expiry <= monotonic():
+        return False
+    request.state.operator_name = name
+    return True
 
 
 def require_operator(request: Request):
@@ -107,12 +112,12 @@ async def login(data: Login, request: Request, response: Response):
     if not secrets.compare_digest(data.password.encode(), password.encode()):
         raise HTTPException(401, "Неверный пароль")
     now = monotonic()
-    for key, expiry in list(sessions.items()):
+    for key, (expiry, _) in list(sessions.items()):
         if expiry <= now:
             del sessions[key]
     sessions.pop(request.cookies.get("operator", ""), None)
     token = secrets.token_urlsafe(32)
-    sessions[token] = now + SESSION_SECONDS
+    sessions[token] = (now + SESSION_SECONDS, " ".join(data.name.split()))
     response.set_cookie("operator", token, httponly=True, samesite="strict",
                         secure=request.url.scheme == "https", max_age=SESSION_SECONDS)
     return {"role": "operator"}
@@ -141,6 +146,22 @@ def health():
 CODE = re.compile(r"\b[A-Z]{1,6}[-:]?\d+(?::\d+)?\b")
 
 
+def evidence(text, fields):
+    """Для каждого поля находим реплику с максимальным числом совпавших слов."""
+    def words(value):
+        return set(re.findall(r"\w{4,}", value.casefold())) - {"клиент", "поддержка", "указано"}
+
+    lines = [(line, words(line)) for line in text.splitlines() if line.strip()]
+    found = []
+    for label, value in fields.items():
+        tokens = words(value)
+        count, line = max(((len(tokens & bag), line) for line, bag in lines), default=(0, ""))
+        if count >= 2:
+            from summarizer import FIELDS
+            found.append(FIELDS.get(label, label) + " · " + line)
+    return found
+
+
 @app.post("/api/summary", dependencies=[Depends(require_operator)])
 def summary(data: SummaryRequest):
     try:
@@ -149,6 +170,8 @@ def summary(data: SummaryRequest):
         result["elapsed_seconds"] = round(monotonic() - started, 3)
         source = list(dict.fromkeys(CODE.findall(data.text)))
         output = CODE.findall(" ".join(result["summary"].values()))
+        # Совпадение слов помогает оператору найти источник, но не доказывает факт.
+        result["evidence"] = evidence(data.text, result["summary"])
         result["source_codes"] = source
         result["last_messages"] = data.text.strip().splitlines()[-4:]
         result["missing_codes"] = [code for code in source if code not in output]
@@ -227,6 +250,8 @@ def database():
         with db:
             db.execute("BEGIN IMMEDIATE")
             columns = {row["name"] for row in db.execute("PRAGMA table_info(messages)")}
+            if "operator_name" not in columns:
+                db.execute("ALTER TABLE messages ADD COLUMN operator_name TEXT")
             if "sender" not in columns:
                 db.execute("ALTER TABLE messages ADD COLUMN sender TEXT DEFAULT 'client'")
             if not any(row["name"] == "closed" for row in db.execute("PRAGMA table_info(chats)")):
@@ -250,7 +275,7 @@ def history(db, key):
     chat = db.execute("SELECT category, closed FROM chats WHERE id=?", (key,)).fetchone()
     if not chat:
         return None
-    rows = db.execute("SELECT body, created, sender FROM messages WHERE chat_id=? ORDER BY id", (key,))
+    rows = db.execute("SELECT body, created, sender, operator_name FROM messages WHERE chat_id=? ORDER BY id", (key,))
     return {"closed": bool(chat["closed"]), "category": chat["category"], "messages": [dict(row) for row in rows]}
 
 
@@ -286,7 +311,7 @@ def tickets():
     with database() as db:
         rows = db.execute("""
             SELECT chats.id, chats.name, chats.category, chats.closed, messages.body,
-                   messages.created, messages.sender
+                   messages.created, messages.sender, messages.operator_name
             FROM chats JOIN messages ON chats.id = messages.chat_id
             ORDER BY messages.id
         """)
@@ -296,16 +321,16 @@ def tickets():
             ticket = result.setdefault(key, {
                 "id": key, "closed": bool(row["closed"]), "name": row["name"], "category": row["category"], "messages": []
             })
-            ticket["messages"].append([row["body"], row["created"], row["sender"] == "operator"])
+            ticket["messages"].append([row["body"], row["created"], row["sender"] == "operator", row["operator_name"]])
         return sorted(result.values(), key=lambda item: item["messages"][-1][1], reverse=True)
 
 
 @app.post("/api/tickets/{key}/reply", dependencies=[Depends(require_operator)], status_code=201)
-def reply(key: str, data: Message):
+def reply(key: str, data: Message, request: Request):
     with database() as db:
         require_open(db, key)
-        db.execute("INSERT INTO messages(chat_id,body,sender) VALUES (?,?,'operator')",
-                   (key, data.text))
+        db.execute("INSERT INTO messages(chat_id,body,sender,operator_name) VALUES (?,?,'operator',?)",
+                   (key, data.text, request.state.operator_name))
         return {"sent": True}
 
 
@@ -340,7 +365,7 @@ def analytics():
     """Сохранённые результаты эксперимента и синтетические диалоги."""
     report = json.loads((ROOT / "evaluation/dashboard.json").read_bytes())
     groups = {}
-    for filename in ("development", "demo_examples", "evaluation", "holdout", "control20"):
+    for filename in ("development", "demo_examples", "evaluation", "holdout", "control20", "final20"):
         cases = json.loads((ROOT / "data" / (filename + ".json")).read_bytes())
         groups[filename] = [
             {"text": row.get("text") or row["transcript"],
@@ -348,17 +373,24 @@ def analytics():
              "category": row.get("category", "Без категории")}
             for row in cases
         ]
-    initial = json.loads((ROOT / "evaluation/test.json").read_bytes())
-    control = json.loads((ROOT / "evaluation/control20.json").read_bytes())
+    run = json.loads((ROOT / "evaluation/control20_v5.json").read_bytes())
     modes = (0, 2, 5)
-    for group, rows, key in (("holdout", initial["results"], "example_count"),
-                             ("control20", control["rows"], "shots")):
-        answers = {(r["case"], r[key]): r for r in rows}
-        for i, case in enumerate(groups[group], 1):
-            case["answers"] = [
-                {"shots": n, "summary": answers[i, n]["summary"], "rouge": answers[i, n]["rouge_l"]}
-                for n in modes
-            ]
+    answers = {(r["case"], r["shots"]): r for r in run["rows"]}
+    for i, case in enumerate(groups["control20"], 1):
+        case["answers"] = [answers[i, n] for n in modes]
     columns = ("rouge_l", "bert", "token_f1", "exact_facts")
-    control_metrics = [[n, *(control["means"][str(n)][k] for k in columns)] for n in modes]
-    return {**report, "groups": groups, "control_metrics": control_metrics}
+    metrics = [[n, *(run["means"][str(n)][k] for k in columns)] for n in modes]
+    def artifact(name):
+        return json.loads((ROOT / "evaluation" / (name + "_v5.json")).read_bytes())
+
+    # В итоговые средние не включаем повторные варианты с шумом и длинным входом.
+    rows = artifact("final")["rows"]
+    base = {(r["case"], r["shots"]): r for r in rows if r["variant"] == "original"}
+    for i, case in enumerate(groups["final20"], 1):
+        case["answers"] = [base[i, n] for n in modes]
+    from statistics import mean
+    final = [[n, *(mean(base[i, n][k] for i in range(1, 21)) for k in columns)] for n in modes]
+    return {"groups": groups, "metrics": metrics, "ratings": report["ratings"],
+            "finalMetrics": final, "stress": [r for r in rows if r["variant"] != "original"],
+            "issues": artifact("issues"), "performanceRun": artifact("performance"),
+            "validation": artifact("validation")["means"]}

@@ -3,212 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Лист Банк — поддержка</title>
+<meta name="description" content="Учебный сайт Лист Банка. Карты, переводы, вклады и чат с поддержкой.">
+<meta name="robots" content="noindex">
+<title>Лист Банк | Частным клиентам</title>
 <style>
-* { box-sizing: border-box }
-body {
-  margin: 0; min-height: 100dvh;
-  font: 16px/1.45 system-ui, sans-serif; color: #112e24;
-  background: radial-gradient(ellipse at top left, #d6f3de, transparent 60%), #f2f7f3;
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--green:#006548;--ink:#102c24}
+body{margin:0;color:var(--ink);font:16px/1.4 "Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a{cursor:pointer;color:inherit;text-decoration:none}
+button{background:none;border:0;padding:0}
+button:hover,a:hover{color:var(--green)}
+:focus-visible{outline:3px solid #27ad87;outline-offset:2px}
+.wrap{width:min(1280px,92%);margin:auto}
+nav,.brand,.row,.primary,.tile,.head,#actions,#send,.steps{display:flex;align-items:center;gap:12px}
+nav{height:88px;gap:clamp(20px,3vw,54px);font-weight:600}
+.brand{font-size:26px;letter-spacing:-1px;font-weight:750;margin-right:3%;gap:9px}
+.brand svg,.head svg{width:41px;height:41px}
+.operator{margin-left:auto;background:#edf6f2;padding:12px 20px;border-radius:13px;color:var(--green)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{position:relative;isolation:isolate;border-radius:30px;background:linear-gradient(112deg,#ecf9f2,#d4f6e1 54%,#8de8ba);overflow:hidden;padding:4% 5%;min-height:420px}
+.art{position:absolute;right:0;top:0;width:54%;height:100%;z-index:-1}
+.copy{width:51%}
+.tag{font-weight:600;font-size:14px;color:#006044;display:inline-flex;align-items:center;gap:7px}
+.tag:before{content:'';width:9px;height:9px;background:#08a96c;border-radius:50%}
+h1,h2,p,h3{margin:0}
+h1{font-size:clamp(42px,4.65vw,68px);letter-spacing:-.055em;line-height:1.04;margin:18px 0}
+em{font-style:normal;color:#008555}
+.copy p{max-width:395px;font-size:18px;color:#37554a}
+.primary{background:var(--green);color:white;border-radius:14px;justify-content:center;font-weight:600;padding:15px 24px}
+.primary:hover{background:#004b37;color:white}
+#more{margin:30px 0 34px}
+.steps button{width:36px;height:36px;border-radius:50%;background:#ffffffbf;display:grid;place-items:center}
+.steps button:hover{background:white}
+.steps i{background:#b4ccbe;height:7px;width:7px;border-radius:5px}
+.steps i.active{width:24px;background:var(--green)}
+h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;margin:40px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{border-radius:22px;position:relative;overflow:hidden;background:#f1f5f6;align-items:flex-start;flex-direction:column;text-align:left;padding:24px;min-height:195px;transition:transform .2s}
+.tile:hover{transform:translateY(-4px)}
+.tile b{font-size:23px;letter-spacing:-.04em}
+.tile span{font-size:15px;color:#466258;margin-top:-6px;width:70%}
+.tile>svg:not(.ico){position:absolute;width:49%;right:0;bottom:0}
+.tile .ico{margin-top:auto}
+.tile:nth-child(2){background:#f0effc}.tile:nth-child(3){background:#fff3dd}.tile:nth-child(4){background:#e6f7ec}
+footer{margin:42px 0 100px;color:#60756e;font-size:14px}
+#launch{position:fixed;bottom:26px;right:28px;border-radius:40px;box-shadow:0 6px 24px #003f3438;padding:17px 22px}
+#launch .ico{width:26px;height:26px}
+#launch.unread:after{content:'';width:10px;height:10px;background:#ffbd42;border-radius:50%}
+#panel,dialog{background:white;border-radius:24px;box-shadow:0 14px 60px #042b2840;border:1px solid #d5e6de;color:var(--ink)}
+#panel{position:fixed;bottom:24px;right:24px;width:min(440px,96vw);height:min(710px,100dvh - 48px);display:flex;flex-direction:column;overflow:hidden;z-index:2}
+.head{background:#004c3a;color:white;padding:18px 20px}
+.head strong{font-size:18px}
+.head small{display:block;color:#c9efda}
+.head button{margin-left:auto;color:white;font-size:28px;width:40px}
+#alert:not(:empty){padding:10px 18px;color:#932d22;background:#fff2ea}
+#entry,#history{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:18px 20px;background:#f6f9f8}
+#entry{font-size:15px}
+#entry p{font-size:18px;font-weight:650;margin-bottom:12px}
+#quick{display:grid;gap:7px}
+#quick button{padding:10px 13px;border:1px solid #c5e2d5;background:white;color:#006548;border-radius:12px;text-align:left;font-weight:600}
+#quick button:after{content:'›';float:right}
+#quick button:hover,#quick button[aria-pressed=true]{background:#dcf5e8}
+#start{margin-top:18px;display:grid;gap:11px}
+#start .row>*{min-width:0;flex:1}
+label{display:block;font-weight:600;font-size:14px}
+input,textarea,select{border:1px solid #cfdcd6;border-radius:11px;padding:11px;background:white;width:100%;font-weight:400;font-size:16px;margin-top:5px;display:block}
+textarea{resize:none}
+#length{float:right;color:#577467;font-weight:400}
+#start small{color:#52675f}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#actions,#send{justify-content:space-between;padding:10px 16px;font-size:13px}
+#actions button,.back{font-weight:600;color:var(--green)}
+.back{padding:9px}
+#send textarea{max-height:min(120px,22dvh);margin:0}
+#send button{padding:12px}
+.day{text-align:center;font-size:12px;color:#587569;margin:10px}
+article strong{display:block;color:var(--green);font-size:13px;margin-bottom:4px}
+article{display:flex;margin:8px 0}
+article p{border-radius:16px 16px 16px 3px;background:white;padding:11px 15px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 4px #102c2411}
+.mine{justify-content:flex-end}.mine p{border-radius:16px 16px 3px;background:#cbf3dc}
+time{font-size:11px;display:block;text-align:right;color:#48665b}
+dialog{width:min(440px,92vw);padding:28px}
+dialog::backdrop{background:#062c2455}
+dialog h2{margin-top:0}
+dialog button{margin-top:20px}
+@media(max-width:960px){
+nav>a:not(.brand,.operator){display:none}
+.grid{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:0}
+.copy p{font-size:16px}
 }
-main {
-  width: min(880px, 94vw); height: min(840px, calc(100dvh - 128px)); margin: 26px auto;
-  display: flex; flex-direction: column; overflow: hidden;
-  border-radius: 26px; background: white; box-shadow: 0 18px 70px #173e2719;
+@media(max-width:720px){
+nav{height:70px;gap:6px}.brand{font-size:20px;margin:0}.brand svg{width:32px}
+nav button{display:none}.operator{font-size:13px;padding:10px}
+.hero{padding:24px 22px 0;border-radius:22px}
+.copy{width:100%}h1{font-size:clamp(33px,8.6vw,48px);margin:12px 0}
+#more{margin:18px 0 0;padding:11px 18px}
+.art{position:relative;width:110%;margin:-4% -5% -3%;display:block}
+.steps{position:absolute;bottom:12px;left:15px;gap:6px}
+.grid{gap:10px}.tile{padding:14px;min-height:175px}.tile b{font-size:18px}.tile span{width:100%;font-size:14px}
+h2{margin:24px 0 14px}
+#launch{bottom:16px;right:14px;padding:14px 17px;font-size:14px}
 }
-header, form, button, .icon, .status { display: flex; align-items: center }
-header { padding: 22px 30px; gap: 14px; border-bottom: 1px solid #e3ede6 }
-svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
-.icon, button { justify-content: center }
-.icon { width: 50px; height: 50px; border-radius: 17px; background: #007549; color: white }
-.icon svg { width: 31px; height: 31px }
-h1 { margin: 0; font-size: 21px; letter-spacing: -.5px }
-.status { gap: 7px; color: #52695f; font-size: 14px }
-.status::before { content: ''; width: 8px; height: 8px; background: #1dba85; border-radius: 50% }
-.demo { margin-left: auto; font-size: 13px; color: #476656; background: #edf7ef; padding: 6px 12px; border-radius: 9px }
-button, input { font: inherit; color: inherit }
-button { cursor: pointer; gap: 7px; background: white; border: 1px solid #d7e3da; border-radius: 24px; padding: 9px 16px; font-size: 14px; font-weight: 500 }
-#history { flex: 1; overflow: auto; padding: 20px 30px; background: #f3f8f4 }
-.day { text-align: center; color: #53695e; font-size: 13px; margin-bottom: 16px }
-article { width: fit-content; max-width: 76%; margin-bottom: 15px }
-article:last-child { margin-bottom: 0 }
-p { margin: 0; padding: 12px 16px; border-radius: 17px 17px 17px 4px; background: white; box-shadow: 0 2px 6px #173e2709; overflow-wrap: anywhere }
-time { display: inline-block; font-size: 12px; margin-left: 12px; color: #556d60; vertical-align: bottom }
-.mine { margin-left: auto }
-.mine p { background: #007549; color: white; border-radius: 17px 17px 4px 17px }
-.mine time { color: #d8ffeb }
-form { margin: 18px 26px; padding: 7px 7px 7px 18px; border: 1px solid #d6e4da; border-radius: 18px }
-form:focus-within { border-color: #009f62 }
-input { flex: 1; min-width: 0; border: none; outline: none }
-form button { width: 44px; height: 44px; padding: 0; border: none; background: #007549; color: white; border-radius: 13px }
-form button:hover { background: #005c37 }
-@media (max-width: 640px) {
-  main { margin: 0; width: 100%; height: calc(100dvh - 62px); border-radius: 0 }
-  header, #history { padding: 14px }
-  header { gap: 10px }
-  h1 { font-size: 17px }
-  .icon { width: 40px; height: 40px; border-radius: 13px }
-  .demo { font-size: 11px; padding: 5px 7px; max-width: 78px; text-align: center }
-  article { max-width: 90% }
-  form { margin: 12px }
+@media(max-width:520px){
+#panel{inset:0;width:100%;height:100dvh;border:0;border-radius:0;padding-bottom:env(safe-area-inset-bottom)}
+body:has(#panel:not([hidden])){overflow:hidden}
 }
-
-[hidden] { display: none }
-.bank { background: white; border-bottom: 1px solid #dfece4 }
-.bar, .brand, .support { display: flex; align-items: center; gap: 10px }
-.bar { margin: auto; width: min(1080px, 92%); height: 74px; justify-content: space-between }
-.brand { font-weight: 760; font-size: 23px; letter-spacing: -.9px }
-.brand svg { width: 38px; height: 38px; stroke: none }
-.support { color: #355747; font-size: 14px; font-weight: 550 }
-#entry {
-  width: min(980px, 92%); margin: clamp(24px, 4vh, 60px) auto;
-  display: grid; grid-template-columns: 44% 1fr; border-radius: 28px;
-  overflow: hidden; box-shadow: 0 18px 62px #103d2414; background: white;
+@media(max-height:740px){
+.head{padding:10px 15px}#entry{padding:12px 16px}#quick button{padding:7px 12px}#start{gap:8px;margin-top:12px}#question{height:70px}#start button{padding:11px}
 }
-#entry[hidden] { display: none }
-aside {
-  background: linear-gradient(145deg,#003e30,#00613e 70%,#007a49);
-  color: white; padding: 44px 38px 0; display: flex; flex-direction: column;
-}
-aside small { display: flex; gap: 8px; align-items: center; color: #c4f7d4; font-weight: 550 }
-aside small::before { content: ''; width: 8px; height: 8px; background: #adff91; border-radius: 50% }
-aside h2 { font-size: clamp(32px, 4vw, 44px); letter-spacing: -1.6px; line-height: 1.1; margin: 25px 0 16px }
-aside span { color: #d3efe3; line-height: 1.6; margin-bottom: 14px }
-.art { width: calc(100% + 76px); height: auto; margin: auto -38px 0; stroke: none }
-#start { display: grid; gap: 14px; padding: 30px 42px; border: 0; margin: 0 }
-#start h1 { font-size: 28px; letter-spacing: -1px; line-height: 1.2; margin-bottom: 6px }
-label { font-size: 14px; font-weight: 600 }
-label span, #start small { color: #607367; font-weight: 400 }
-#start input, select, textarea {
-  display: block; width: 100%; margin-top: 7px; padding: 13px 15px; font: 400 16px/1.4 system-ui;
-  color: inherit; border: 1px solid #cddcd2; border-radius: 12px; background: #fcfefd;
-}
-textarea { resize: vertical; min-height: 100px }
-#start :is(input,select,textarea):focus { outline: 3px solid #ddf5e6; border-color: #008554 }
-#start button { width: 100%; border-radius: 12px; height: 52px; font-size: 16px; font-weight: 600; gap: 12px }
-#start small { font-size: 13px; text-align: center }
-.back { padding: 8px; border: none }
-@media(max-width: 760px) {
-  #entry { display: block; max-width: 520px; margin: 16px auto; border-radius: 20px }
-  aside { padding: 22px 24px }
-  aside h2 { margin: 10px 0 0; font-size: 28px }
-  aside span, .art { display: none }
-  #start { padding: 24px; gap: 14px }
-  #start h1 { font-size: 22px }
-  .bar { height: 61px }
-  .brand { font-size: 19px; gap: 6px }
-  .brand svg { width: 30px }
-  .support { font-size: 12px; gap: 4px }
-  .back { padding: 2px }
-  .demo { display: none }
-}
-#alert { margin: 0 auto; padding: 10px; text-align: center; color: #942a16 }
-#alert:empty { display: none }
-button:disabled { opacity: .6; cursor: wait }
-.mine p { white-space: pre-wrap }
-a {color:#005838;text-decoration:none}
-a:hover {text-decoration:underline}
-.counter {font-size:12px;text-align:right;color:#516e61;margin-top:-10px}
-#question {min-height:128px}
-#send textarea {flex:1;min-width:0;min-height:26px;max-height:120px;margin:0;padding:2px;border:0;background:white;resize:none}
-#send textarea:focus {outline:0}
-#send:focus-within {box-shadow:0 0 0 3px #d0efdc}
-#send button:disabled {background:#b7c9bf}
-#history article p {white-space:pre-wrap;overflow-wrap:anywhere}
-#history article {flex-shrink:0}
-#history article:not(.mine) p::before {content:"Поддержка";display:block;font-weight:650;color:#006441;font-size:12px;margin-bottom:4px}
-:focus-visible {outline:3px solid #64bb91;outline-offset:2px}
-@media(max-width:480px){.support svg{display:none}.bar{gap:6px}.brand{font-size:17px}}
-#actions {display:flex;align-items:center;gap:10px;padding:10px 5%;border-top:1px solid #dfebe4}
-#waiting {font-size:14px;color:#276046}
-#finish {margin-left:auto;flex-shrink:0;color:#005535}
-#send[hidden] {display:none}
-</style>
-</head>
-<body>
-<div class="bank">
-  <div class="bar">
-    <div class="brand">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="12" fill="#007549"/>
-        <path fill="#afff8e" d="M9 29Q6 10 31 8L9 29Z"/>
-        <path fill="white" d="M12 32 32 11Q30 34 12 32Z"/>
-      </svg>Лист Банк
-    </div>
-    <div class="support"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg><a href="/support" target="_blank" rel="noopener">Вход оператора</a></div>
-  </div>
+</style></head>
+<body id="top">
+<div class="wrap">
+<nav><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#007549"/><path fill="#afff8e" d="M9 29Q6 10 31 8L9 29Z"/><path fill="white" d="M12 32 32 11Q30 34 12 32Z"/></svg>Лист Банк</a><a href="#products">Частным клиентам</a><button data-item="0">Карты</button><button data-item="2">Вклады</button><button id="help">Поддержка</button><a class="operator" href="/support" target="_blank" rel="noopener">Вход оператора</a></nav>
+<section class="hero">
+<div class="copy" aria-live="polite"><div class="tag"></div><h1></h1><p></p></div>
+<button class="primary" id="more">Подробнее <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<div class="steps"><button aria-label="Назад"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><i></i><i></i><i></i><button aria-label="Вперёд"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+<svg class="art" viewBox="0 0 640 460" role="img" aria-label="Две дебетовые карты Лист Банка">
+<defs>
+<linearGradient id="dark" x2="1" y2="1"><stop stop-color="#178d70"/><stop offset=".46" stop-color="#004735"/><stop offset="1" stop-color="#001c22"/></linearGradient>
+<linearGradient id="lime" x2=".9" y2="1"><stop stop-color="#efffc1"/><stop offset=".45" stop-color="#aff68e"/><stop offset="1" stop-color="#20c798"/></linearGradient>
+<linearGradient id="gold" x2="1" y2=".7"><stop stop-color="#b98b39"/><stop offset=".5" stop-color="#fff4bd"/><stop offset="1" stop-color="#d59d44"/></linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="1" dy="21" stdDeviation="19" flood-color="#003329" flood-opacity=".29"/></filter>
+<clipPath id="cut"><rect width="360" height="224" rx="22"/></clipPath>
+<g id="face" clip-path="url(#cut)">
+<g fill="none" stroke="currentColor" opacity=".23"><path d="M102 280Q122 50 410 -55"/><path d="M107 280Q124 53 410 -51"/><path d="M112 280Q126 56 410 -47"/><path d="M117 280Q128 59 410 -43"/><path d="M122 280Q130 62 410 -39"/><path d="M127 280Q132 65 410 -35"/><path d="M132 280Q134 68 410 -31"/><path d="M137 280Q136 71 410 -27"/><path d="M142 280Q138 74 410 -23"/><path d="M147 280Q140 77 410 -19"/><path d="M152 280Q142 80 410 -15"/><path d="M157 280Q144 83 410 -11"/><path d="M162 280Q146 86 410 -7"/><path d="M167 280Q148 89 410 -3"/><path d="M172 280Q150 92 410 1"/><path d="M177 280Q152 95 410 5"/><path d="M182 280Q154 98 410 9"/><path d="M187 280Q156 101 410 13"/><path d="M192 280Q158 104 410 17"/><path d="M197 280Q160 107 410 21"/><path d="M202 280Q162 110 410 25"/><path d="M207 280Q164 113 410 29"/><path d="M212 280Q166 116 410 33"/><path d="M217 280Q168 119 410 37"/><path d="M222 280Q170 122 410 41"/><path d="M227 280Q172 125 410 45"/><path d="M232 280Q174 128 410 49"/><path d="M237 280Q176 131 410 53"/><path d="M242 280Q178 134 410 57"/><path d="M247 280Q180 137 410 61"/><path d="M252 280Q182 140 410 65"/><path d="M257 280Q184 143 410 69"/><path d="M262 280Q186 146 410 73"/><path d="M267 280Q188 149 410 77"/><path d="M272 280Q190 152 410 81"/><path d="M277 280Q192 155 410 85"/><path d="M282 280Q194 158 410 89"/></g>
+<path fill="currentColor" d="M23 44Q19 21 47 21ZM26 47L50 24Q51 50 26 47Z"/>
+<text x="58" y="42" font-size="22" font-weight="700" fill="currentColor">Лист Банк</text>
+<rect x="26" y="86" width="51" height="39" rx="7" fill="url(#gold)"/>
+<path stroke="#866433" fill="none" d="M26 98h16v14H26m51-14H61v14h16M42 86v39m19-39v39"/>
+<path d="M89 99q4 6 0 12m5-16q7 10 0 20m6-24q10 14 0 28" stroke="currentColor" stroke-width="2.5" fill="none"/>
+<text x="26" y="194" font-size="20" letter-spacing="3" fill="currentColor">••••  2048</text>
+<circle cx="286" cy="181" r="21" fill="#ef6742"/><circle cx="312" cy="181" r="21" fill="#ffbf30" opacity=".91"/>
+</g></defs>
+<g fill="none" stroke="white" opacity=".36"><ellipse cx="410" cy="244" rx="260" ry="133" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="272" ry="146" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="284" ry="159" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="296" ry="172" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="308" ry="185" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="320" ry="198" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="332" ry="211" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="344" ry="224" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="356" ry="237" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="368" ry="250" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="380" ry="263" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="392" ry="276" transform="rotate(-26 410 244)"/><ellipse cx="410" cy="244" rx="404" ry="289" transform="rotate(-26 410 244)"/></g>
+<g filter="url(#shadow)" transform="translate(225 44) rotate(14 180 112)" color="#004833"><rect width="360" height="228" rx="22" fill="#279869"/><rect width="360" height="224" rx="22" fill="url(#lime)" stroke="#edffdb"/><use href="#face"/></g>
+<g filter="url(#shadow)" transform="translate(74 145) rotate(-14 180 112) scale(1.07)" color="white"><rect width="360" height="228" rx="22" fill="#003b31"/><rect width="360" height="224" rx="22" fill="url(#dark)" stroke="#81cdad"/><use href="#face"/></g>
+</svg></section>
+<h2 id="products">Продукты и услуги</h2><div class="grid">
+<button class="tile" data-item="0"><b>Карты</b><span>Для покупок и снятия наличных</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><svg viewBox="0 0 142 110" aria-hidden="true"><linearGradient id="t0" x2="1" y2="1"><stop stop-color="#45ddac"/><stop offset="1" stop-color="#004631"/></linearGradient><g transform="translate(22 22) rotate(-18 50 45)" fill="url(#t0)"><rect width="106" height="68" rx="10"/><path stroke="#fff" opacity=".7" stroke-width="10" d="M0 20h106"/></g></svg></button><button class="tile" data-item="1"><b>Переводы</b><span>По номеру телефона</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><svg viewBox="0 0 142 110" aria-hidden="true"><linearGradient id="t1" x2="1" y2="1"><stop stop-color="#b9a8ff"/><stop offset="1" stop-color="#513bbf"/></linearGradient><g transform="translate(22 22) rotate(-18 50 45)" fill="url(#t1)"><path d="M12 24h82L74 4m20 20L74 44M94 65H12l20-20M12 65l20 20" stroke="url(#t1)" stroke-linejoin="round" stroke-width="13" stroke-linecap="round" fill="none"/></g></svg></button><button class="tile" data-item="2"><b>Вклады</b><span>Для накоплений</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><svg viewBox="0 0 142 110" aria-hidden="true"><linearGradient id="t2" x2="1" y2="1"><stop stop-color="#fff6b7"/><stop offset="1" stop-color="#eba122"/></linearGradient><g transform="translate(22 22) rotate(-18 50 45)" fill="url(#t2)"><circle r="45" cx="57" cy="45" stroke="#efae32" stroke-width="5"/><circle r="36" cx="57" cy="45" fill="none" stroke="#fff3b5" stroke-width="2"/><text x="37" y="61" fill="#99560e" font-size="48" font-weight="700">%</text></g></svg></button><button class="tile" data-item="3"><b>Приложение</b><span>Банк в телефоне</span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><svg viewBox="0 0 142 110" aria-hidden="true"><linearGradient id="t3" x2="1" y2="1"><stop stop-color="#9af297"/><stop offset="1" stop-color="#059372"/></linearGradient><g transform="translate(22 22) rotate(14 50 45)" fill="url(#t3)"><rect x="21" y="-6" width="65" height="117" rx="13" stroke="#103f31" stroke-width="5"/><path fill="white" d="M39 58Q35 30 66 30ZM42 61L69 33Q71 64 42 61Z"/></g></svg></button>
+</div><footer>Лист Банк · Учебный проект БГУИР. Все предложения вымышлены.</footer>
 </div>
+<dialog id="info"><h2></h2><p></p><button class="primary">Спросить в чате</button><button>Закрыть</button></dialog>
+<button id="launch" class="primary" aria-expanded="false" aria-controls="panel"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 18q-2 0-2-3V6q0-3 3-3h12q3 0 3 3v9q0 3-3 3h-7l-6 4zM8 9h8m-8 4h5"/></svg>Чат с поддержкой</button>
+<section id="panel" aria-label="Поддержка банка" hidden>
+<div class="head"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#007549"/><path fill="#afff8e" d="M9 29Q6 10 31 8L9 29Z"/><path fill="white" d="M12 32 32 11Q30 34 12 32Z"/></svg><div><strong>Поддержка Лист Банка</strong><small>Онлайн-консультант</small></div><button aria-label="Свернуть чат" id="fold">×</button></div>
 <div id="alert" role="alert"></div>
-<section id="entry" hidden>
-  <aside>
-    <small>Учебный чат</small>
-    <h2>Чем можем помочь?</h2>
-    <span>Ответим на вопросы о картах, переводах и работе приложения.</span>
-    <svg class="art" viewBox="0 0 430 280" aria-hidden="true">
-      <defs>
-        <linearGradient id="card" x2="1" y2="1">
-          <stop stop-color="#dbffa1"/><stop offset="1" stop-color="#57d995"/>
-        </linearGradient>
-      </defs>
-      <g stroke="#77efa0" opacity=".23">
-        <circle cx="226" cy="320" r="290"/><circle cx="226" cy="320" r="260"/>
-        <circle cx="226" cy="320" r="230"/><circle cx="226" cy="320" r="200"/>
-      </g>
-      <g transform="translate(93 55) rotate(10 138 87)">
-        <rect width="276" height="174" rx="19" fill="#00382c" stroke="#298661"/>
-        <path fill="#012920" d="M0 26h276v36H0z"/>
-      </g>
-      <g transform="translate(58 54) rotate(-12 138 87)">
-        <rect width="276" height="174" rx="19" fill="url(#card)"/>
-        <path fill="#fff" opacity=".19" d="M129 174Q119 28 276 22L276 74Q176 80 175 174Z"/>
-        <text x="22" y="38" fill="#00472e" font-family="system-ui" font-size="19" font-weight="750">Лист Банк</text>
-        <rect x="22" y="68" width="38" height="29" rx="6" fill="#fff4c4"/>
-        <path stroke="#b5ac78" stroke-width="1" d="M22 78h12v10H22m38-10H48v10h12M34 68v29m14-29v29"/>
-        <path stroke="#16563a" d="M71 78q3 4 0 9m4-13q6 8 0 17m5-21q9 12 0 25"/>
-        <text x="22" y="146" font-size="18" letter-spacing="2" fill="#164b32">••••  2048</text>
-        <circle cx="221" cy="138" r="16" fill="#006342"/><circle cx="241" cy="138" r="16" fill="#fff" opacity=".8"/>
-      </g>
-    </svg>
-  </aside>
-  <form id="start">
-    <h1>Чат с поддержкой</h1>
-    <label>Ваше имя<input id="client" required maxlength="50" placeholder="Как к вам обращаться?" autocomplete="given-name"></label>
-
-    <label>Категория
-      <select id="category" required>
-        <option value="">Выберите категорию</option>
-        <option>Карты</option>
-        <option>Переводы</option>
-        <option>Приложение</option>
-        <option>Другое</option>
-      </select>
-    </label>
-    <label>Ваш вопрос<textarea id="question" required maxlength="1500" placeholder="Опишите, что произошло" rows="3"></textarea></label>
-    <div class="counter" id="length">0 / 1500</div>
-    <button type="submit">Начать чат <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    <small>Учебная страница. Используйте вымышленные данные. Не указывайте ПИН-код, CVV и коды из СМС.</small>
-  </form>
-</section>
-<main hidden>
-  <header>
-    <button class="back" aria-label="Вернуться к форме"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-    <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-2a9 9 0 0 1 18 0v5q0 5-9 5M3 11h3v6H5q-2 0-2-2zM21 11h-3v6h3M9 13q3 4 6 0"/></svg></div>
-    <div><h1>Чат с поддержкой</h1><div class="status">Обращение принято</div></div>
-    <span class="demo">Учебный чат</span>
-  </header>
-  <section id="history" role="log" aria-label="История сообщений">
-
-  </section>
-  <div id="actions">
-    <span id="waiting" role="status"></span>
-    <button id="finish">Закрыть вопрос</button>
-  </div>
-  <form id="send">
-    <textarea required rows="1" maxlength="1500" aria-label="Сообщение" placeholder="Напишите сообщение…"></textarea>
-    <button aria-label="Отправить"><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8zM11 13 21 3"/></svg></button>
-  </form>
-</main>
-<script>
+<section id="entry" hidden><p>Здравствуйте! Чем помочь?</p>
+<div id="quick"></div>
+<form id="start">
+<div class="row"><label>Ваше имя<input id="client" required maxlength="50" placeholder="Имя"></label>
+<label>Тема<select id="category" required><option>Карты</option><option>Переводы</option><option>Приложение</option><option selected>Другое</option></select></label></div>
+<label><span id="length">0 / 1500</span>Ваш вопрос<textarea id="question" required maxlength="1500" placeholder="Опишите ситуацию" rows="3"></textarea></label>
+<small>Не пишите ПИН-код, CVV и коды из СМС.</small>
+<button type="submit" class="primary">Начать чат <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form></section>
+<main hidden><div class="row"><button class="back" aria-label="Новое обращение">+ Новый вопрос</button><span class="status"></span></div>
+<section id="history" role="log" aria-label="История сообщений"></section>
+<div id="actions"><span id="waiting" role="status"></span><button id="finish">Закрыть вопрос</button></div>
+<form id="send"><textarea required rows="1" maxlength="1500" aria-label="Сообщение" placeholder="Напишите сообщение…"></textarea><button class="primary" aria-label="Отправить"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></form>
+</main></section><script>
 const entry = document.querySelector('#entry');
 const start = document.querySelector('#start');
 const main = document.querySelector('main');
@@ -247,10 +204,10 @@ function showChat(data) {
   const waiting = document.querySelector('#waiting');
   waiting.textContent = data.closed ? 'Вопрос закрыт' :
     data.messages.at(-1)?.sender !== 'client' ? '' :
-    answered ? 'Ждём ответа оператора…' : 'Соединяем с оператором…';
+    answered ? 'Ждём ответа оператора…' : '';
   chat.replaceChildren();
   let day;
-  for (const {body, created, sender} of data.messages) {
+  for (const [index, {body, created, sender, operator_name}] of data.messages.entries()) {
     const date = new Date(created);
     const label = date.toLocaleDateString('ru-RU');
     if (day !== label) {
@@ -266,9 +223,25 @@ function showChat(data) {
     const time = document.createElement('time');
     time.dateTime = created;
     time.textContent = date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
+    if (sender === 'operator') {
+      const author = document.createElement('strong');
+      author.textContent = operator_name || 'Оператор';
+      bubble.append(author);
+    }
     bubble.append(body, time);
     message.append(bubble);
     chat.append(message);
+    if (index === 0 && sender === 'client') {
+      // Показываем автоответ только клиенту, без записи в историю для сводки.
+      const reply = document.createElement('article');
+      reply.className = 'auto-reply';
+      const text = document.createElement('p');
+      const label = document.createElement('strong');
+      label.textContent = 'Автоответ';
+      text.append(label, 'Спасибо за обращение! Оператор скоро подключится к чату. Пока ждёте, можете добавить детали.', time.cloneNode(true));
+      reply.append(text);
+      chat.append(reply);
+    }
   }
   chat.scrollTop = follow ? chat.scrollHeight : position;
 }
@@ -293,7 +266,7 @@ async function submit(form, url, data) {
     input.focus();
   } catch {
     notice.textContent = 'Не удалось подтвердить отправку. Проверьте соединение и историю чата.';
-    window.scrollTo(0, 0);
+    notice.scrollIntoView({block:"nearest"});
   } finally {
     button.disabled = false;
     document.querySelector('.back').disabled = false;
@@ -368,12 +341,91 @@ setInterval(async () => {
       send.reset();
       notice.textContent = 'Обращение удалено. Можно задать новый вопрос.';
     } else if (JSON.stringify(data) !== version) {
+      if (panel.hidden) launch.classList.add("unread");
       showChat(data);
     }
   } catch {
     // Следующий запрос повторится через четыре секунды.
   }
 }, 4000);
+const panel = document.querySelector('#panel');
+const launch = document.querySelector('#launch');
+const category = document.querySelector('#category');
+const info = document.querySelector('#info');
+const products = [
+  ['Карты','По дебетовой карте «Лист» обслуживание бесплатно. В этом месяце можно выбрать три категории с кешбэком до 5%.'],
+  ['Переводы','В приложении выберите «Переводы», введите номер телефона и выберите банк получателя. Проверьте имя и сумму перед отправкой.'],
+  ['Вклады','Вклад «Рост» можно пополнять в течение первых трёх месяцев. Срок вклада составляет один год. Проценты поступают на карту каждый месяц.'],
+  ['Приложение','В приложении можно посмотреть выписку, настроить лимиты и заблокировать карту. Если не удаётся войти, напишите в поддержку.']
+];
+const slides = [
+  ['Дебетовая карта «Лист»','Кешбэк до 5%','за покупки','Выбирайте три любимые категории каждый месяц и получайте деньги обратно.'],
+  ['Переводы','Переводите','по номеру','Отправляйте деньги близким по номеру телефона в приложении банка.'],
+  ['Вклад «Рост»','Копите на цель','с пополнением','Откройте вклад на год и получайте проценты на карту каждый месяц.']
+];
+let slide = 0;
+function render(index) {
+  slide = (index + slides.length) % slides.length;
+  const [tag,title,line,description] = slides[slide];
+  document.querySelector('.tag').textContent = tag;
+  document.querySelector('h1').innerHTML = '<em>'+title+'</em><br>'+line;
+  document.querySelector('.copy p').textContent = description;
+  document.querySelectorAll('.steps i').forEach((dot,i)=>dot.classList.toggle('active',i===slide));
+}
+render(0);
+document.querySelectorAll('.steps button').forEach((b,i)=>b.onclick=()=>render(slide+(i?1:-1)));
+function details(i){
+  info.querySelector('h2').textContent = products[i][0];
+  info.querySelector('p').textContent = products[i][1];
+  info.querySelector('.primary').onclick = ()=>{
+    info.close();
+    if(!main.hidden) {openPanel();return}
+    if(!question.value) category.value = i===2?'Другое':products[i][0];
+    openPanel();
+  };
+  info.showModal();
+}
+info.lastElementChild.onclick=()=>info.close();
+document.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>details(Number(b.dataset.item)));
+document.querySelector('#more').onclick=()=>details(slide);
+function openPanel(){
+  panel.hidden=false;
+  launch.hidden=true;
+  launch.classList.remove('unread');
+  launch.setAttribute('aria-expanded','true');
+  document.querySelector('#fold').focus({preventScroll:true});
+  if(!main.hidden) chat.scrollTop=chat.scrollHeight;
+}
+function fold(){
+  panel.hidden=true;
+  launch.hidden=false;
+  launch.setAttribute('aria-expanded','false');
+  launch.focus({preventScroll:true});
+}
+launch.onclick=document.querySelector('#help').onclick=openPanel;
+document.querySelector('#fold').onclick=fold;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!info.open)fold()});
+const quick = document.querySelector('#quick');
+const topics = [['Карты','Как заблокировать карту?'],['Переводы','Почему не пришёл перевод?'],['Приложение','Не могу войти в приложение'],['Карты','Банкомат не зачислил деньги']];
+function highlight(){
+  for(const b of quick.children) b.setAttribute('aria-pressed', String(question.value===b.textContent && category.value===b.dataset.topic));
+}
+question.addEventListener('input',highlight);
+category.onchange=highlight;
+start.addEventListener('reset',()=>queueMicrotask(highlight));
+for (const [topic,text] of topics){
+  const b=document.createElement('button');
+  b.textContent=text;
+  b.dataset.topic=topic;
+  b.onclick=()=>{
+    if(question.value.trim() && !topics.some(t=>t[1]===question.value) && !confirm('Заменить ваш текст быстрым вопросом?'))return;
+    category.value=topic;
+    question.value=text;
+    question.dispatchEvent(new Event('input'));
+    (document.querySelector('#client').value?question:document.querySelector('#client')).focus();
+  };
+  quick.append(b);
+}
 </script>
 </body>
 </html>

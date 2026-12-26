@@ -1,0 +1,286 @@
+{
+  "version": "5f0d18d23bcdfb249144cb890441dfd8cb1b1577f5a0db772a7af1259ded08c4",
+  "shots": 5,
+  "ratings": [
+    {
+      "reviewer": "A",
+      "ticket": 1,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 2,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 3,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 4,
+      "accuracy": 4,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 5,
+      "accuracy": 4,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 6,
+      "accuracy": 3,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 7,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 8,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 9,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 10,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 11,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 12,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 13,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 14,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 15,
+      "accuracy": 3,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 16,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 17,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 18,
+      "accuracy": 4,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 19,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "A",
+      "ticket": 20,
+      "accuracy": 4,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 1,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 2,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 3,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 4,
+      "accuracy": 4,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 5,
+      "accuracy": 4,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 6,
+      "accuracy": 3,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 7,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 8,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 9,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 10,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 11,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 12,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 13,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 14,
+      "accuracy": 4,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 15,
+      "accuracy": 3,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 16,
+      "accuracy": 5,
+      "coverage": 5,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 17,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 18,
+      "accuracy": 4,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 19,
+      "accuracy": 5,
+      "coverage": 4,
+      "clarity": 5
+    },
+    {
+      "reviewer": "B",
+      "ticket": 20,
+      "accuracy": 4,
+      "coverage": 5,
+      "clarity": 5
+    }
+  ]
+}

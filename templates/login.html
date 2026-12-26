@@ -14,6 +14,8 @@ button {background:#007549; color:white; cursor:pointer}
 p {color:#942620}
 .show {display:flex;align-items:center;gap:8px;font-size:14px;color:#355747}
 .show input {width:16px;height:16px;margin:0;accent-color:#007549}
+#operator-name {margin-bottom:4px}
+#hint {display:block;color:#355747;margin-bottom:16px}
 button:hover {background:#005d3b}
 :focus-visible {outline:3px solid #64bb91;outline-offset:2px}
 </style>
@@ -21,6 +23,8 @@ button:hover {background:#005d3b}
 <b>Лист Банк</b>
 <h1>Вход оператора</h1>
 <form method="post" action="/api/login">
+<label>Ваше имя<input id="operator-name" autocomplete="given-name" placeholder="Как к вам обращаться?" maxlength="50" required aria-describedby="hint"></label>
+<small id="hint">Клиенты увидят это имя над вашими ответами.</small>
 <label>Пароль<input type="password" autocomplete="current-password" maxlength="256" required></label>
 <label class="show"><input type="checkbox">Показать пароль</label>
 <p role="alert"></p>
@@ -29,6 +33,8 @@ button:hover {background:#005d3b}
 <a href="/chat">Открыть чат клиента</a>
 </main>
 <script>
+const operatorName = document.querySelector("#operator-name");
+operatorName.oninput = () => operatorName.setCustomValidity(operatorName.value.trim() ? "" : "Введите имя");
 const password = document.querySelector("[autocomplete=current-password]");
 document.querySelector(".show input").onchange = event => {
   password.type = event.target.checked ? "text" : "password";
@@ -39,7 +45,7 @@ document.querySelector("form").onsubmit = async event => {
   try {
     const response = await fetch("/api/login", {
       method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({password:password.value})
+      body:JSON.stringify({name:operatorName.value.trim(), password:password.value})
     });
     if (response.ok) location.replace("/support");
     else error.textContent = (await response.json()).detail;

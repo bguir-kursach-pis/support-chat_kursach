@@ -39,6 +39,22 @@ def reviews(version, selected, size, path):
     return result
 
 
+def archived_reviews(path, version, selected, size):
+    data = json.loads(path.read_bytes())
+    if data["version"] != version or data["shots"] != selected:
+        raise ValueError("Оценки относятся к другой версии эксперимента")
+    rows = data["ratings"]
+    expected = {(r, i) for r in ("A", "B") for i in range(1, size + 1)}
+    if len(rows) != len(expected) or {(x["reviewer"], x["ticket"]) for x in rows} != expected:
+        raise ValueError("Пропуски или повторы в архиве оценок")
+    print(f"Архив оценок: {len(rows)}, обращений: {size}, примеров в запросе: {selected}")
+    for key, label in (("accuracy", "Точность"), ("coverage", "Полнота"), ("clarity", "Ясность")):
+        values = [x[key] for x in rows]
+        if not all(type(v) is int and 1 <= v <= 5 for v in values):
+            raise ValueError("Оценка вне шкалы")
+        print(f"{label}: {mean(values):.2f} из 5")
+
+
 def report():
     groups = profile()
     print("Диалогов:", sum(g["count"] for g in groups.values()))
@@ -76,7 +92,12 @@ def report():
     print(f"Выбрано {selected} примеров. Порог {TARGET:.2f} " + ("достигнут" if score >= TARGET else "не достигнут"))
     print(f"Разница с zero-shot: {score - metric(test, 0):+.4f}")
     version = hashlib.sha256(dataset + run).hexdigest()
-    reviews(version, selected, len(json.loads(dataset)), ROOT / "instance/reviews.sqlite")
+    size = len(json.loads(dataset))
+    archived_reviews(folder / "expert.json", version, selected, size)
+    local = ROOT / "instance/reviews.sqlite"
+    if local.exists():
+        print("Локальная оценка")
+        reviews(version, selected, size, local)
 
 
 if __name__ == "__main__":

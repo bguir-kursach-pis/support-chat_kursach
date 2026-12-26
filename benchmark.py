@@ -49,7 +49,7 @@ def main():
     demo = (ROOT / "data/demo_chat.txt").read_text(encoding="utf8")
     with tempfile.TemporaryDirectory() as folder, TestClient(app) as client:
         os.environ["CHAT_DB"] = str(Path(folder) / "test.sqlite")
-        client.post("/api/login", json={"password": password}).raise_for_status()
+        client.post("/api/login", json={"name": "Тест", "password": password}).raise_for_status()
         def request_summary(text):
             response = client.post("/api/summary", json={"text": text, "example_count": 5})
             return response.raise_for_status().json()

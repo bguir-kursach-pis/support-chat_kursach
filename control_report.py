@@ -8,7 +8,7 @@ from bert_score import score
 from evaluate import scores
 
 root = Path(__file__).resolve().parent
-dest = root / 'results'
+dest = root / 'results' / 'v5'
 data = json.loads((dest/'control20.json').read_bytes())
 cases = json.loads((root/'data/control20.json').read_bytes())
 rows = data['rows']
@@ -19,10 +19,11 @@ if len(rows) != 60 or {(r['case'], r['shots']) for r in rows} != {(i,n) for i in
     raise ValueError('Нет полного набора ответов')
 texts = [' '.join(r['summary'].values()) for r in rows]
 refs = [cases[r['case']-1]['reference'] for r in rows]
-folder = dest/'rubert-tiny2'
+folder = root/'results/rubert-tiny2'
 name = 'cointegrated/rubert-tiny2'
 _, _, bert = score(texts, refs, model_type=str(folder) if (folder/'model.safetensors').exists() else name,
                    num_layers=3, batch_size=8, device='cpu', nthreads=2)
+data['meta']['version'] = 'v5'
 data['meta']['bert'] = dict(model=name, layer=3)
 for r, value, text in zip(rows, bert.tolist(), texts, strict=True):
     c = cases[r['case']-1]
@@ -41,8 +42,8 @@ summary{cursor:pointer;font-weight:600}section{overflow:auto}table{width:100%;te
 td,th{padding:10px;border-bottom:1px solid #d9e8df}tr:last-child,aside{background:#dff4e8}
 aside,article{padding:14px;border-radius:12px}article{background:#f4f8f6}div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:10px}
 pre{white-space:pre-wrap;font:inherit}b{color:#065b41}p{margin-top:4px}</style>
-<small>БГУИР · ПИС · 381573</small><h1>Проверка сводок на новых диалогах</h1>
-<p>Qwen3:4b · 20 синтетических обращений · 60 сводок. До генерации выбраны 5 примеров и порог ROUGE-L F1 0,30. Условия и эталоны зафиксированы в коммите e679bcb.</p>
+<small>БГУИР · ПИС · 381573</small><h1>Повторная проверка сводок после исправлений</h1>
+<p>Qwen3:4b · 20 синтетических обращений · 60 сводок. Основной режим использует 5 примеров. Проверка повторена на знакомых сценариях из e679bcb. Показаны итоговые сводки после программной сверки кодов и сумм.</p>
 <section><table><tr><th>Примеров</th><th>ROUGE-L F1</th><th>BERTScore F1</th><th>F1 слов</th><th>Точные фразы</th><th>Код сохранён</th></tr>"""
 data['means'] = {}
 for n in [0,2,5]:
@@ -67,9 +68,21 @@ for i,c in enumerate(cases,1):
             continue
         code = 'Код найден' if r['code'] else 'Код пропущен'
         page += f"""<article><h3>Примеров · {r['shots']}</h3><small>ROUGE-L {fmt(r['rouge_l'])} · {code}</small><hr>"""
+        if r['restored']:
+            page += '<p>Восстановлено из переписки: ' + escape(', '.join(r['restored'])) + '</p>'
+        if r['retried']:
+            page += '<p>Повторная генерация</p>'
+        for warning in r['warnings']:
+            page += '<p>' + escape(warning) + '</p>'
         for key,label in labels.items():
             page += f"<b>{label}</b><p>{escape(r['summary'][key])}</p>"
         page += '</article>'
     page += '</div></details>'
 (dest/'control20.html').write_text(page+'</html>',encoding='utf8')
 (dest/'control20_scored.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+# Публикуем только полный проверенный набор. Предыдущие версии остаются на диске.
+target = root / 'evaluation' / 'control20_v5.json'
+temporary = target.with_suffix('.tmp')
+temporary.write_bytes((dest/'control20_scored.json').read_bytes())
+temporary.replace(target)

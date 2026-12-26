@@ -141,7 +141,7 @@ button:disabled {opacity:.55;cursor:wait}
   #perf .buttons button {flex:1;padding:10px}
 }
 #tools {position:relative}
-#toolsList {position:absolute;right:0;top:calc(100% + 7px);background:white;padding:7px;border:1px solid #dceae2;box-shadow:0 12px 35px #193d2526;border-radius:16px;z-index:4;width:232px}
+#toolsList {position:absolute;right:0;top:calc(100% + 7px);background:white;padding:7px;border:1px solid #dceae2;box-shadow:0 12px 35px #193d2526;border-radius:16px;z-index:4;width:232px;max-height:calc(100dvh - 95px);overflow:auto}
 #toolsList button {display:block;text-align:left;width:100%;padding:12px;border:0;border-radius:10px;font-size:15px}
 #analyticsOpen {white-space:nowrap;background:#006a46;color:white}
 #analyticsOpen:hover {background:#005535}
@@ -152,13 +152,14 @@ button:disabled {opacity:.55;cursor:wait}
 #stats {font-size:14px;overflow-wrap:anywhere}
 #stats p {color:#456459;margin:9px 0 16px;white-space:pre-wrap}
 #stats h3 {margin:16px 0 6px}
-#stats table {border-collapse:collapse;width:100%;margin:14px 0;text-align:right}
+#stats table {display:block;overflow-x:auto;border-collapse:collapse;width:100%;margin:14px 0;text-align:right}
 #stats td,#stats th {border-bottom:1px solid #dfebe4;padding:11px 7px}
 #stats th {font-size:13px;color:#52695f}
 #stats tr>:first-child {text-align:left}
 #stats tr:last-child,.highlight {background:#e5f6ec;color:#005535;font-weight:600}
 .highlight {padding:15px;border-radius:14px;font-size:17px;margin:12px 0}
 #stats details {border-top:1px solid #dfebe4;padding:12px 0}
+#stats details[open] summary {margin-bottom:12px}
 #stats summary {font-weight:600}
 .graph {display:grid;grid-template-columns:110px 1fr 55px;align-items:center;gap:9px;margin:8px 0}
 .graph div {background:#edf4ef;border-radius:8px}
@@ -179,9 +180,6 @@ button:disabled {opacity:.55;cursor:wait}
  header a {font-size:12px}
 }
 @media(max-width:390px){header strong {display:none} header a {margin-left:0;margin-right:auto}}
-#stats .switcher {display:flex;gap:4px;background:#eef4f0;border-radius:14px;padding:4px}
-#stats .switcher button {flex:1;margin:0;padding:10px 6px;background:transparent;color:#335b49;font-size:14px}
-#stats .switcher button[aria-pressed=true] {background:#006a46;color:white;font-weight:600}
 #stats .sourceChat {max-height:260px;overflow:auto;padding:14px;background:#f6f8f7;border-radius:14px;line-height:1.65}
 #stats .variants h4 {margin:0 0 6px}
 #stats .variants small {display:block;margin-bottom:12px}
@@ -197,6 +195,8 @@ button:disabled {opacity:.55;cursor:wait}
 <button id="perfOpen">Производительность</button>
 <button data-view="compare">Сравнение моделей</button>
 <button data-view="quality">Анализ качества</button>
+<button data-view="errors">Анализ ошибок</button>
+<button data-view="stress">Устойчивость модели</button>
 <button data-view="dataset">Датасет</button>
 <button data-view="expert">Экспертная оценка</button>
 </nav></div><form action="/api/logout" method="post" style="padding:0"><button>Выйти</button></form></header>
@@ -285,6 +285,11 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !perf.open && !insight.open && toolsList.hidden) openSummary(false);
 });
 
+function showChecks(container, result) {
+  if(result.restored?.length) add(container,"small","Дополнено из чата: "+result.restored.join(", "));
+  for(const warning of result.warnings || []) add(container,"p",warning).className="warning";
+}
+
 function displaySummary() {
   const data = active?.summary;
   resultBox.replaceChildren();
@@ -295,6 +300,7 @@ function displaySummary() {
     return;
   }
   const fields = data.summary;
+  showChecks(resultBox,data);
   add(resultBox, "p", "Сводка готова за " + numberRu(data.elapsed_seconds) + " с · Примеров: " + data.example_count).className = "timing";
   for (const [title, codes] of [["Коды в чате", data.source_codes],
        ["Проверьте коды ответа", data.unconfirmed_codes], ["Пропущены коды", data.missing_codes]]) {
@@ -310,7 +316,10 @@ function displaySummary() {
   }
   const details = add(resultBox, "details", "");
   add(details, "summary", "Сверить с перепиской");
+  add(details,"b","Последние сообщения");
   add(details, "p", data.last_messages.join("\n"));
+  if(data.evidence?.length) add(details,"b","Похожие по словам реплики. Сверьте смысл вручную.");
+  for(const line of data.evidence || []) add(details,"p",line);
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(pairs.map(pair => pair.join(": ")).join("\n"));
@@ -397,10 +406,10 @@ function render() {
       reply.focus();
     };
   }
-  for (const [text, time, mine] of active.messages) {
+  for (const [text, time, mine, author] of active.messages) {
     const bubble = add(log, "article", text);
     if (mine) bubble.className = "mine";
-    add(bubble, "time", (mine ? "Вы" : active.name) + " · " + time);
+    add(bubble, "time", (mine ? (author || "Оператор") : active.name) + " · " + time);
   }
   reply.value = active.draft || "";
   log.scrollTop = atEnd || log.dataset.ticket !== active.id ? log.scrollHeight : previousPosition;
@@ -487,6 +496,9 @@ generate.onclick = async () => {
       method:"POST", headers:{"Content-Type":"application/json"},
       body:JSON.stringify({text, example_count:count})
     });
+    if (ticket.closed && result.summary.current_status === "Не указано") {
+      result.summary.current_status = "Вопрос закрыт";
+    }
     ticket.summary = size === ticket.messages.length ? result : "Чат обновился. Повторите запрос.";
   } catch (error) {
     ticket.summary = error.message;
@@ -609,76 +621,118 @@ function highlight(text) { add(stats,"div",text).className="highlight"; }
 function expertView(data) {
   const avg = data.ratings.at(-1);
   highlight("Общая оценка · " + fixed(avg[4]) + " из 5");
-  add(stats,"p","В первичной проверке Даниил и Станислав независимо оценили по 20 сводок Qwen3:4b с пятью примерами. Всего 40 оценок по трём критериям.");
+  add(stats,"p","Эти баллы относятся к прежним сводкам. В первичной проверке Даниил и Станислав независимо оценили по 20 сводок Qwen3:4b с пятью примерами. Всего 40 оценок по трём критериям.");
   const labels = ["Точность","Полнота","Ясность"];
   labels.forEach((label,i)=>graph(label,avg[i+1],5,fixed(avg[i+1])));
   grid(["Участник",...labels,"Итог"],data.ratings,2);
   add(stats,"p","Итог рассчитан по исходным баллам до округления. Самый низкий средний балл получила полнота. При проверке стоит обратить внимание на пропущенные детали.");
 }
-function qualityView(data) {
-  const switcher=add(stats,"div","");
-  switcher.className="switcher";
-  const buttons=["Независимая проверка","Первичная проверка"].map((label,i)=>{
-    const btn=add(switcher,"button",label);
-    btn.onclick=()=>showSet(i===0);
-    return btn;
-  });
-  function showSet(control) {
-    stats.replaceChildren(switcher);
-    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",control===(i===0)));
-    const cases=data.groups[control?"control20":"holdout"];
-    add(stats,"p",control
-      ? "20 новых диалогов после завершения настройки. Здесь показаны сохранённые ответы ИИ. Оценки участников относятся к первичной проверке."
-      : "20 диалогов, которые оценили Даниил и Станислав. Средняя оценка варианта с пятью примерами составила "+fixed(data.ratings.at(-1)[4])+" из 5.");
-    const metrics=control?data.control_metrics:data.metrics;
-    const score=metrics[2][1];
-    highlight("5 примеров · ROUGE-L "+fixed(score,4)+" при цели 0,30 · "+(score>=0.30?"Цель достигнута":"Ниже цели"));
-    add(stats,"h3","Сравните сводки с перепиской");
-    const select=choice(stats,"Обращение",cases.map((c,i)=> "№ "+(i+1)+" · "+c.text.split("\n")[0].replace(/^Клиент: */,"")));
-    const body=add(stats,"div","");
-    select.onchange=()=>{
-      body.replaceChildren();
-      const item=cases[select.selectedIndex];
-      const text=add(body,"p",item.text);
-      text.className="sourceChat";
-      text.tabIndex=0;
-      add(body,"b","Эталонная сводка");
-      add(body,"p",item.reference);
-      const cards=add(body,"div","");
-      cards.className="variants";
-      const labels={problem:"Проблема",actions_taken:"Действия",current_status:"Статус",unresolved_questions:"Открытые вопросы",escalation_reason:"Причина передачи"};
-      for(const answer of item.answers) {
-        const card=add(cards,"div","");
-        if(answer.shots===5) card.className="primary";
-        add(card,"h4",answer.shots===0?"Без примеров":answer.shots===2?"2 примера":"5 примеров");
-        add(card,"small","ROUGE-L "+fixed(answer.rouge,4));
-        for(const [key,label] of Object.entries(labels)){
-          add(card,"b",label);
-          add(card,"p",answer.summary[key]);
-        }
-      }
-    };
-    select.onchange();
-    add(stats,"h3","Средние результаты по 20 диалогам");
-    qualityTable(metrics,control?[]:data.errors);
-    insight.scrollTop=0;
+function reviewView({groups,issues}) {
+  highlight(issues.length+" разборов · итоговый тест v5 · 5 примеров");
+  add(stats,"p","Сравните ответ с исходным диалогом. Причины ошибок предположительные. Пропуск в одном поле не всегда означает потерю факта во всей сводке.");
+  for(const [id,title,problem,why] of issues){
+    const c=groups.final20[id-1];
+    const item=add(stats,"details","");
+    add(item,"summary","№ "+id+" · "+title);
+    for(const [label,text] of [["Ошибка",problem],["Возможная причина",why],["Эталон",c.reference],["Ответ программы",summaryText(c.answers[2].summary)],["Переписка",c.text]]){
+      add(item,"b",label);
+      add(item,"p",text).className=label==="Переписка"?"sourceChat":"";
+    }
   }
-  showSet(true);
 }
-function qualityTable(metrics,errors) {
-  add(stats,"p","Во всех режимах работает Qwen3:4b. Меняется число примеров в запросе. Основной режим использует пять примеров.");
+function summaryText(s){
+  return ["Проблема: "+s.problem,"Действия: "+s.actions_taken,"Статус: "+s.current_status,"Вопросы: "+s.unresolved_questions,"Передача: "+s.escalation_reason].join("\n");
+}
+function stabilityView({groups,stress,performanceRun}) {
+  const cases=groups.final20, main=cases.map(c=>c.answers[2]);
+  const mean=(rows,k)=>rows.reduce((s,r)=>s+r[k],0)/rows.length;
+  const line=(label,rows)=>[label,String(rows.length),mean(rows,"rouge_l"),rows.filter(r=>r.code).length+"/"+rows.length];
+  const head=["Группа","Тестов","ROUGE-L","Коды"];
+  highlight("Устойчивость · Qwen3:4b · 5 примеров");
+  add(stats,"p","Сравниваем одни и те же восемь обращений. Во втором варианте добавлены опечатки, пробелы и слова-паразиты. В третьем добавлены 100 реплик проверки связи. Эталон остаётся прежним.");
+  const noisy=stress.filter(r=>r.variant==="typos"),long=stress.filter(r=>r.variant==="long");
+  const clean=noisy.map(r=>main[r.case-1]);
+  grid(head,[line("Исходные",clean),line("С шумом",noisy),line("Длинные",long)],4);
+  add(stats,"p","Длина расширенных диалогов от "+Math.min(...long.map(r=>r.chars))+" до "+Math.max(...long.map(r=>r.chars))+" символов. ROUGE-L учитывает совпадение слов и их порядок. Наличие кода не подтверждает точность всей сводки.");
+  const select=choice(stats,"Тестовый диалог",noisy.map(r=>"№ "+r.case+" · "+cases[r.case-1].text.split("\n")[0].slice(8)));
+  const output=add(stats,"div","");
+  select.onchange=()=>{
+    const i=select.selectedIndex;
+    output.replaceChildren();
+    const c=cases[clean[i].case-1];
+    add(output,"p",c.text).className="sourceChat";
+    add(output,"p","Эталон: "+c.reference);
+    for(const [label,r] of [["Исходный",clean[i]],["С шумом",noisy[i]],["Длинный",long[i]]]){
+      const section=add(output,"details","");
+      add(section,"summary",label+" · "+r.chars+" симв. · ROUGE-L "+fixed(r.rouge_l,4));
+      add(section,"p",summaryText(r.summary));
+    }
+  };
+  select.onchange();
+  add(stats,"h3","По темам и длине исходных переписок");
+  const labels=[...new Set(cases.map(c=>c.category))];
+  grid(head,[...labels.map(l=>line(l,main.filter(r=>cases[r.case-1].category===l))),
+    ...[8,12].map(n=>line(n+" реплик",main.filter(r=>cases[r.case-1].text.split("\n").length===n)))],4);
+  add(stats,"p","В группах разные сюжеты. Разницу нельзя объяснить только длиной переписки.");
+  add(stats,"h3","Контрольный замер API после прогрева");
+  const m=performanceRun.comparison;
+  grid(["Показатель","Цель","Замер"],[["Короткий запрос, с","≤ 5",m.short_mean_s.value],["Длинный запрос, с","≤ 20",m.long_mean_s.value],["Запросов в минуту","≥ 12",m.short_per_min.value]],2);
+  add(stats,"p","Отдельный замер на 6 коротких и 3 длинных запросах. Для нового замера откройте «Производительность».");
+}
+
+function qualityView(data) {
+  const mode=choice(stats,"Набор проверки",["Итоговый тест v5","Предыдущая контрольная проверка v5"]);
+  const anchor=add(stats,"div","");
+  mode.onchange=()=>{
+    while(anchor.nextSibling) anchor.nextSibling.remove();
+    const cases=mode.selectedIndex?data.groups.control20:data.groups.final20;
+    const metrics=mode.selectedIndex?data.metrics:data.finalMetrics;
+    renderQuality(cases,metrics);
+    add(stats,"h3","Валидация · отдельные 20 диалогов");
+    grid(["Примеров","ROUGE-L","F1 слов"],data.validation,4);
+  };
+  mode.onchange();
+}
+function renderQuality(cases,metrics) {
+
+  add(stats,"p","Версия v5 · 20 учебных диалогов · 60 сводок. Коды сохранены во всех трёх режимах для " + cases.filter(c=>c.answers.every(a=>a.code)).length + " диалогов из 20.");
+  const score=metrics[2][1];
+  highlight("5 примеров · ROUGE-L "+fixed(score,4)+" при цели 0,30 · "+(score>=0.30?"Цель достигнута":"Ниже цели"));
+  add(stats,"h3","Сравните сводки с перепиской");
+  const select=choice(stats,"Обращение",cases.map((c,i)=> "№ "+(i+1)+" · "+c.text.split("\n")[0].replace(/^Клиент: */,"")));
+  const body=add(stats,"div","");
+  select.onchange=()=>{
+    body.replaceChildren();
+    const item=cases[select.selectedIndex];
+    const text=add(body,"p",item.text);
+    text.className="sourceChat";
+    text.tabIndex=0;
+    add(body,"b","Эталонная сводка");
+    add(body,"p",item.reference);
+    const cards=add(body,"div","");
+    cards.className="variants";
+    const labels={problem:"Проблема",actions_taken:"Действия",current_status:"Статус",unresolved_questions:"Открытые вопросы",escalation_reason:"Причина передачи"};
+    for(const answer of item.answers) {
+      const card=add(cards,"div","");
+      if(answer.shots===5) card.className="primary";
+      add(card,"h4",answer.shots===0?"Без примеров":answer.shots===2?"2 примера":"5 примеров");
+      add(card,"small","ROUGE-L "+fixed(answer.rouge_l,4));
+      showChecks(card,answer);
+      for(const [key,label] of Object.entries(labels)){
+        add(card,"b",label);
+        add(card,"p",answer.summary[key]);
+      }
+    }
+  };
+  select.onchange();
+  add(stats,"h3","Средние результаты по 20 диалогам");
+  qualityTable(metrics);
+}
+function qualityTable(metrics) {
+  add(stats,"p","Версия v5. Во всех режимах работает Qwen3:4b. Меняется число примеров в запросе. Основной режим использует пять примеров.");
   for(const [n,v] of metrics) graph(n===2?"2 примера":n+" примеров",v,1,fixed(v,4));
   grid(["Примеры","ROUGE-L","BERTScore","F1 слов","Фразы"],metrics.map(([n,...rest])=>[String(n),...rest]),4);
-  add(stats,"p","Без примеров лучше совпадают слова и контрольные фразы. С пятью примерами выше смысловое сходство по BERTScore.");
-  if (!errors.length) return;
-  add(stats,"h3","Разбор ошибок · 10 обращений");
-  for(const [id,source,issue,why] of errors) {
-    const detail=add(stats,"details","");
-    add(detail,"summary","№ "+id.trim()+" · "+source);
-    add(detail,"p",issue);
-    add(detail,"b","Возможная причина");
-    add(detail,"p",why);
-  }
+  add(stats,"p","ROUGE-L учитывает порядок слов. BERTScore оценивает сходство по контексту. В последнем столбце показана доля дословно сохранённых кодов и фраз о статусе.");
 }
 function choice(parent,label,labels) {
   const select=add(parent,"select","");
@@ -689,8 +743,8 @@ function choice(parent,label,labels) {
 function datasetView({groups}) {
   const all=Object.values(groups).flat();
   highlight(all.length+" синтетических диалогов · русский язык");
-  const keys=["control20","holdout","evaluation","development","demo_examples"];
-  const names=["Независимая проверка","Первичная проверка","Валидация","Разработка","Примеры для модели"];
+  const keys=["final20","control20","holdout","evaluation","development","demo_examples"];
+  const names=["Итоговый тест","Контрольные диалоги","Первичная проверка","Валидация","Разработка","Примеры для модели"];
   const group=choice(stats,"Выборка",keys.map((k,i)=>names[i]+" · "+groups[k].length));
   const content=add(stats,"div","");
   group.onchange=()=>{
@@ -746,6 +800,7 @@ function compareView({groups}) {
         add(card,"b",["Без примеров","2 примера","5 примеров"][cards.children.length-1]);
         const result=await api("/api/summary",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,example_count:n})});
         add(card,"p",fixed(result.elapsed_seconds)+" с");
+        showChecks(card,result);
         for(const [key,label] of Object.entries({problem:"Проблема",actions_taken:"Действия",current_status:"Статус",unresolved_questions:"Открытые вопросы",escalation_reason:"Причина передачи"})){
           add(card,"b",label);
           add(card,"p",result.summary[key]);
@@ -768,7 +823,7 @@ toolsList.querySelectorAll("[data-view]").forEach(item=>item.onclick=async()=>{
     const data=await api("/api/analytics");
     if(id!==loadId || !insight.open) return;
     stats.replaceChildren();
-    ({compare:compareView,quality:qualityView,dataset:datasetView,expert:expertView})[item.dataset.view](data);
+    ({errors:reviewView,stress:stabilityView,compare:compareView,quality:qualityView,dataset:datasetView,expert:expertView})[item.dataset.view](data);
   } catch(error) { if(id===loadId) stats.textContent=error.message; }
 });
 </script>

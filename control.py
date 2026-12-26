@@ -12,8 +12,8 @@ def main():
     hashes = {f: hashlib.sha256((ROOT/f).read_bytes().replace(b'\r\n', b'\n')).hexdigest() for f in paths}
     data = json.loads((ROOT/paths[0]).read_bytes())
     assert len(data) == 20
-    out = ROOT/'results'
-    out.mkdir(exist_ok=True)
+    out = ROOT/'results'/'v5'
+    out.mkdir(exist_ok=True, parents=True)
     info = post_json('/api/show', {'model': MODEL})
     meta = dict(files=hashes, model=MODEL, details=info.get('details'), primary=5, threshold=0.30)
     rows = []
@@ -23,7 +23,9 @@ def main():
             start = time.monotonic()
             answer = summarize_thread(case['text'], n)
             summary = answer['summary']
-            rows.append(dict(case=i, shots=n, summary=summary, seconds=round(time.monotonic()-start,3),
+            rows.append(dict(case=i, shots=n, summary=summary,
+                             retried=answer['retried'], restored=answer.get('restored', []),
+                             warnings=answer['warnings'], seconds=round(time.monotonic()-start,3),
                              **scores(case, summary)))
             meta['options'] = answer['options']
             (out/'control20.json').write_text(json.dumps(dict(meta=meta, rows=rows), ensure_ascii=False, indent=2), encoding='utf8')
